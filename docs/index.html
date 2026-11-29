@@ -1440,6 +1440,28 @@ function showTab() {
 window.addEventListener("hashchange", () => { showTab(); window.scrollTo(0, 0); });
 showTab();
 </script>
+<script>
+(function () {
+  if (location.hostname !== "sincethemidterms.org") return;
+  var tabs = ["timeline", "bills", "reps", "peoples-voice", "election-results"], last = null;
+  function count() {
+    var h = location.hash.slice(1), k = tabs.indexOf(h) < 0 ? "timeline" : h;
+    if (k === last || !window.goatcounter.count) return;
+    last = k;
+    window.goatcounter.count({ path: "/" + k, title: k });
+  }
+  window.goatcounter = { no_onload: true, no_events: true };
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.v4.js";
+  s.crossOrigin = "anonymous";
+  s.integrity = "sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+";
+  s.dataset.goatcounter = "https://sincethemidterms.goatcounter.com/count";
+  s.onload = count;
+  document.head.appendChild(s);
+  addEventListener("hashchange", count);
+})();
+</script>
 
 </body>
 </html>
