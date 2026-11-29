@@ -414,7 +414,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Nov 28</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Nov 29</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources on every item.</p>
   </header>
@@ -572,14 +572,40 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Nov 29
+  { d: "2026-11-29", cat: "iran", dev: true, h: "Iran says two more tankers hit mines and a U.S. drone struck a fishing boat",
+    p: "Iran's Revolutionary Guard said Sunday that two oil tankers hit mines in and near the Strait of Hormuz and caught fire. Separately, Iran's military said a U.S. drone struck a fishing boat carrying three people off Sirik, in southern Iran. It said two were taken to a hospital and rescuers were looking for the third, the boat's owner. The claims have not been independently confirmed.",
+    s: [["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"],["CBS News","https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues"]] },
+  { d: "2026-11-29", cat: "disaster", h: "The busiest travel day of Thanksgiving week meets another storm",
+    p: "The TSA expected to screen more than 3 million people on Sunday as travelers headed home. Rain, thunderstorms and strong winds from a new storm could slow flights and roads across the Midwest, South and East into Monday. Forecasters named Chicago, Cincinnati and Atlanta among the airports that could see delays.",
+    s: [["WFSB","https://wfsb.com/2026/11/29/thanksgiving-travel-rush-expected-peak-sunday-travelers-head-home"],["The Weather Channel","https://weather.com/2026/11/29/holiday/thanksgiving/holiday-thanksgiving-travel-weather-forecast-us-storms"],["Fox Weather","https://www.foxweather.com/weather-news/after-thanksgiving-storms-holiday-season-kicks-off"]] },
+  { d: "2026-11-29", cat: "world", dev: true, h: "Spain votes in a snap election that could end Sánchez's time in power",
+    p: "Spaniards voted Sunday in an election seen as a referendum on Prime Minister Pedro Sánchez, with housing costs a top issue. Polls showed his Socialists behind the combined support of the conservative Popular Party, led by Alberto Núñez Feijóo, and the far-right Vox. If they govern together, the far right could enter Spain's national government.",
+    s: [["Alabama News Wire (AP)","https://www.thealabamanewswire.com/news/national/ap-news-summary-at-6-54-a-m-est/article_ff3ffe6d-538d-5a0a-b3ed-64ecce760fc7.html"],["Al Jazeera","https://aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century"]] },
+  { d: "2026-11-29", cat: "world", dev: true, h: "Pakistan is sending troops to Saudi Arabia after Houthi attacks",
+    p: "Pakistan's military said Sunday that its troops will help strengthen Saudi Arabia's defenses. It did not say how many are going or for how long. Pakistan, Saudi Arabia and Turkey have a pact that treats an attack on one as an attack on all. The same day, the Saudi-led coalition told civilians to leave Yemen's Ras Isa port, and the Houthis threatened to strike Jeddah and other Saudi ports on the Red Sea.",
+    s: [["NPR (AP)","https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks"],["Euronews","https://www.euronews.com/2026/11/29/pakistan-sends-its-troops-to-help-defend-saudi-arabia-as-houthis-ramp-up-attacks"],["CBS News","https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"]] },
+  { d: "2026-11-29", cat: "world", dev: true, h: "Netanyahu's rival meets him but does not accept a power-sharing deal",
+    p: "Benjamin Netanyahu offered to let opposition leader Gadi Eisenkot serve first as prime minister in a rotation. The two met Sunday in Tel Aviv. A joint statement said both sides tried to bridge large gaps. CNN, citing a source briefed on the meeting, reported that Eisenkot rebuffed the plan. Neither side's bloc won a majority in Israel's Oct. 27 election, and Eisenkot has until Dec. 6 to form a government, with a possible two-week extension.",
+    s: [["KESQ (CNN)","https://kesq.com/news/national-world/cnn-world/2026/11/29/running-out-of-options-israels-netanyahu-offers-power-sharing-deal-to-main-rival-eisenkot/"],["Al Jazeera","https://www.aljazeera.com/news/2026/11/29/eisenkot-netanyahu-hold-talks-can-they-agree-on-a-unity-government"]] },
+  { d: "2026-11-29", cat: "world", h: "Russia reports a second straight night of more than 1,000 Ukrainian drones",
+    p: "Russia said Sunday that it shot down 1,017 Ukrainian drones, with hundreds aimed at the Moscow region. Russian strikes killed at least three people in Ukraine, officials there said, in the Odesa and Zaporizhzhia regions and the city of Kremenchuk. In Zaporizhzhia, rescuers pulled a 14-year-old girl alive from the rubble, but her mother was killed.",
+    s: [["Alabama News Wire (AP)","https://www.thealabamanewswire.com/news/national/ap-news-summary-at-6-54-a-m-est/article_ff3ffe6d-538d-5a0a-b3ed-64ecce760fc7.html"],["Al Jazeera","https://aljazeera.com/news/2026/11/29/russian-strikes-on-ukraine-kill-three-as-moscow-claims-to-capture-village"]] },
+
   // Nov 28
+  { d: "2026-11-28", cat: "world", h: "Mike Love, co-founder of the Beach Boys, dies at 85",
+    p: "Love died Saturday, his publicist said. No cause was given. He started the band in California in 1961 with his cousins and a friend. He co-wrote hits including \"Good Vibrations\" and \"I Get Around\" and sang lead on \"California Girls.\"",
+    s: [["NPR","https://www.npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit"],["Variety","https://variety.com/2026/music/news/mike-love-dead-beach-boys-1236960194/"],["ABC Australia","https://www.abc.net.au/news/2026-11-29/mike-love-beach-boys-founder-and-vocalist-dies-at-85/107440244"]] },
+  { d: "2026-11-28", cat: "world", h: "Taiwan votes to reopen the door to nuclear power",
+    p: "Voters approved a referendum Saturday to end the \"nuclear-free homeland\" policy, which had phased out nuclear power plants. The island shut down its last one in 2025. The vote does not restart any plant by itself. The cabinet said it would respect the result but set conditions for using nuclear power again.",
+    s: [["ABC News (AP)","https://abcnews.com/International/wireStory/taiwan-votes-end-nuclear-free-homeland-policy-reopen-138508857"],["Taipei Times","https://www.taipeitimes.com/News/front/archives/2026/11/29/2003868573"],["Focus Taiwan","https://focustaiwan.tw/politics/202611285002"]] },
   { d: "2026-11-28", cat: "disaster", h: "A magnitude 5.0 earthquake shakes Los Angeles",
     p: "The quake struck off Manhattan Beach at about 9:30 a.m. Saturday and was felt across Southern California. Aftershocks followed, including a strong one at 11:41 a.m. Officials reported no significant injuries or major damage. Some glass shattered in a terminal at Los Angeles International Airport. Mayor Karen Bass urged people to be ready for more aftershocks.",
     s: [["CBS Los Angeles","https://www.cbsnews.com/losangeles/news/4-7-earthquake-manhattan-beach/"],["ABC News","https://abcnews.com/US/magnitude-50-earthquake-reported-west-manhattan-beach-california/story?id=138501975"],["NBC Los Angeles","https://www.nbclosangeles.com/news/local/earthquake-rattles-manhattan-beach/3975678/"]] },
   { d: "2026-11-28", cat: "disaster", dev: true, h: "The first water tests near the Iowa blast find no added lead",
     p: "The EPA said Saturday that it found no lead in 38 samples taken from public water supplies after the Army's detonation. Low levels of lead turned up at four sites tested before the blast, all well below the agency's action level. Results from more air, soil, dust and tap water samples are still coming.",
     s: [["CNN","https://www.cnn.com/2026/11/28/us/test-results-lead-iowa-detonation-hnk"],["KWQC","https://www.kwqc.com/2026/11/28/epa-releases-initial-water-test-results-following-lead-azide-detonation/"]] },
-  { d: "2026-11-28", cat: "iran", dev: true, h: "Iran says it shot down a drone over the Strait of Hormuz",
+  { d: "2026-11-28", cat: "iran", h: "Iran says it shot down a drone over the Strait of Hormuz",
     p: "Iran's army said Saturday that its air defenses shot down what it called an enemy reconnaissance drone. It did not say whose drone it was or when it was shot down. The claim has not been independently confirmed.",
     s: [["Middle East Eye","https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-shot-down-reconnaissance-drone-over-strait-hormuz"],["Türkiye Today","https://www.turkiyetoday.com/region/iran-says-it-shot-down-enemy-reconnaissance-drone-over-strait-of-hormuz-3233419"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/11/28/iran-war-live-italy-says-drone-in-deadly-kuwait-attack-was-made-in-iran"]] },
   { d: "2026-11-28", cat: "whitehouse", h: "Trump calls flooding at a D.C. golf course an \"act of God\"",
@@ -599,6 +625,9 @@ const EVENTS = [
     s: [["U.S. News (Reuters)","https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"],["CNBC","https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html"]] },
 
   // Nov 27
+  { d: "2026-11-27", cat: "disaster", h: "Virginia declares a state of emergency after the Thanksgiving storm",
+    p: "Gov. Abigail Spanberger signed the order Friday after the coastal storm brought flooding, high winds and power outages. It frees up state resources to restore power, clear debris and repair damage, and lasts 30 days unless she changes it.",
+    s: [["FOX 5 DC","https://www.fox5dc.com/news/virginia-gov-abigail-spanberger-declares-state-emergency-after-coastal-storm"],["WRIC","https://www.wric.com/news/virginia-news/state-of-emergency-coastal-storm/"],["WTKR","https://www.wtkr.com/news/local-news/gov-abigail-spanberger-declares-state-of-emergency-in-virginia-after-coastal-storm"]] },
   { d: "2026-11-27", cat: "economy", h: "United Fidelity Bank is shut down in the biggest U.S. bank failure since 2024",
     p: "Federal regulators closed the Indiana-based bank on Friday, saying it was in an unsafe condition. First Citizens Bank is taking it over. Its 22 branches in Indiana, Illinois, Florida, Colorado and the U.S. Virgin Islands reopen as First Citizens by Monday, and customers can keep using checks and cards. Deposits are insured up to $250,000. The FDIC expects the failure to cost its insurance fund $1.83 billion.",
     s: [["ABC News (AP)","https://abcnews.com/Business/wireStory/united-fidelity-bank-seized-biggest-us-bank-failure-138501489"],["14 News Evansville","https://www.14news.com/2026/11/28/evansville-based-united-fidelity-bank-closes-deposits-transferred-first-citizens/"],["Newsweek","https://www.newsweek.com/united-fidelity-shut-biggest-bank-failure-years-money-safe-12775404"]] },
@@ -634,6 +663,9 @@ const EVENTS = [
     s: [["CBS News","https://www.cbsnews.com/news/macys-thanksgiving-parade-marching-bands-delay-cost/"],["ABC13 Houston","https://abc13.com/post/macys-thanksgiving-day-parade-date-change-creates-400k-hurdle-pearland-high-school-band-district-says/20082535/"]] },
 
   // Nov 26
+  { d: "2026-11-26", cat: "cleanser", h: "A Colorado zoo welcomes a baby gibbon, the first for its parents",
+    p: "Cheyenne Mountain Zoo in Colorado Springs announced on Thanksgiving that its endangered lar gibbons, Keoki and Holmes, had their first baby on Nov. 6. Keepers say the infant is strong, alert and nursing well. They weren't sure how Keoki would do as a first-time mom, and say she has amazed them.",
+    s: [["KRDO","https://krdo.com/news/2026/11/26/cmzoo-lar-gibbon-baby-born/"],["KDVR","https://kdvr.com/news/local/cheyenne-mountain-zoo-welcomes-a-new-baby-lar-gibbon/"],["9News","https://www.9news.com/article/life/animals/cheyenne-mountain-zoo-baby-lar-gibbon/73-4c53be16-4333-46de-8406-aec65763b1c3"]] },
   { d: "2026-11-26", cat: "world", h: "A Houthi strike on a Saudi refinery kills a Nepali worker",
     p: "A projectile hit Saudi Aramco's Jazan refinery on the Red Sea coast on Thursday, starting a fire and halting some operations, Saudi officials said. One Nepali worker was killed and others were hurt. The Saudi-led coalition blamed Yemen's Houthis and said it destroyed a missile launch platform in Hodeidah. Nepal's government mourned the worker and urged restraint.",
     s: [["Arab News","https://www.arabnews.com/saudi-arabia/houthi-attack-on-saudi-arabias-jazan-refinery-kills-nepali-worker-3014153"],["The Tribune (ANI)","https://www.tribuneindia.com/news/civilian-casualties/nepal-condoles-death-of-citizen-killed-in-houthi-attack-on-saudi-oil-refinery-urges-restraint"]] },
@@ -660,6 +692,9 @@ const EVENTS = [
     s: [["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"],["CBS News","https://www.cbsnews.com/live-updates/iran-war-us-military-ai-weapons-oil/"]] },
 
   // Nov 25
+  { d: "2026-11-25", cat: "world", h: "Israeli judges urge prosecutors to drop the main charge against Netanyahu",
+    p: "The judges in Netanyahu's corruption trial recommended Wednesday that prosecutors drop the bribery case, the most serious of three, and questioned the rest. The recommendation is not binding. Israel's attorney general said she would consider it. Netanyahu called for the trial to end immediately.",
+    s: [["CNN","https://www.cnn.com/2026/11/25/middleeast/netanyahu-corruption-charges-legal-boost-intl"],["Al Jazeera","https://www.aljazeera.com/news/2026/11/26/netanyahus-corruption-trial-is-it-really-all-over"]] },
   { d: "2026-11-25", cat: "courts", h: "A judge blocks the FCC's early review of ABC's station licenses",
     p: "U.S. District Judge Loren AliKhan temporarily barred the FCC from moving ahead with an early review of ABC's broadcast licenses. She found ABC is likely to show the review was retaliation for its speech, which the First Amendment forbids. The order holds while ABC's lawsuit proceeds.",
     s: [["CBS News","https://www.cbsnews.com/news/judge-temporarily-blocks-fcc-from-reviewing-abc-licenses/"],["PBS NewsHour (AP)","https://www.pbs.org/newshour/nation/judge-blocks-fcc-from-early-license-review-for-abc-which-network-says-has-had-a-chilling-effect"]] },
@@ -1056,6 +1091,7 @@ const AHEAD = [
   ["Tue, Dec 1", "Estonia closes its border with Russia", "All road crossings shut for at least six months.", "world"],
   ["Tue, Dec 1", "Senate Democrats choose a leader", "Schumer vs. Van Hollen, by secret ballot.", "congress"],
   ["Wed, Dec 2", "Supreme Court hears AR-15 ban challenges", "Cases on Illinois and Connecticut bans on AR-15-style rifles.", "courts"],
+  ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot must find a majority or ask for two more weeks.", "world"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
   ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
@@ -1205,10 +1241,10 @@ const BILLS = [
     what: "Renews farm subsidies, crop insurance, conservation programs and SNAP food assistance. The last farm bill's extension expired Sept. 30.",
     votes: [{ ch: "House", y: 224, n: 200, seats: 435, note: "Passed April 30" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/7567", floor: "https://thefloorhq.com/bills/hr7567-119" },
-  { num: "Senate bill", title: "Modern Skies Act", status: "Introduced", topic: "Economy & Jobs", stage: 1,
+  { num: "S 5572", title: "Modern Skies Act", status: "In Committee", topic: "Economy & Jobs", stage: 2,
     what: "Provides about $30 billion to modernize air traffic control and upgrade airports and towers. Sen. Eric Schmitt (R-Mo.) introduced it Sept. 28.",
     votes: [],
-    gov: "https://www.congress.gov/search?q=%7B%22search%22%3A%22Modern+Skies+Act%22%7D" },
+    gov: "https://www.congress.gov/bill/119th-congress/senate-bill/5572", floor: "https://thefloorhq.com/bills/s5572-119" },
 ];
 const svgCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const billHTML = b => {
