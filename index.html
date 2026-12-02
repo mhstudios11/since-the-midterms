@@ -266,10 +266,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill-act.fresh::before { background: var(--accent); }
 .bill-head { display: grid; gap: 12px; }
 /* "View the bill" links on news stories, and the flash on the card they open. */
-.bill-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.bill-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; color: var(--accent); text-decoration: none; }
-.bill-link:hover { text-decoration: underline; }
-.bill-link svg { width: 14px; height: 14px; }
+/* Figma 187:7952: a right-aligned nav-style link 8px under the story, outside its colored rule. */
+.bill-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.bill-link { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 8px 12px; border-radius: 8px;
+  font: 500 1rem/1.5 var(--f-body); color: var(--nav-ink); text-decoration: none; }
+.bill-link:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.bill-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bill-link svg { width: 16px; height: 16px; }
 .bill { scroll-margin-top: 112px; }
 .bill.flash { animation: billflash 2.4s ease-out; }
 @keyframes billflash { 0%, 45% { box-shadow: 0 0 0 3px var(--accent), var(--shadow); } 100% { box-shadow: 0 0 0 3px transparent, var(--shadow); } }
@@ -1419,9 +1422,9 @@ const itemHTML = e => `
       <h3>${esc(e.h)}</h3>
       <p>${esc(e.p)}</p>
       <div class="src">${e.s.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")}</div>
-      ${e.bill ? `<div class="bill-links">${e.bill.map(n =>
-        `<a class="bill-link" href="#bills" data-bill="${esc(n)}">${e.bill.length > 1 ? "View " + esc(n) : "View the bill"}${ICON.go}</a>`).join("")}</div>` : ""}
     </article>
+    ${e.bill ? `<div class="bill-links">${e.bill.map(n =>
+      `<a class="bill-link" href="#bills" data-bill="${esc(n)}">${e.bill.length > 1 ? "View " + esc(n) : "View the Bill"}${ICON.go}</a>`).join("")}</div>` : ""}
     ${e.a ? `<div class="actions">${e.a.map(([kind, label, url]) => url.startsWith("#")
       ? `<a class="btn btn-${kind}" href="${url}"${url === "#reps" ? " data-locate" : ""}>${esc(label)}${ICON.go}</a>`
       : `<a class="btn btn-${kind}" href="${url}" target="_blank" rel="noopener">${esc(label)}${ICON[kind]}</a>`).join("")}</div>` : ""}
