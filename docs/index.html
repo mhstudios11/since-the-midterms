@@ -1465,7 +1465,7 @@ tl.innerHTML = days.map((d, i) => {
   const n = dayN(d);
   return `<section class="day" data-day="${d}">
     <h2 class="stamp"><span class="dn">${n === 0 ? "Election Day" : "Day " + n}</span>, ${fmt(d)}</h2>
-    ${i === 0 ? `<p class="cycle">News cycle updates at 8 AM and 4 PM ET</p>` : ""}
+    ${i === 0 ? `<p class="cycle">News cycle updates at 8am and 4pm ET</p>` : ""}
     <div class="items">${EVENTS.filter(e => e.d === d).map(itemHTML).join("")}</div>
     ${d !== TODAY ? `<button class="more day-more" type="button" aria-expanded="false" hidden><span class="more-label">See more</span><span class="caret" aria-hidden="true"></span></button>` : ""}
   </section>`;
