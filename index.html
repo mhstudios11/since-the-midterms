@@ -265,6 +265,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill-act.fresh { color: var(--accent); }
 .bill-act.fresh::before { background: var(--accent); }
 .bill-head { display: grid; gap: 12px; }
+/* "View the bill" links on news stories, and the flash on the card they open. */
+.bill-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bill-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; color: var(--accent); text-decoration: none; }
+.bill-link:hover { text-decoration: underline; }
+.bill-link svg { width: 14px; height: 14px; }
+.bill { scroll-margin-top: 112px; }
+.bill.flash { animation: billflash 2.4s ease-out; }
+@keyframes billflash { 0%, 45% { box-shadow: 0 0 0 3px var(--accent), var(--shadow); } 100% { box-shadow: 0 0 0 3px transparent, var(--shadow); } }
+@media (max-width: 760px) { .bill { scroll-margin-top: 24px; } }
 .bill-views { justify-content: flex-start; margin-inline: 0; }
 .bills-note { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
 .road-now { display: none; }
@@ -606,13 +615,13 @@ const EVENTS = [
   { d: "2026-12-01", cat: "congress", dev: true, h: "Huang tells the House he did not believe Alice Huang was a spy",
     p: "In a prepared statement, Nvidia's CEO said he does not believe he ever gave her sensitive information and that the company followed export laws. He said he made \"serious mistakes\" in his personal life. Trump said he has \"always felt very good\" about Huang. His public Senate hearing is Thursday.",
     s: [["CBS News","https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"],["CNBC","https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html"],["PBS NewsHour","https://www.pbs.org/newshour/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill"]] },
-  { d: "2026-12-01", cat: "congress", dev: true, h: "A Republican revolt stalls the House stock-trading ban",
+  { d: "2026-12-01", cat: "congress", dev: true, bill: ["HR 11142"], h: "A Republican revolt stalls the House stock-trading ban",
     p: "House leaders pulled the bill, H.R. 11142, from the floor Tuesday after a group of Republicans called it too weak. It would let members keep stocks they already own. The holdouts, including Reps. Chip Roy, Tim Burchett and Brian Fitzpatrick, want a tougher ban.",
     s: [["The Hill","https://thehill.com/homenews/house/6252206-house-gop-stock-ban-revolt/"],["Politico","https://www.politico.com/live-updates/2026/12/01/congress/another-floor-meltdown-01186666"]] },
-  { d: "2026-12-01", cat: "congress", h: "The House sends the permitting overhaul to Trump",
+  { d: "2026-12-01", cat: "congress", bill: ["HR 2347"], h: "The House sends the permitting overhaul to Trump",
     p: "The House passed H.R. 2347 249-176, after the Senate passed it 62-33 in November. It speeds up federal permits for energy, transmission and other big projects, and makes data centers pay for the new power they need. Trump backs it. Forty-six Democrats voted yes; environmental groups say it weakens bedrock protections.",
     s: [["CBS News","https://www.cbsnews.com/news/house-permitting-reform-bill/"],["Bloomberg","https://bloomberg.com/news/articles/2026-12-01/house-passes-landmark-permitting-overhaul-sending-bill-to-trump"],["PBS NewsHour","https://www.pbs.org/newshour/politics/house-passes-sweeping-overhaul-of-permitting-for-energy-and-infrastructure-projects"]] },
-  { d: "2026-12-01", cat: "congress", h: "The House passes a second Epstein files bill, 419-4",
+  { d: "2026-12-01", cat: "congress", bill: ["HR 185"], h: "The House passes a second Epstein files bill, 419-4",
     p: "Rep. Thomas Massie's bill would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more files. All four no votes were Republicans. Speaker Mike Johnson called it unnecessary but didn't fight it. It now needs the Senate and Trump.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/house-vote-second-epstein-files-bill-thomas-massie-justice-department-rcna612197"],["Axios","https://www.axios.com/2026/12/01/epstein-files-trump-massie-khanna-house-vote"],["Roll Call","http://www.rollcall.com/2026/12/01/second-epstein-files-bill-passes-house-massie-swan-song"]] },
   { d: "2026-12-01", cat: "iran", dev: true, h: "Trump says the U.S. is no longer looking for a deal with Iran",
@@ -772,7 +781,7 @@ const EVENTS = [
   { d: "2026-11-30", cat: "world", h: "Haloti Ngata, Super Bowl champion with the Ravens, dies at 42",
     p: "The team confirmed his death Monday. No cause was announced. Ngata was one of the top defensive tackles of his era and won the Super Bowl with Baltimore.",
     s: [["Baltimore Sun","https://www.baltimoresun.com/2026/11/30/ravens-legend-haloti-ngata-dies/"],["CBS Baltimore","https://www.cbsnews.com/baltimore/news/former-baltimore-ravens-defensive-lineman-haloti-ngata-dies-at-42/"]] },
-  { d: "2026-11-30", cat: "congress", dev: true, h: "Congress returns with 11 days to avoid a shutdown",
+  { d: "2026-11-30", cat: "congress", dev: true, bill: ["HR 6500"], h: "Congress returns with 11 days to avoid a shutdown",
     p: "Lawmakers came back Monday from Thanksgiving with government funding set to run out Dec. 11. Leaders in both parties hope to pass a short-term extension. Some Democrats want to use the deal to restrict money for the Iran war. The House is also expected to take up the permitting bill the Senate passed Nov. 19 and a ban on members of Congress buying stocks.",
     s: [["The Hill","https://thehill.com/newsletters/this-week-on-the-hill/6244314-congress-returns-government-funding-deadline/"],["WTOP","https://wtop.com/us-politics/2026/11/fw-post-holiday-push-for-congress-to-wrap-up-lame-duck-session/"],["KCRA","https://www.kcra.com/article/congress-thanksgiving-recess-little-time-government-shutdown/74556373"]] },
   { d: "2026-11-30", cat: "world", h: "A Paris court upholds Sarkozy's conviction and five-year sentence",
@@ -1110,7 +1119,7 @@ const EVENTS = [
     s: [["Rough Draft Atlanta","https://roughdraftatlanta.com/2026/11/21/raffensperger-certifies-georgia-election-results/"],["Donalsonville News","https://www.donalsonvillenews.com/2026/11/21/its-official-raffensperger-certifies-nov-3-election-results/"]] },
 
   // Nov 19
-  { d: "2026-11-19", cat: "congress", h: "The Senate passes a bipartisan bill to speed up permits for energy projects",
+  { d: "2026-11-19", cat: "congress", bill: ["HR 2347"], h: "The Senate passes a bipartisan bill to speed up permits for energy projects",
     p: "The Senate voted 62-33 for the Bipartisan American Affordability and Jobs Act, which would speed federal reviews for energy, transmission and other big projects. Senate Democratic leader Chuck Schumer and more than a dozen other Democrats voted yes. Many Democrats opposed it over weaker environmental protections, and Republican Sens. Josh Hawley and Mike Rounds voted no. The House is expected to vote after Thanksgiving.",
     s: [["CBS News","https://www.cbsnews.com/news/senate-bipartisan-permitting-reform-bill-energy-baaja-trump/"],["Roll Call","https://www.rollcall.com/2026/11/19/sweeping-permitting-overhaul-passes-senate-on-to-house"],["The Hill","https://thehill.com/homenews/senate/6229829-senate-passes-permitting-reform/"]] },
   { d: "2026-11-19", cat: "world", h: "The UN's top court rules that Myanmar committed genocide against the Rohingya",
@@ -1237,7 +1246,7 @@ const EVENTS = [
     s: [["TheStreet","https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-nov-10-2026"],["Yahoo Finance","https://finance.yahoo.com/markets/stocks/articles/stock-market-news-nov-11-095100012.html"]] },
 
   // Nov 9
-  { d: "2026-11-09", cat: "congress", h: "Congress returns for a lame-duck session with a shutdown deadline",
+  { d: "2026-11-09", cat: "congress", bill: ["HR 6500", "HR 8800", "HR 7567"], h: "Congress returns for a lame-duck session with a shutdown deadline",
     p: "Government funding runs out Dec. 11, and there's no deal yet. Lawmakers also have the defense bill, a farm bill and air-safety money on the list before the new Congress arrives in January. On day one, Massie introduced articles of impeachment against Hegseth over the Iran war.",
     s: [["Axios","https://www.axios.com/2026/11/09/congress-senioritis-lame-duck-shutdown-2026"],["Fox News","https://www.foxnews.com/politics/congress-returns-brutal-lame-duck-stretch-shutdown-deadline-leadership-races-closet-full-s"],["CNBC","https://www.cnbc.com/2026/11/10/pete-hegseth-impeachment-massie-iran.html"]] },
   { d: "2026-11-09", cat: "whitehouse", h: "Trump questions the results he said he'd accept",
@@ -1410,6 +1419,8 @@ const itemHTML = e => `
       <h3>${esc(e.h)}</h3>
       <p>${esc(e.p)}</p>
       <div class="src">${e.s.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")}</div>
+      ${e.bill ? `<div class="bill-links">${e.bill.map(n =>
+        `<a class="bill-link" href="#bills" data-bill="${esc(n)}">${e.bill.length > 1 ? "View " + esc(n) : "View the bill"}${ICON.go}</a>`).join("")}</div>` : ""}
     </article>
     ${e.a ? `<div class="actions">${e.a.map(([kind, label, url]) => url.startsWith("#")
       ? `<a class="btn btn-${kind}" href="${url}"${url === "#reps" ? " data-locate" : ""}>${esc(label)}${ICON.go}</a>`
@@ -1593,7 +1604,8 @@ const BILLS = [
     votes: [],
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/5572", floor: "https://thefloorhq.com/bills/s5572-119" },
 ];
-const svgCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const billId = n => "bill-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const svgCheck ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const billHTML = b => {
   const road = ROAD.map((step, i) => {
     const n = i + 1, cls = n < b.stage ? "done" : n === b.stage ? "edge" : "";
@@ -1605,7 +1617,7 @@ const billHTML = b => {
   const votes = b.votes.length ? `<div class="votes">${b.votes.map(v =>
     `<div class="vote"><div class="vote-h">${v.ch}: ${v.y}–${v.n}<span>${esc(v.note)}</span></div>
       <div class="votebar" role="img" aria-label="${v.ch}: ${v.y} yes, ${v.n} no"><span class="y" style="flex:${v.y}"></span><span class="o" style="flex:${Math.max(v.seats - v.y - v.n, 0)}"></span><span class="n" style="flex:${v.n}"></span></div></div>`).join("")}</div>` : "";
-  return `<article class="card bill">
+  return `<article class="card bill" id="${billId(b.num)}">
     <div class="bill-top"><span class="bill-num">${esc(b.num)} · 119th Congress</span>
       <div class="pills"><span class="pill${b.kind ? " " + b.kind : ""}">${esc(b.status)}</span><span class="pill topic">${esc(b.topic)}</span></div></div>
     ${b.act ? `<p class="bill-act${ago(b.act.d) <= 1 ? " fresh" : ""}">${esc(b.act.t)} ${when(b.act.d)}</p>` : ""}
@@ -1634,6 +1646,18 @@ document.getElementById("n-current").textContent = BILLS.filter(isCurrent).lengt
 document.getElementById("n-archive").textContent = BILLS.length - BILLS.filter(isCurrent).length;
 billViews.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) renderBills(c.dataset.view); });
 renderBills("current");
+// "View the bill" links in news stories open The Bills on that bill's card (in Current or Archive) and flash it.
+function showBill(num) {
+  const b = BILLS.find(x => x.num === num);
+  if (!b) return;
+  renderBills(isCurrent(b) ? "current" : "archive");
+  const card = document.getElementById(billId(num));
+  if (!card) return;
+  card.scrollIntoView({ block: "start" });
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+}
+let goBill = null;
+document.addEventListener("click", e => { const a = e.target.closest("a[data-bill]"); if (a) goBill = a.dataset.bill; });
 
 // The Reps. SENATORS: [state, name, party, DC office phone, contact form URL],
 // from Senate.gov's official list (senate.gov/general/contact_information/senators_cfm.xml), Dec 1, 2026.
@@ -1823,4 +1847,6 @@ function showTab() {
 }
 window.addEventListener("hashchange", () => { showTab(); window.scrollTo(0, 0); });
 showTab();
+// Runs after the tab switch above: a "View the bill" click lands on that bill's card.
+window.addEventListener("hashchange", () => { if (goBill && location.hash === "#bills") showBill(goBill); goBill = null; });
 </script>
