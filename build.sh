@@ -74,5 +74,8 @@ SW
 mkdir -p docs/assets
 cp assets/* docs/assets/
 cp manifest.webmanifest sw.js docs/
+# iPhones also look for these default addresses when a page's icon tag isn't available yet.
+cp assets/apple-touch-icon.png docs/apple-touch-icon.png
+cp assets/apple-touch-icon.png docs/apple-touch-icon-precomposed.png
 touch docs/.nojekyll
 echo "Built docs/index.html"
