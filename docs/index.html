@@ -208,6 +208,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 #days .day:not([hidden]) ~ .day:not([hidden]) { border-top: 1px solid var(--rule); margin-top: 72px; }
 .stamp { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; text-transform: uppercase; text-align: center; margin: 0 0 48px; }
 .stamp .dn { color: var(--accent); }
+.cycle { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-2); text-align: center; margin: -36px 0 48px; }
+.entry.capped { display: none !important; }
+.day-more { margin-top: 24px; }
 .label { align-self: start; display: grid; gap: 9px; }
 .sticky-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6.5rem); }
 .label .dn, .label h2 { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; margin: 0; }
@@ -267,6 +270,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill .actions { margin-top: 0; gap: 8px; justify-content: flex-end; }
 .bill-top { row-gap: 16px; }
 .bill h3 { margin-top: -9px; } /* card gap is 25px; number → pills → title all sit 16px apart */
+/* "Passed the House today": the bill's latest action. Accent when it happened today or yesterday. */
+.bill-act { margin: -9px 0 0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; color: var(--ink-2); }
+.bill-act::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--road-todo); flex: none; }
+.bill-act.fresh { color: var(--accent); }
+.bill-act.fresh::before { background: var(--accent); }
+.bill-head { display: grid; gap: 12px; }
+.bill-views { justify-content: flex-start; margin-inline: 0; }
+.bills-note { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
 .road-now { display: none; }
 @media (max-width: 760px) {
   /* Phones: compact dots, no step labels; the current step is written underneath. */
@@ -294,6 +305,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   appearance: none; -webkit-appearance: none; cursor: pointer; grid-row: 2; grid-column: 1;
 }
 .state-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.state-pick .locate { grid-row: 3; justify-self: start; border: 0; background: none; cursor: pointer; padding-left: 0; }
+.state-pick .locate:hover { background: none; text-decoration: underline; }
+.locate-msg { grid-row: 4; margin: 0; font-size: 0.9rem; color: var(--ink-2); }
 /* Custom chevron with room on the right (the browser's own arrow sat against the edge). */
 .state-pick::after {
   content: ""; grid-row: 2; grid-column: 1; justify-self: end; align-self: center; margin-right: 20px;
@@ -389,6 +403,7 @@ footer .credit a:hover { text-decoration: underline; }
   .tab[aria-selected="true"], .tab[aria-selected="true"]:hover { background: var(--navm-sel); color: var(--navm-sel-ink); }
   header.mast { padding-top: 40px; }
   .stamp { font-size: 2rem; margin-bottom: 32px; }
+  .cycle { margin: -20px 0 32px; }
   #days .day { padding-top: 40px; }
   .ahead { padding-top: 48px; }
   .cal ul, .ahead.few .cal ul { grid-template-columns: 1fr; gap: 16px; }
@@ -427,7 +442,7 @@ footer .credit a:hover { text-decoration: underline; }
   <header class="mast" id="mast">
     <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 1</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
-    <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources on every item.</p>
+    <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
 </div>
 
@@ -448,6 +463,13 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div id="bills-panel" role="tabpanel" aria-labelledby="tab-bills" hidden>
   <section class="wrap voice" aria-label="The Bills">
+    <div class="bill-head">
+      <div class="chips bill-views" id="bill-views" role="group" aria-label="Which bills to show">
+        <button class="chip" type="button" data-view="current" aria-pressed="true">Current <span class="n" id="n-current"></span></button>
+        <button class="chip" type="button" data-view="archive" aria-pressed="false">Archive <span class="n" id="n-archive"></span></button>
+      </div>
+      <p class="bills-note">Current shows bills that moved in the last three weeks, newest first. Older ones move to the archive.</p>
+    </div>
     <div class="bills" id="bill-list"></div>
   </section>
 </div>
@@ -457,6 +479,8 @@ footer .credit a:hover { text-decoration: underline; }
     <div class="state-pick">
       <label for="state">Your state</label>
       <select id="state"><option value="">Choose a state</option></select>
+      <button class="btn btn-ghost locate" type="button" id="locate">Use my location</button>
+      <p class="locate-msg" id="locate-msg" aria-live="polite" hidden></p>
     </div>
     <div class="reps" id="senators" aria-live="polite"></div>
     <div class="reps">
@@ -596,12 +620,12 @@ const EVENTS = [
   { d: "2026-12-01", cat: "congress", dev: true, h: "A Republican revolt stalls the House stock-trading ban",
     p: "House leaders pulled the bill, H.R. 11142, from the floor Tuesday after a group of Republicans called it too weak. It would let members keep stocks they already own. The holdouts, including Reps. Chip Roy, Tim Burchett and Brian Fitzpatrick, want a tougher ban.",
     s: [["The Hill","https://thehill.com/homenews/house/6252206-house-gop-stock-ban-revolt/"],["Politico","https://www.politico.com/live-updates/2026/12/01/congress/another-floor-meltdown-01186666"]] },
-  { d: "2026-12-01", cat: "congress", dev: true, h: "The permitting bill clears a key House hurdle",
-    p: "The House voted 213-210 Tuesday to set up a final vote on H.R. 2347, which speeds up permits for energy and other big projects. The Senate passed it 62-33. If the House passes it unchanged, it goes to Trump, who supports it. Environmental and tribal groups are fighting it.",
-    s: [["Washington Examiner","https://www.washingtonexaminer.com/daily-on-energy/4819230/daily-on-energy-presented-by-page-baaja-blasting-off/"],["The Hill","https://thehill.com/policy/energy-environment/6250766-permitting-reform-bill-baaja-house/"],["CBS News","https://www.cbsnews.com/news/baaja-bill-vote-permitting-reform-house/"]] },
-  { d: "2026-12-01", cat: "congress", dev: true, h: "The House takes up a second Epstein files bill",
-    p: "Leaders scheduled a vote for Tuesday afternoon on Rep. Thomas Massie's bill. It would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more files. It needs two-thirds to pass. Speaker Mike Johnson called it unnecessary. Massie forced the vote with 218 signatures.",
-    s: [["NBC News","https://www.nbcnews.com/politics/congress/house-vote-second-epstein-files-bill-thomas-massie-justice-department-rcna612197"],["ABC30 (ABC News)","https://abc30.com/story/house-vote-2nd-epstein-files-transparency-bill-seeking-release-more/20107397/"]] },
+  { d: "2026-12-01", cat: "congress", h: "The House sends the permitting overhaul to Trump",
+    p: "The House passed H.R. 2347 249-176, after the Senate passed it 62-33 in November. It speeds up federal permits for energy, transmission and other big projects, and makes data centers pay for the new power they need. Trump backs it. Forty-six Democrats voted yes; environmental groups say it weakens bedrock protections.",
+    s: [["CBS News","https://www.cbsnews.com/news/house-permitting-reform-bill/"],["Bloomberg","https://bloomberg.com/news/articles/2026-12-01/house-passes-landmark-permitting-overhaul-sending-bill-to-trump"],["PBS NewsHour","https://www.pbs.org/newshour/politics/house-passes-sweeping-overhaul-of-permitting-for-energy-and-infrastructure-projects"]] },
+  { d: "2026-12-01", cat: "congress", h: "The House passes a second Epstein files bill, 419-4",
+    p: "Rep. Thomas Massie's bill would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more files. All four no votes were Republicans. Speaker Mike Johnson called it unnecessary but didn't fight it. It now needs the Senate and Trump.",
+    s: [["NBC News","https://www.nbcnews.com/politics/congress/house-vote-second-epstein-files-bill-thomas-massie-justice-department-rcna612197"],["Axios","https://www.axios.com/2026/12/01/epstein-files-trump-massie-khanna-house-vote"],["Roll Call","http://www.rollcall.com/2026/12/01/second-epstein-files-bill-passes-house-massie-swan-song"]] },
   { d: "2026-12-01", cat: "iran", dev: true, h: "Trump says the U.S. is no longer looking for a deal with Iran",
     p: "\"We don't think we need an agreement any longer,\" Trump said Tuesday. He said the naval blockade would stay as long as needed. Iran's parliament speaker said the Strait of Hormuz will not reopen until the blockade ends.",
     s: [["CBS News","https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"],["Yahoo News (Reuters)","https://www.yahoo.com/news/articles/trump-says-us-not-looking-181338142.html"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack"]] },
@@ -1274,34 +1298,38 @@ const EVENTS = [
 ];
 
 const STATS = [
+  ["71%", "of Americans want Congress to pass a law ending the Iran war, including 51% of Republicans", "Reuters/Ipsos poll, Nov 2026"],
+  ["8 in 10", "voters say lowering costs should be a top priority for the next Congress", "AP-NORC poll, Oct 2026"],
   ["1M+", "signed a petition asking House Democrats to pick a Speaker other than Hakeem Jeffries", "Change.org, as reported Nov 13–14"],
-  ["90K+", "signed a petition to draft Rep. Ayanna Pressley for Speaker", "The Hill, Common Dreams"],
   ["39%", "of voters named the economy the most important issue, ahead of democracy at 32%", "NBC News exit poll"],
-  ["88%", "of voters were concerned about grocery costs. 87% were concerned about gas prices.", "NBC News exit poll"],
 ];
 
 const HOUSE = "https://www.house.gov/representatives/find-your-representative";
 const ICON = {
   ghost: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   solid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/><path d="M12 20h8"/></svg>',
+  go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
 };
 
+// The People's Voice: polls and petitions on what voters want, newest first. on = the date of the news.
+// Contact buttons go to The Reps tab (#reps), which can pick the reader's state from their location.
 const PEOPLE = [
-  { cat: "people", h: "More than a million people ask House Democrats for a different Speaker",
-    p: "A Change.org petition titled \"House Democrats: Choose a New Speaker\" asks members to vote for someone other than Hakeem Jeffries in January. It passed 1 million signatures within about a week, helped by actor Mark Ruffalo, and reports put it near 1.2 million by Nov. 13. Its creator discloses that she is paid in connection with the petition. No House Democrat has challenged Jeffries, and Rep. Jim Himes says Jeffries \"absolutely will be speaker.\" On Nov. 18, the caucus nominated him 251–11.",
-    a: [["ghost","Contact Your Rep",HOUSE],["solid","Sign the Petition","https://www.change.org/p/house-democrats-choose-a-new-speaker"]],
-    s: [["Common Dreams","https://www.commondreams.org/news/petition-opposing-hakeem-jeffries-for-speaker"],["Newsweek","https://www.newsweek.com/petition-to-replace-jeffries-hits-500k-as-ruffalo-wades-in-12668658"],["Atlanta Black Star","https://atlantablackstar.com/?p=801534"],["Daily Signal","https://www.dailysignal.com/2026/11/13/left-wants-different-speaker-jeffries/"]] },
-  { cat: "people", h: "Progressives push Ayanna Pressley as the alternative",
-    p: "A second petition, to draft the Massachusetts congresswoman for Speaker, has passed 90,000 signatures. Pressley hasn't said she will run.",
-    a: [["ghost","Contact Your Rep",HOUSE],["solid","Sign the Petition","https://www.change.org/p/make-ayanna-pressley-the-speaker-of-the-house"]],
-    s: [["The Hill","https://thehill.com/homenews/house/6217461-petition-pressley-speaker-house/"],["Common Dreams","https://www.commondreams.org/news/ayanna-pressley-for-speaker"],["TheGrio","https://thegrio.com/2026/11/12/progressives-want-ayanna-pressley-not-hakeem-jeffries-as-next-house-speaker/"]] },
-  { cat: "people", h: "Pressure on Schumer turns into a real race",
-    p: "Petitions to remove Chuck Schumer as the Senate's Democratic leader have circulated since Election Day, and the Democratic Socialists of America back Chris Van Hollen's challenge. Cory Booker, re-elected Nov. 3, is often named as another alternative but hasn't entered. Senators decide by secret ballot on Dec. 1, and prediction markets still favor Schumer.",
-    a: [["ghost","Contact Your Senators","https://www.senate.gov/senators/senators-contact.htm"],["solid","Sign the Petition","https://www.change.org/p/replace-chuck-schumer-as-senate-majority-leader"]],
-    s: [["Newsweek (petitions)","https://www.newsweek.com/petitions-to-replace-chuck-schumer-pass-100000-signatures-day-after-launch-12674387"],["Ahram Online","https://english.ahram.org.eg/News/581906.aspx"],["Newsweek (DSA)","https://www.newsweek.com/chuck-schumer-senate-democratic-leader-challenge-dsa-12714492"],["Newsweek (alternatives)","https://www.newsweek.com/chuck-schumer-favorites-replace-democratic-senate-leader-12656990"],["CNN","https://www.cnn.com/2026/11/12/politics/chris-van-hollen-chuck-schumer-senate-democratic-leader"]] },
-  { cat: "people", h: "Voters said prices drove their vote",
-    p: "In NBC's exit poll, the economy topped the list of issues, and large majorities worried about the cost of groceries, gas, utilities and health care. Before the election, Gallup found the Iran war was extremely important to 58% of Democrats and 35% of Republicans.",
-    s: [["NBC News exit poll","https://www.nbcnews.com/politics/2026-election/exit-poll-trump-midterms-voters-economy-disapproval-rcna607045"],["Gallup","https://news.gallup.com/poll/716333/issues-voters-say-matter-midterm.aspx"],["Inside Political Law","https://www.insidepoliticallaw.com/2026/11/05/what-the-2026-exit-polls-signal-for-democratic-investigations-in-congress/"]] },
+  { cat: "people", on: "2026-12-01", h: "Petitions asked for new leadership. Senate Democrats kept Schumer.",
+    p: "Senate Democrats re-elected Chuck Schumer as their leader 38-12 in a secret ballot, over Sen. Chris Van Hollen. Petitions to replace Schumer drew more than 100,000 signatures within a day of launching after the election. He becomes majority leader in January.",
+    a: [["ghost","Contact Your Senators","#reps"]],
+    s: [["CNBC","https://www.cnbc.com/2026/12/01/senate-democrats-schumer-van-hollen.html"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/01/schumer-van-hollen-face-off-today-senate-majority-leader/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/1/democrats-pick-old-guard-schumer-in-senate-majority-leader-race"],["Newsweek (petitions)","https://www.newsweek.com/petitions-to-replace-chuck-schumer-pass-100000-signatures-day-after-launch-12674387"]] },
+  { cat: "people", on: "2026-11-18", h: "A million people asked for a different Speaker. House Democrats picked Jeffries.",
+    p: "A Change.org petition asking House Democrats to choose someone other than Hakeem Jeffries passed 1 million signatures within about a week of the election. Its creator discloses that she is paid in connection with it. On Nov. 18, House Democrats nominated Jeffries 251-11. The full House votes when the new Congress meets in January.",
+    a: [["ghost","Contact Your Rep","#reps"],["solid","Sign the Petition","https://www.change.org/p/house-democrats-choose-a-new-speaker"]],
+    s: [["Common Dreams","https://www.commondreams.org/news/petition-opposing-hakeem-jeffries-for-speaker"],["Newsweek","https://www.newsweek.com/petition-to-replace-jeffries-hits-500k-as-ruffalo-wades-in-12668658"],["Atlanta Black Star","https://atlantablackstar.com/?p=801534"]] },
+  { cat: "people", on: "2026-11-10", h: "Most Americans want Congress to end the Iran war",
+    p: "In a Reuters/Ipsos poll, 71% of Americans said Congress should pass a law ending the war with Iran, including 93% of Democrats and 51% of Republicans. Democrats take control of both chambers Jan. 3, but Trump could veto such a bill.",
+    a: [["ghost","Contact Your Reps","#reps"]],
+    s: [["Reuters via Business Day","https://www.businessday.co.za/world/americas/2026-11-10-most-americans-want-congress-to-end-trumps-iran-war/"],["KTVU (Fox)","https://www.ktvu.com/news/americans-want-congress-end-iran-war-poll"],["IBTimes","https://www.ibtimes.com/reuters-ipsos-poll-americans-end-iran-war-3809608"]] },
+  { cat: "people", on: "2026-11-04", h: "Voters want lower prices first",
+    p: "About 8 in 10 voters in an AP-NORC poll said lowering costs should be a top priority for the next Congress. Only about 2 in 10 said the same of backing Trump's agenda. In NBC's exit poll, the economy topped the list of issues.",
+    a: [["ghost","Contact Your Reps","#reps"]],
+    s: [["The Hill (AP-NORC)","https://thehill.com/homenews/campaign/6164973-voters-want-iran-war-end-survey/"],["U.S. News (AP)","https://www.usnews.com/news/us/articles/2026-10-22/voters-want-the-next-congress-to-focus-on-costs-and-iran-not-on-trump-a-new-ap-norc-poll-shows"],["NBC News exit poll","https://www.nbcnews.com/politics/2026-election/exit-poll-trump-midterms-voters-economy-disapproval-rcna607045"]] },
 ];
 
 // Phosphor icons (MIT), exported from the Figma file
@@ -1362,7 +1390,6 @@ const RACES_NOTABLE = [
 
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
-  ["Tue, Dec 1", "House votes on permitting and Epstein bills", "Final votes on H.R. 2347 and a second Epstein files bill (H.R. 185) were set for the afternoon.", "congress"],
   ["Tue, Dec 1", "Baseball's labor deal expires", "Owners are expected to lock players out after 11:59 p.m. ET.", "economy"],
   ["Dec 1–2", "Dangerous flooding possible in Los Angeles", "A rare Level 4 of 4 flash flood risk, with some evacuation orders near burn scars.", "disaster"],
   ["Wed, Dec 2", "Supreme Court hears AR-15 ban challenges", "Cases on Illinois and Connecticut bans on AR-15-style rifles.", "courts"],
@@ -1380,17 +1407,24 @@ const AHEAD = [
 const dayN = d => Math.round((Date.parse(d) - Date.parse(ELECTION)) / 864e5);
 const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+// Dates in the viewer's own calendar: "today", "yesterday", or "on Nov 19".
+const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+const TODAY = ymd(new Date()), YESTERDAY = ymd(new Date(Date.now() - 864e5));
+const ago = d => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5);
+const short = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const when = d => d === TODAY ? "today" : d === YESTERDAY ? "yesterday" : "on " + short(d);
 
 const itemHTML = e => `
   <div class="entry" data-cat="${e.cat}">
     <article class="item" style="--c: var(${CATS[e.cat].c})">
-      <span class="cat">${CATS[e.cat].label}${e.dev ? " · Still developing" : ""}</span>
+      <span class="cat">${CATS[e.cat].label}${e.on ? " · " + short(e.on) : ""}${e.dev ? " · Still developing" : ""}</span>
       <h3>${esc(e.h)}</h3>
       <p>${esc(e.p)}</p>
       <div class="src">${e.s.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")}</div>
     </article>
-    ${e.a ? `<div class="actions">${e.a.map(([kind, label, url]) =>
-      `<a class="btn btn-${kind}" href="${url}" target="_blank" rel="noopener">${esc(label)}${ICON[kind]}</a>`).join("")}</div>` : ""}
+    ${e.a ? `<div class="actions">${e.a.map(([kind, label, url]) => url.startsWith("#")
+      ? `<a class="btn btn-${kind}" href="${url}"${url === "#reps" ? " data-locate" : ""}>${esc(label)}${ICON.go}</a>`
+      : `<a class="btn btn-${kind}" href="${url}" target="_blank" rel="noopener">${esc(label)}${ICON[kind]}</a>`).join("")}</div>` : ""}
   </div>`;
 
 // Senate seat bar: 56 D, 44 R
@@ -1400,13 +1434,36 @@ document.getElementById("senatebar").innerHTML =
 // Timeline
 const days = [...new Set(EVENTS.map(e => e.d))].sort().reverse();
 const tl = document.getElementById("days");
-tl.innerHTML = days.map(d => {
+// Every day but today shows its first 6 stories, with "See more" for the rest.
+tl.innerHTML = days.map((d, i) => {
   const n = dayN(d);
   return `<section class="day" data-day="${d}">
     <h2 class="stamp"><span class="dn">${n === 0 ? "Election Day" : "Day " + n}</span>, ${fmt(d)}</h2>
+    ${i === 0 ? `<p class="cycle">News cycle updates at 8 AM and 4 PM ET</p>` : ""}
     <div class="items">${EVENTS.filter(e => e.d === d).map(itemHTML).join("")}</div>
+    ${d !== TODAY ? `<button class="more day-more" type="button" aria-expanded="false" hidden><span class="more-label">See more</span><span class="caret" aria-hidden="true"></span></button>` : ""}
   </section>`;
 }).join("") + `<p class="empty" id="empty" hidden>Nothing in this topic yet.</p>`;
+const CAP = 6;
+function capDays() {
+  tl.querySelectorAll(".day").forEach(day => {
+    const btn = day.querySelector(".day-more");
+    if (!btn) return;
+    const open = btn.getAttribute("aria-expanded") === "true";
+    const shown = [...day.querySelectorAll(".entry")].filter(en => !en.hidden);
+    shown.forEach((en, i) => en.classList.toggle("capped", !open && i >= CAP));
+    btn.hidden = shown.length <= CAP;
+    btn.querySelector(".more-label").textContent = open ? "See less" : `See ${shown.length - CAP} more`;
+  });
+}
+tl.addEventListener("click", e => {
+  const btn = e.target.closest(".day-more");
+  if (!btn) return;
+  const open = btn.getAttribute("aria-expanded") !== "true";
+  btn.setAttribute("aria-expanded", String(open));
+  capDays();
+  if (!open) btn.closest(".day").scrollIntoView({ block: "start" });
+});
 
 // The people
 document.getElementById("stats").innerHTML = STATS.map(([big, p, from]) =>
@@ -1446,9 +1503,11 @@ function apply(k) {
   });
   document.getElementById("empty").hidden = any;
   renderCal(k);
+  capDays();
 }
 chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) apply(b.dataset.k); });
 try { localStorage.removeItem("stm-filter"); } catch (e) {}
+capDays();
 
 // Upcoming
 // Only dates in the selected topic are shown; the section hides when none match.
@@ -1499,39 +1558,48 @@ document.getElementById("races-notable").innerHTML = RACES_NOTABLE.map(r =>
 // votes: yes/no counts; seats = chamber size, so the gray slice is members not voting.
 const ROAD = ["Introduced", "In Committee", "On the Floor", "Passed a Chamber", "Passed Congress", "To President", "Became Law"];
 const BILLS = [
+  { num: "HR 2347", title: "Bipartisan American Affordability and Jobs Act of 2026", status: "Passed Congress", topic: "Economy & Jobs", stage: 5,
+    act: { d: "2026-12-01", t: "Passed Congress" },
+    what: "Speeds up federal reviews and permits for energy, transmission and other big projects, and makes data centers pay for the new power they need. The Senate put it into an unrelated House bill; the House passed that text unchanged, so it goes to Trump, who backs it.",
+    votes: [{ ch: "House", y: 249, n: 176, seats: 435, note: "Passed Dec. 1" }, { ch: "Senate", y: 62, n: 33, seats: 100, note: "Passed Nov. 19" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/2347", floor: "https://thefloorhq.com/bills/hr2347-119" },
+  { num: "HR 185", title: "Epstein Files Transparency Act II", status: "Passed House", topic: "Ethics", stage: 4,
+    act: { d: "2026-12-01", t: "Passed the House" },
+    what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill. It now needs the Senate.",
+    votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
+  { num: "HR 11142", title: "Stop Insider Trading Act", status: "Pulled from a vote", topic: "Ethics", stage: 2,
+    act: { d: "2026-12-01", t: "Pulled from a House vote" },
+    what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead. Leaders pulled it after Republicans called it too weak.",
+    votes: [],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/11142", floor: "https://thefloorhq.com/bills/hr11142-119" },
   { num: "HR 6500", title: "Continuing Appropriations and Extensions Act, 2027", status: "Current law", kind: "law", topic: "Economy & Jobs", stage: 7,
+    pin: "2026-12-11",
     what: "Keeps the federal government funded at last year's levels through Dec. 11, 2026, while Congress works on full-year spending bills.",
     votes: [{ ch: "House", y: 370, n: 48, seats: 435, note: "Passed Sept. 1" }, { ch: "Senate", y: 90, n: 6, seats: 100, note: "Passed Aug. 8" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/6500", floor: "https://thefloorhq.com/bills/hr6500-119" },
-  { num: "HR 185", title: "Epstein Files Transparency Act II", status: "On the Floor", topic: "Ethics", stage: 3,
-    what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill.",
-    votes: [],
-    gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
-  { num: "HR 11142", title: "Stop Insider Trading Act", status: "Introduced", topic: "Ethics", stage: 2,
-    what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead.",
-    votes: [],
-    gov: "https://www.congress.gov/bill/119th-congress/house-bill/11142", floor: "https://thefloorhq.com/bills/hr11142-119" },
   { num: "HR 7008", title: "Stop Insider Trading Act", status: "Stalled", topic: "Ethics", stage: 4,
+    act: { d: "2026-09-30", t: "Fell short in the Senate" },
     what: "Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead.",
     votes: [{ ch: "House", y: 232, n: 198, seats: 435, note: "Passed July 22" }, { ch: "Senate", y: 53, n: 47, seats: 100, note: "Fell short of the 60 needed to advance, Sept. 30" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/7008", floor: "https://thefloorhq.com/bills/hr7008-119" },
   { num: "H.Con.Res. 89", title: "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran", status: "Failed in Senate", kind: "failed", topic: "National Security", stage: 4,
+    act: { d: "2026-09-24", t: "Failed in the Senate" },
     what: "Directs the president to remove U.S. forces from hostilities with Iran unless Congress declares war or authorizes force. It still allows the U.S. to defend itself and its allies from an imminent attack.",
     votes: [{ ch: "House", y: 214, n: 208, seats: 435, note: "Passed July 23" }, { ch: "Senate", y: 49, n: 50, seats: 100, note: "Failed Sept. 24" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89", floor: "https://thefloorhq.com/bills/hconres89-119" },
   { num: "HR 8800", title: "National Defense Authorization Act for Fiscal Year 2027", status: "Passed House", topic: "National Security", stage: 4,
+    act: { d: "2026-07-22", t: "Passed the House" },
     what: "Sets Pentagon policy and spending limits for the year, including troop pay raises. Congress has passed one every year for more than six decades.",
     votes: [{ ch: "House", y: 216, n: 212, seats: 435, note: "Passed July 22" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/8800", floor: "https://thefloorhq.com/bills/hr8800-119" },
   { num: "HR 7567", title: "Farm, Food, and National Security Act of 2026", status: "Passed House", topic: "Economy & Jobs", stage: 4,
+    act: { d: "2026-04-30", t: "Passed the House" },
     what: "Renews farm subsidies, crop insurance, conservation programs and SNAP food assistance. The last farm bill's extension expired Sept. 30.",
     votes: [{ ch: "House", y: 224, n: 200, seats: 435, note: "Passed April 30" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/7567", floor: "https://thefloorhq.com/bills/hr7567-119" },
-  { num: "HR 2347", title: "Bipartisan American Affordability and Jobs Act of 2026", status: "Passed Senate", topic: "Economy & Jobs", stage: 4,
-    what: "Speeds up federal reviews and permits for energy, transmission and other big projects. The Senate put it into an unrelated House bill, so the House must vote on the new text.",
-    votes: [{ ch: "Senate", y: 62, n: 33, seats: 100, note: "Passed Nov. 19" }],
-    gov: "https://www.congress.gov/bill/119th-congress/house-bill/2347", floor: "https://thefloorhq.com/bills/hr2347-119" },
   { num: "S 5572", title: "Modern Skies Act", status: "In Committee", topic: "Economy & Jobs", stage: 2,
+    act: { d: "2026-09-28", t: "Introduced in the Senate" },
     what: "Provides about $30 billion to modernize air traffic control and upgrade airports and towers. Sen. Eric Schmitt (R-Mo.) introduced it Sept. 28.",
     votes: [],
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/5572", floor: "https://thefloorhq.com/bills/s5572-119" },
@@ -1551,6 +1619,7 @@ const billHTML = b => {
   return `<article class="card bill">
     <div class="bill-top"><span class="bill-num">${esc(b.num)} · 119th Congress</span>
       <div class="pills"><span class="pill${b.kind ? " " + b.kind : ""}">${esc(b.status)}</span><span class="pill topic">${esc(b.topic)}</span></div></div>
+    ${b.act ? `<p class="bill-act${ago(b.act.d) <= 1 ? " fresh" : ""}">${esc(b.act.t)} ${when(b.act.d)}</p>` : ""}
     <h3>${esc(b.title)}</h3>
     <p class="what">${esc(b.what)}</p>
     <div class="road-wrap"><ol class="road" style="--p:${Math.round((b.stage - 1) / 6 * 100)}%" aria-label="Progress: ${ROAD[b.stage - 1]}">${road}</ol>${now}</div>
@@ -1561,7 +1630,21 @@ const billHTML = b => {
     </div>
   </article>`;
 };
-document.getElementById("bill-list").innerHTML = BILLS.map(billHTML).join("");
+// Current: bills with action in the last 21 days, or pinned until a date (like a funding deadline).
+// Everything else is in the archive. Both lists put the most recent action first.
+const isCurrent = b => (b.pin && b.pin >= TODAY) || (b.act && ago(b.act.d) <= 21);
+const byRecent = (a, b) => (b.act ? b.act.d : "").localeCompare(a.act ? a.act.d : "");
+const billViews = document.getElementById("bill-views");
+function renderBills(view) {
+  const list = BILLS.filter(b => !!isCurrent(b) === (view === "current")).sort(byRecent);
+  document.getElementById("bill-list").innerHTML = list.length ? list.map(billHTML).join("")
+    : `<p class="empty">${view === "current" ? "No bills have moved in the last three weeks." : "Nothing in the archive yet."}</p>`;
+  billViews.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.view === view)));
+}
+document.getElementById("n-current").textContent = BILLS.filter(isCurrent).length;
+document.getElementById("n-archive").textContent = BILLS.length - BILLS.filter(isCurrent).length;
+billViews.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) renderBills(c.dataset.view); });
+renderBills("current");
 
 // The Reps. SENATORS: [state, name, party, DC office phone, contact form URL],
 // from Senate.gov's official list (senate.gov/general/contact_information/senators_cfm.xml), Dec 1, 2026.
@@ -1690,6 +1773,39 @@ function showSenators() {
 stateSel.addEventListener("change", showSenators);
 try { const saved = localStorage.getItem("stm-state"); if (saved && STATES[saved]) stateSel.value = saved; } catch (e) {}
 showSenators();
+
+// "Use my location": the browser asks first. The state is found on this device from simplified
+// state outlines (assets/states.json, from US Atlas); the location is never sent anywhere.
+let STATE_SHAPES = null;
+const inRing = (r, x, y) => {
+  let c = 0;
+  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+    const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c ^= 1;
+  }
+  return c;
+};
+const locateMsg = document.getElementById("locate-msg");
+const say = t => { locateMsg.textContent = t; locateMsg.hidden = !t; };
+async function locateState() {
+  if (!navigator.geolocation) return say("Your browser can't share a location. Choose your state above.");
+  say("Finding your state. Your location stays on this device.");
+  try {
+    const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }));
+    if (!STATE_SHAPES) STATE_SHAPES = await fetch("assets/states.json").then(r => { if (!r.ok) throw new Error("shapes"); return r.json(); });
+    const y = pos.coords.latitude, x = pos.coords.longitude > 0 ? pos.coords.longitude - 360 : pos.coords.longitude;
+    const hit = Object.keys(STATE_SHAPES).find(k => STATE_SHAPES[k].reduce((c, r) => c ^ inRing(r, x, y), 0));
+    if (hit && STATES[hit]) { stateSel.value = hit; showSenators(); say(`Showing ${STATES[hit]}, based on your location. Not right? Choose your state above.`); }
+    else if (hit === "DC") say("Washington, D.C. has no senators. Use the House finder below for your delegate.");
+    else say("We couldn't match your location to a state. Choose yours above.");
+  } catch (err) {
+    say(err && err.code === 1 ? "Location is turned off for this site. Choose your state above." : "We couldn't get your location. Choose your state above.");
+  }
+}
+document.getElementById("locate").addEventListener("click", locateState);
+stateSel.addEventListener("change", () => say(""));
+// Contact buttons elsewhere open The Reps; if no state is chosen yet, offer the location lookup.
+document.addEventListener("click", e => { if (e.target.closest("a[data-locate]") && !stateSel.value) locateState(); });
 
 // Tabs: #timeline (default), #bills, #reps, #peoples-voice, #election-results
 const TABS = { "timeline": ["tab-timeline", "timeline-panel"], "bills": ["tab-bills", "bills-panel"], "reps": ["tab-contact", "contact-panel"], "peoples-voice": ["tab-voice", "voice-panel"], "election-results": ["tab-results", "results-panel"] };
