@@ -287,7 +287,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill-act::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--road-todo); flex: none; }
 .bill-act.fresh { color: var(--accent); }
 .bill-act.fresh::before { background: var(--accent); }
-.bill-head { display: grid; gap: 12px; }
+.bill-head { display: grid; gap: 12px; justify-items: center; text-align: center; }
 /* "View the bill" links on news stories, and the flash on the card they open. */
 /* Figma 187:7952: a right-aligned nav-style link 8px under the story, outside its colored rule. */
 .bill-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
@@ -300,7 +300,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill.flash { animation: billflash 2.4s ease-out; }
 @keyframes billflash { 0%, 45% { box-shadow: 0 0 0 3px var(--accent), var(--shadow); } 100% { box-shadow: 0 0 0 3px transparent, var(--shadow); } }
 @media (max-width: 760px) { .bill { scroll-margin-top: 24px; } }
-.bill-views { justify-content: flex-start; margin-inline: 0; }
+.bill-views { justify-content: center; margin-inline: auto; }
 .bills-note { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
 .road-now { display: none; }
 @media (max-width: 760px) {
