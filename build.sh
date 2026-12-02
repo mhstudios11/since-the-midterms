@@ -14,6 +14,18 @@ mkdir -p docs
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Web app: installable on Android (manifest) and iPhone (Add to Home Screen), with a tab icon. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131c" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Midterms">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
@@ -49,9 +61,18 @@ HEAD
 </script>
 COUNTER
   fi
+  # Offline support for the installed app (sw.js). Public build only.
+  cat <<'SW'
+<script>
+if ("serviceWorker" in navigator && /^(sincethemidterms\.org|localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+}
+</script>
+SW
   printf '\n</body>\n</html>\n'
 } > docs/index.html
 mkdir -p docs/assets
 cp assets/* docs/assets/
+cp manifest.webmanifest sw.js docs/
 touch docs/.nojekyll
 echo "Built docs/index.html"
