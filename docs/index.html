@@ -464,7 +464,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 1</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Wed, Dec 2</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -631,14 +631,49 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 2
+  { d: "2026-12-02", cat: "economy", dev: true, h: "Baseball owners lock out the players",
+    p: "The lockout began at 12:01 a.m. ET Wednesday, after the labor deal expired without a new one. Commissioner Rob Manfred announced it in a letter to fans. Trades and free-agent signings are frozen. The main fight is over the owners' push for a salary cap, which the players' union opposes. It is baseball's second work stoppage in five years.",
+    s: [["NPR","https://www.npr.org/2026/12/02/g-s1-156560/mlb-lockout-salary-cap"],["Yahoo Sports","https://sports.yahoo.com/mlb/articles/mlb-lockout-begins-failure-agree-072905174.html"],["ClickOnDetroit (AP)","https://www.clickondetroit.com/sports/2026/12/02/what-happens-next-after-major-league-baseball-lockout-begins-how-it-compares-to-last-work-stoppage/"]] },
+  { d: "2026-12-02", cat: "courts", h: "The Supreme Court hears challenges to AR-15 bans today",
+    p: "The justices take up cases on Connecticut and Cook County, Illinois, bans on AR-15-style rifles. Challengers, backed by the Trump administration, say the guns are in common use and protected by the Second Amendment. The states say they are unusually dangerous weapons.",
+    s: [["NPR","https://www.npr.org/2026/12/02/nx-s1-6037796/supreme-court-ar-15-semi-automatic-weapon-ban"],["CBS News","https://www.cbsnews.com/news/supreme-court-to-weigh-ban-ar-15-rifles-guns/"],["Time","https://time.com/article/2026/12/02/supreme-court-ar-15-assault-semiautomatic-rifle-bans-constitutional-arguments/"]] },
+  { d: "2026-12-02", cat: "congress", dev: true, bill: ["HR 6500"], h: "Senate Democrats want to cut off Iran war money in the funding bill",
+    p: "Sens. Tammy Duckworth, Tim Kaine and Jeff Merkley want to add a ban on Pentagon money for force against Iran without Congress's approval to the stopgap needed by Dec. 11. It counts enforcing the naval blockade as force but allows self-defense. The bill needs 60 Senate votes. Sen. Susan Collins said she is open to some limits, while Armed Services Chairman Roger Wicker said the language needs more work.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/02/iran-trump-hormuz-oil-.html"],["Breaking Defense","https://breakingdefense.com/2026/12/senate-democrats-propose-adding-iran-war-funding-restrictions-to-cr/"],["The Hill","https://thehill.com/homenews/senate/6252417-democrats-republicans-negotiate-cr/"]] },
+  { d: "2026-12-02", cat: "outages", dev: true, h: "Duffy faces senators over the flight halt and a $50 billion request",
+    p: "Transportation Secretary Sean Duffy is set to testify Wednesday morning before a Senate aviation subcommittee about the Nov. 13 nationwide ground stop. After the outage, he nearly doubled his funding request for air traffic control upgrades to $50 billion. Some key lawmakers say Congress may not approve all of it.",
+    s: [["ABC News","https://abcnews.com/Politics/transportation-secretary-duffy-testify-ground-stop-50b-funding/story?id=138536973"],["PBS NewsHour","https://www.pbs.org/newshour/politics/watch-live-duffy-expected-to-testify-in-senate-hearing-on-preventing-the-next-ground-stop"]] },
+  { d: "2026-12-02", cat: "iran", dev: true, h: "Iran says more tankers caught fire after hitting mines",
+    p: "Iran's Revolutionary Guard said tankers trying to pass through the Strait of Hormuz caught fire after striking mines. Reports differ on how many, and Iran's claims have not been independently confirmed. Separately, Iranian media said a cargo ship carrying Russian corn sank at the Caspian port of Anzali, with crew members missing. State TV blamed bad weather and technical problems.",
+    s: [["Jerusalem Post","http://www.jpost.com/middle-east/iran-news/article-916815"],["Saudi Gazette","https://saudigazette.com.sa/article/666687/world/iran-says-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz"],["CBS News","https://cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue"]] },
+  { d: "2026-12-02", cat: "iran", h: "Russia is helping Iran build long-range missile engines, WSJ reports",
+    p: "Western officials told The Wall Street Journal that Russian specialists are helping Iran rebuild an engine used in North Korean intercontinental missiles. Such missiles could one day reach the U.S. and Europe. Officials said Iran still lacks other key pieces, which could take years. Trump has been briefed, the paper reported.",
+    s: [["Iran International","https://www.iranintl.com/en/202612024006"],["Yahoo News (Jerusalem Post)","https://www.yahoo.com/news/world/articles/russia-helping-iran-develop-long-124118366.html"]] },
+  { d: "2026-12-02", cat: "world", dev: true, h: "Kim and Xi agree to defend each other's sovereignty and security",
+    p: "North Korean state media said Kim Jong Un and Xi Jinping agreed to deepen cooperation during Kim's first state visit to China. Xi called the talks fruitful. Neither side mentioned North Korea's nuclear weapons or talks with Washington. Kim was expected to tour economic sites before going home.",
+    s: [["NPR","https://npr.org/2026/12/02/nx-s1-6061713/china-north-korea"],["Korea Herald","https://www.koreaherald.com/article/10957074"],["Korea Times","https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261202/n-koreas-kim-xi-agree-on-jointly-defending-sovereignty-security-in-beijing-talks-kcna"]] },
+
   // Dec 1
+  { d: "2026-12-01", cat: "economy", h: "Warren Buffett, the \"Oracle of Omaha,\" dies at 96",
+    p: "Berkshire Hathaway said Tuesday that Buffett died peacefully. Over six decades he turned a failing textile company into one of the world's largest businesses, spanning insurance, energy and railroads. He stepped down as CEO at the end of 2025, handing the job to Greg Abel. No cause of death was given.",
+    s: [["NPR","https://www.npr.org/2026/12/01/nx-s1-1001421/warren-buffett-investor-obituary-berkshire-hathaway"],["Washington Post","https://www.washingtonpost.com/obituaries/2026/12/01/warren-buffett-homespun-investor-who-built-vast-fortune-dies-96/"],["CBC","https://www.cbc.ca/news/world/warren-buffet-dead-9.7444093"]] },
+  { d: "2026-12-01", cat: "congress", dev: true, h: "Huang concedes some Nvidia chips reached China, lawmakers say",
+    p: "After about 12 hours of closed-door questioning, Rep. Gregory Meeks said Huang now agrees that some Nvidia chips were diverted to China, unlike his earlier public statements. Huang did not say Nvidia knowingly sent them. How many chips and how they got there is not known. Huang testifies publicly in the Senate on Thursday.",
+    s: [["Yahoo Finance (Bloomberg)","https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-nvidia-ai-040620540.html"],["The Edge Malaysia (Bloomberg)","https://theedgemalaysia.com/node/828199"],["KNAU (NPR)","https://www.knau.org/npr-news/2026-12-02/takeaways-from-nvidia-ceos-closed-door-questioning-and-remembering-warren-buffett"]] },
+  { d: "2026-12-01", cat: "whitehouse", h: "Trump's library foundation offers to buy the Red Cross headquarters block",
+    p: "The General Services Administration confirmed the foundation made an unsolicited offer for the federally owned complex next to the White House, The Washington Post reported. The Red Cross said it has not been contacted and knows of no legal way to sell its headquarters. Federal law says the government keeps ownership. No sale has been agreed.",
+    s: [["Washington Post","https://www.washingtonpost.com/investigations/2026/12/01/trump-administration-plans-sell-red-cross-complex-presidential-library-foundation/"],["IBTimes UK","https://www.ibtimes.co.uk/red-cross-headquarters-trump-library-foundation-property-bid-1836210"]] },
+  { d: "2026-12-01", cat: "world", h: "Saudi Arabia and Qatar sign a defense pact",
+    p: "Defense officials from the two countries signed the agreement in Riyadh on Tuesday to strengthen military cooperation. The terms were not made public. Iran-backed Houthi forces have stepped up attacks on Saudi Arabia in recent weeks.",
+    s: [["Arab News","https://www.arabnews.com/saudi-arabia/saudi-arabia-and-qatar-sign-defense-cooperation-agreement-3014824"],["CNBC","https://www.cnbc.com/2026/12/02/iran-trump-hormuz-oil-.html"]] },
   { d: "2026-12-01", cat: "congress", h: "Schumer beats Van Hollen and will lead the Senate in January",
     p: "Senate Democrats chose Chuck Schumer as majority leader Tuesday, 38-12, by secret ballot. It was the caucus's first contested leader race in decades. Schumer and Chris Van Hollen spoke side by side afterward and promised unity. Sen. Jon Ossoff of Georgia said he abstained.",
     s: [["NPR","https://www.npr.org/2026/12/01/nx-s1-6058069/democrats-majority-leader-vote-chuck-schumer-chris-van-hollen"],["CBS News","https://www.cbsnews.com/news/chuck-schumer-senate-majority-leader-democrats-chris-van-hollen/"],["NBC News","https://www.nbcnews.com/politics/trump-administration/live-blog/trump-nvidia-jensen-huang-congress-senate-majority-leader-live-updates-rcna612074"]] },
   { d: "2026-12-01", cat: "disaster", dev: true, h: "Floods swamp Southern California as rescuers search for the missing",
     p: "Crews pulled people from flooded streets and rivers Tuesday, and cars were submerged to their roofs in Thousand Oaks. In Ventura County, the search for a resident missing after a debris flow hit a home near Lake Sherwood became a recovery operation. Firefighters in Los Angeles also looked for a person who entered the L.A. River on a raft. Dozens of flights were canceled.",
     s: [["NBC News","https://www.nbcnews.com/weather/storms/live-blog/live-updates-los-angeles-storm-flooding-weather-california-rcna612109"],["NBC Los Angeles","https://www.nbclosangeles.com/weather-news/los-angeles-rain-forecast-storm-evacuations-live-updates/3976463/"],["Anchorage Daily News (AP)","https://www.adn.com/nation-world/2026/12/01/storm-pounds-southern-california-with-potential-for-deadly-flash-flooding/"],["Yahoo News","https://www.yahoo.com/news/us/live/southern-california-storm-live-updates-los-angeles-braces-for-life-threatening-flash-floods-heavy-rains-and-winds-prompting-evacuation-warnings-150201295.html"]] },
-  { d: "2026-12-01", cat: "congress", dev: true, h: "Huang tells the House he did not believe Alice Huang was a spy",
+  { d: "2026-12-01", cat: "congress", h: "Huang tells the House he did not believe Alice Huang was a spy",
     p: "In a prepared statement, Nvidia's CEO said he does not believe he ever gave her sensitive information and that the company followed export laws. He said he made \"serious mistakes\" in his personal life. Trump said he has \"always felt very good\" about Huang. His public Senate hearing is Thursday.",
     s: [["CBS News","https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"],["CNBC","https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html"],["PBS NewsHour","https://www.pbs.org/newshour/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill"]] },
   { d: "2026-12-01", cat: "congress", dev: true, bill: ["HR 11142"], h: "A Republican revolt stalls the House stock-trading ban",
@@ -677,7 +712,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "disaster", dev: true, h: "Democrats ask for an investigation into the Iowa detonation",
     p: "Sen. Tammy Duckworth and other Iowa and Illinois Democrats wrote to the Army, the Pentagon and the EPA on Tuesday. They called the handling of the lead azide an \"outrageous failure\" and asked how it became unsafe and how the plan to blow it up was made and shared.",
     s: [["PBS (AP)","https://www.pbs.org/newshour/nation/lawmakers-call-for-army-to-investigate-how-it-handled-iowa-lead-azide-detonation"],["The Hill","https://thehill.com/homenews/senate/6251001-lawmakers-investigate-army-lead-azide/"],["Military.com","https://www.military.com/lawmakers-seek-watchdog-probe-of-armys-outrageous-failure-in-iowa-blast"]] },
-  { d: "2026-12-01", cat: "outages", dev: true, h: "The FAA chief blames a bad router installation for the flight halt",
+  { d: "2026-12-01", cat: "outages", h: "The FAA chief blames a bad router installation for the flight halt",
     p: "Bryan Bedford told a House committee Tuesday that a contractor's technician had trouble installing a router in Arkansas because of a faulty fiber-optic line. He said that set off the Nov. 13 failure. L3Harris, the contractor, declined to comment on his testimony.",
     s: [["CNBC","https://www.cnbc.com/2026/12/01/air-traffic-us-ground-stop-router-failure.html"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/1/faa-chief-tells-us-lawmakers-ground-stop-caused-by-bad-installation"]] },
   { d: "2026-12-01", cat: "economy", h: "Gas falls below $3.50 for the first time since early in the Iran war",
@@ -731,7 +766,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "iran", h: "AP: Netanyahu was \"a step away\" from striking Iran this week",
     p: "Officials from two Middle Eastern countries told the AP that Netanyahu held off after the Trump administration did not back an attack. His office called the report \"total fake news.\" On Monday night, Trump spoke with Netanyahu's rival, Gadi Eisenkot, in their first known call. Eisenkot's party said they discussed Iran and disarming Hamas.",
     s: [["CBS News","https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"],["Gulf News","https://gulfnews.com/world/mena/netanyahu-wants-to-finish-the-job-with-iran-but-trump-turns-to-eisenkot-1.500767278"],["NBC News","https://www.nbcnews.com/world/middle-east/trump-israel-eisenkot-call-netanyahu-iran-attack-rcna612141"]] },
-  { d: "2026-12-01", cat: "iran", dev: true, h: "Iran says three more tankers hit mines near the Strait of Hormuz",
+  { d: "2026-12-01", cat: "iran", h: "Iran says three more tankers hit mines near the Strait of Hormuz",
     p: "Iran's Revolutionary Guard said Tuesday that the tankers hit mines while using southern shipping lanes it has warned ships to avoid. It did not name the ships, and the claims have not been independently confirmed. The U.S. military says the main routes are clear of mines.",
     s: [["CBS News","https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"],["CNBC","https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"],["Arab News","https://www.arabnews.com/middle-east/iran-says-two-tankers-exploded-after-hitting-naval-mines-near-strait-of-hormuz-3014702"]] },
   { d: "2026-12-01", cat: "world", dev: true, h: "A Houthi missile attack kills Yemeni soldiers inside Saudi Arabia",
@@ -746,7 +781,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "world", h: "Russian missiles hit Kyiv in a deadly daytime attack",
     p: "Russia struck Ukraine's capital with missiles and drones Tuesday morning. Officials reported at least four people killed in Kyiv and dozens wounded. Ukraine's air force said the attack included four ballistic missiles, 36 cruise missiles and nearly 100 drones.",
     s: [["ABC Australia","https://www.abc.net.au/news/2026-12-01/russia-ukraine-hit-by-ballistic-missiles-zelenskyy/107449482"],["France 24 (AFP)","https://www.france24.com/en/live-news/20261201-russian-day-time-missile-strikes-on-kyiv-kill-at-least-five"],["The Star (Reuters)","https://www.thestar.com.my/news/world/2026/12/01/russian-missile-and-drone-strikes-kill-four-in-kyiv"]] },
-  { d: "2026-12-01", cat: "world", dev: true, h: "Kim Jong Un arrives in Beijing for his first state visit to China",
+  { d: "2026-12-01", cat: "world", h: "Kim Jong Un arrives in Beijing for his first state visit to China",
     p: "Kim traveled by armored train and held talks with Xi Jinping on Tuesday at the Great Hall of the People. The visit comes about two weeks after Xi hosted Trump and Putin.",
     s: [["NBC News","https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927"],["France 24","https://www.france24.com/en/asia-pacific/20261201-north-korea-s-kim-jong-un-arrives-in-china-for-first-state-visit-with-xi-jinping"]] },
   { d: "2026-12-01", cat: "world", h: "Estonia closes its road border with Russia",
@@ -755,7 +790,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "economy", dev: true, h: "Trump is reported to be serious about a government stake in Nvidia",
     p: "White House officials told Semafor that Trump's talk of the government owning part of Nvidia should be taken seriously, though he has not raised it with the company. Nvidia shares rose in early trading Tuesday. The government already owns a stake in Intel.",
     s: [["Semafor","https://www.semafor.com/article/12/01/2026/trump-serious-about-nvidia-stake-as-white-house-monitors-huang"],["Forbes","https://www.forbes.com/sites/siladityaray/2026/12/01/nvidia-shares-jump-4-after-report-says-trump-is-weighing-government-stake-in-chipmaker/"],["Quartz","https://qz.com/trump-nvidia-government-equity-stake-intel-120126"]] },
-  { d: "2026-12-01", cat: "economy", dev: true, h: "Baseball heads for a lockout at midnight",
+  { d: "2026-12-01", cat: "economy", h: "Baseball heads for a lockout at midnight",
     p: "Major League Baseball's labor deal with its players expires at 11:59 p.m. ET Tuesday, and owners are expected to lock players out. The main fight is over the owners' push for a salary cap, which the union opposes.",
     s: [["NBC News","https://www.nbcnews.com/sports/mlb/mlb-lockout-owners-players-union-baseball-salary-cap-rcna607122"],["Yahoo Sports","https://sports.yahoo.com/articles/mlb-lockout-countdown-where-owners-113046629.html"],["Sports Illustrated","https://www.si.com/mlb/why-is-there-2026-mlb-lockout-everything-fans-need-to-know-cba-negotiations"]] },
   { d: "2026-12-01", cat: "world", h: "\"Slopaganda\" is Oxford's word of the year",
@@ -807,7 +842,7 @@ const EVENTS = [
   { d: "2026-11-30", cat: "world", h: "Haloti Ngata, Super Bowl champion with the Ravens, dies at 42",
     p: "The team confirmed his death Monday. No cause was announced. Ngata was one of the top defensive tackles of his era and won the Super Bowl with Baltimore.",
     s: [["Baltimore Sun","https://www.baltimoresun.com/2026/11/30/ravens-legend-haloti-ngata-dies/"],["CBS Baltimore","https://www.cbsnews.com/baltimore/news/former-baltimore-ravens-defensive-lineman-haloti-ngata-dies-at-42/"]] },
-  { d: "2026-11-30", cat: "congress", dev: true, bill: ["HR 6500"], h: "Congress returns with 11 days to avoid a shutdown",
+  { d: "2026-11-30", cat: "congress", bill: ["HR 6500"], h: "Congress returns with 11 days to avoid a shutdown",
     p: "Lawmakers came back Monday from Thanksgiving with government funding set to run out Dec. 11. Leaders in both parties hope to pass a short-term extension. Some Democrats want to use the deal to restrict money for the Iran war. The House is also expected to take up the permitting bill the Senate passed Nov. 19 and a ban on members of Congress buying stocks.",
     s: [["The Hill","https://thehill.com/newsletters/this-week-on-the-hill/6244314-congress-returns-government-funding-deadline/"],["WTOP","https://wtop.com/us-politics/2026/11/fw-post-holiday-push-for-congress-to-wrap-up-lame-duck-session/"],["KCRA","https://www.kcra.com/article/congress-thanksgiving-recess-little-time-government-shutdown/74556373"]] },
   { d: "2026-11-30", cat: "world", h: "A Paris court upholds Sarkozy's conviction and five-year sentence",
@@ -1325,7 +1360,7 @@ const STATS = [
   ["71%", "of Americans want Congress to pass a law ending the Iran war, including 51% of Republicans", "Reuters/Ipsos poll, Nov 2026"],
   ["8 in 10", "voters say lowering costs should be a top priority for the next Congress", "AP-NORC poll, Oct 2026"],
   ["1M+", "signed a petition asking House Democrats to pick a Speaker other than Hakeem Jeffries", "Change.org, as reported Nov 13–14"],
-  ["39%", "of voters named the economy the most important issue, ahead of democracy at 32%", "NBC News exit poll"],
+  ["13%", "of Americans approve of the way Congress is handling its job", "Gallup poll, Nov 2026"],
 ];
 
 const HOUSE = "https://www.house.gov/representatives/find-your-representative";
@@ -1342,6 +1377,10 @@ const PEOPLE = [
     p: "Senate Democrats re-elected Chuck Schumer as their leader 38-12 in a secret ballot, over Sen. Chris Van Hollen. Petitions to replace Schumer drew more than 100,000 signatures within a day of launching after the election. He becomes majority leader in January.",
     a: [["ghost","Contact Your Senators","#reps"]],
     s: [["CNBC","https://www.cnbc.com/2026/12/01/senate-democrats-schumer-van-hollen.html"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/01/schumer-van-hollen-face-off-today-senate-majority-leader/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/1/democrats-pick-old-guard-schumer-in-senate-majority-leader-race"],["Newsweek (petitions)","https://www.newsweek.com/petitions-to-replace-chuck-schumer-pass-100000-signatures-day-after-launch-12674387"]] },
+  { cat: "people", on: "2026-11-30", h: "Only 13% approve of Congress as the lame duck begins",
+    p: "Gallup's poll, taken Nov. 4 to 19 after the midterms, found 13% of Americans approve of how Congress is doing its job. Only 18% are satisfied with the direction of the country, down from 23% in October, mostly because Republicans grew less satisfied. The current Congress has until Jan. 3 to finish its work.",
+    a: [["ghost","Contact Your Reps","#reps"]],
+    s: [["Gallup","https://news.gallup.com/poll/717371/satisfaction-drops-republicans-mood-sours.aspx"],["The National Desk","https://thenationaldesk.com/news/americas-news-now/americans-give-low-marks-to-countrys-direction-congress-amid-inflation-worries"]] },
   { cat: "people", on: "2026-11-18", h: "A million people asked for a different Speaker. House Democrats picked Jeffries.",
     p: "A Change.org petition asking House Democrats to choose someone other than Hakeem Jeffries passed 1 million signatures within about a week of the election. Its creator discloses that she is paid in connection with it. On Nov. 18, House Democrats nominated Jeffries 251-11. The full House votes when the new Congress meets in January.",
     a: [["ghost","Contact Your Rep","#reps"],["solid","Sign the Petition","https://www.change.org/p/house-democrats-choose-a-new-speaker"]],
@@ -1414,14 +1453,14 @@ const RACES_NOTABLE = [
 
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
-  ["Tue, Dec 1", "Baseball's labor deal expires", "Owners are expected to lock players out after 11:59 p.m. ET.", "economy"],
   ["Dec 1–2", "Dangerous flooding possible in Los Angeles", "A rare Level 4 of 4 flash flood risk, with some evacuation orders near burn scars.", "disaster"],
   ["Wed, Dec 2", "Supreme Court hears AR-15 ban challenges", "Cases on Illinois and Connecticut bans on AR-15-style rifles.", "courts"],
-  ["This week", "House stock-trading ban in limbo", "Leaders pulled H.R. 11142 on Dec. 1 after Republicans called it too weak.", "congress"],
+  ["This week", "House stock-trading ban in limbo", "Leaders pulled H.R. 11142 on Dec. 1. Speaker Johnson said he hoped for a vote Wednesday.", "congress"],
   ["Thu, Dec 3", "Nvidia's Jensen Huang testifies in the Senate", "A public Banking Committee hearing, after a private House interview Dec. 1.", "congress"],
   ["Fri, Dec 4", "November jobs report", "The last jobs numbers before the Fed meets.", "economy"],
   ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot has signed deals with key allies but can ask for two more weeks.", "world"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
+  ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy"],
   ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
