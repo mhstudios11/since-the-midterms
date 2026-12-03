@@ -441,7 +441,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Wed, Dec 2</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Thu, Dec 3</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -608,13 +608,30 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 3
+  { d: "2026-12-03", cat: "world", dev: true, h: "A Russian strike on a Kyiv shopping center kills 4 as Germany protests",
+    p: "The strike hit a mall in Kyiv's Obolon district on Thursday, killing at least four people, Mayor Vitali Klitschko said. It followed daytime attacks Wednesday that damaged Germany's embassy and the national opera house. Germany summoned Russia's ambassador in Berlin over what it called a dangerous and provocative attack. Russia again urged foreign diplomats to leave Kyiv, and Germany's ambassador said the embassy will stay.",
+    s: [["Kyiv Independent","https://kyivindependent.com/russia-strikes-shopping-center-in-kyiv-at-least-4-dead-12-injured/"],["France 24 (AFP)","https://www.france24.com/en/live-news/20261203-four-killed-in-russian-attack-on-kyiv-shopping-centre"],["CNBC","https://www.cnbc.com/2026/12/03/russia-ukraine-war-kyiv-germany-embassy-uk.html"],["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-03/germany-summons-russian-ambassador-after-embassy-damaged-in-kyiv"]] },
+  { d: "2026-12-03", cat: "economy", h: "Bitcoin falls to a two-year low after an NSA warning on encryption",
+    p: "Bitcoin dropped to its lowest price since August 2024 on Thursday. On Wednesday, the NSA and other federal cyber agencies urged faster upgrades to encryption, saying recent discoveries by advanced AI models pose a significant threat to some systems. The agencies said there is no immediate, widespread threat, and no attack on Bitcoin has been shown. Outlets differ on the size of the drop.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html"],["Euronews","https://www.euronews.com/2026/12/03/bitcoin-plunges-to-two-year-low-after-nsa-warns-ai-discoveries-threaten-cryptography"],["Forbes","https://www.forbes.com/sites/digital-assets/2026/12/03/significant-threat-panic-suddenly-sweeps-bitcoin-and-crypto-as-elon-musk-issues-very-important-nsa-update-warning/"]] },
+  { d: "2026-12-03", cat: "iran", dev: true, h: "Iran says another tanker hit a mine leaving the Strait of Hormuz",
+    p: "Iran's Revolutionary Guard navy said Thursday that an oil tanker caught fire after striking a mine on what Iran calls an unauthorized southern route. It did not name the ship, and the claim has not been independently confirmed. Iran's army also said it shot down a reconnaissance drone over the Persian Gulf. A senior Iranian official threatened to hit energy sites across the region if Iran is attacked.",
+    s: [["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked"],["WTVB (Reuters)","https://wtvbam.com/2026/12/03/irans-revolutionary-guards-say-tanker-hit-sea-mine-in-strait-of-hormuz/"]] },
+
   // Dec 2
+  { d: "2026-12-02", cat: "whitehouse", h: "Trump has asked allies who could replace Hegseth, the Post reports",
+    p: "The Washington Post reported Wednesday that Trump asked aides and allies who could replace Defense Secretary Pete Hegseth. Names raised include CIA Director John Ratcliffe, Florida Gov. Ron DeSantis and Sen. Dan Sullivan of Alaska, who lost his race in November. It is not clear Trump will make a change. Hegseth's spokesman said he plans to stay for the rest of Trump's term.",
+    s: [["Washington Post","https://www.washingtonpost.com/national-security/2026/12/02/trump-has-asked-allies-about-who-could-replace-hegseth-pentagon/"],["Forbes","https://www.forbes.com/sites/antoniopequenoiv/2026/12/02/trump-has-asked-aides-about-a-potential-hegseth-replacement-report-says/"],["Mediaite","https://www.mediaite.com/politics/trump-reportedly-eyeing-replacements-for-pete-hegseth-its-a-matter-of-when/"]] },
+  { d: "2026-12-02", cat: "congress", dev: true, bill: ["HR 11142"], h: "Johnson promises a vote on a wider stock-trading ban next week",
+    p: "Speaker Mike Johnson struck a deal Wednesday with the Republicans who stalled H.R. 11142. He promised a vote next Wednesday on a broader ban that would also cover the executive and judicial branches, including the president and vice president. Rep. Anna Paulina Luna said it would also ban trading on prediction markets. The text has not been released, and it would still need the Senate and Trump.",
+    s: [["NBC News","https://www.nbcnews.com/politics/congress/new-stock-trading-restrictions-congress-president-show-signs-life-rcna612248"],["The Hill","https://thehill.com/homenews/house/6255258-new-stock-trading-legislation-vote/"],["Roll Call","http://www.rollcall.com/2026/12/02/stock-ban-effort-moves-forward-setting-up-showdown-next-week"]] },
   { d: "2026-12-02", cat: "congress", bill: ["HR 185"], h: "The Senate passes the second Epstein files bill, sending it to Trump",
     p: "The Senate approved Rep. Thomas Massie's bill Wednesday without objection, a day after the House passed it 419-4. It would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more Epstein files. The White House did not say whether Trump will sign it.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390"],["Baltimore Sun (AP)","https://www.baltimoresun.com/2026/12/02/senate-passes-epstein-bill/"]] },
-  { d: "2026-12-02", cat: "world", h: "A Russian missile hits a Kharkiv bus station during rush hour, killing 6",
-    p: "The strike hit a busy bus station in Ukraine's second-largest city Wednesday morning, Ukrainian officials said. At least 13 people were hurt, and buses, cars and nearby buildings were damaged. Russian attacks also killed people elsewhere in Ukraine, including in central Kyiv.",
-    s: [["ClickOnDetroit (AP)","https://www.clickondetroit.com/news/world/2026/12/02/a-russian-attack-on-a-bus-station-in-kharkiv-kills-6-people-ukrainian-officials-say/"],["Kyiv Independent","https://kyivindependent.com/russian-missile-strike-on-kharkiv-bus-station-kills-6-injures-13/"],["CBC","https://www.cbc.ca/news/world/russia-attack-kharkiv-bus-station-9.7444459"]] },
+  { d: "2026-12-02", cat: "world", h: "Russian strikes hit a Kharkiv bus station and damage Germany's embassy in Kyiv",
+    p: "A missile hit a busy bus station in Ukraine's second-largest city Wednesday morning, killing 6, Ukrainian officials said. Daytime strikes on central Kyiv blew out windows at the German embassy and set cars on fire outside the national opera house, where an orchestra member was killed. Officials' death tolls for the day across Ukraine ranged above 20.",
+    s: [["ClickOnDetroit (AP)","https://www.clickondetroit.com/news/world/2026/12/02/a-russian-attack-on-a-bus-station-in-kharkiv-kills-6-people-ukrainian-officials-say/"],["Kyiv Independent","https://kyivindependent.com/russian-missile-strike-on-kharkiv-bus-station-kills-6-injures-13/"],["CBC","https://www.cbc.ca/news/world/russia-attack-kharkiv-bus-station-9.7444459"],["KIFI (CNN)","https://localnews8.com/news/national-world/cnn-world/2026/12/02/german-embassy-and-ukrainian-opera-center-damaged-in-russian-attacks-on-kyiv/"]] },
   { d: "2026-12-02", cat: "world", h: "Rubio warns NATO that the Ukraine war could spread",
     p: "At a meeting of NATO foreign ministers in Brussels, Secretary of State Marco Rubio said the risk of the war spilling into other countries has grown in recent weeks. Europe has seen a string of sabotage attacks blamed on Russia. Estonia closed its road crossings with Russia on Dec. 1, and Latvia tightened its border controls.",
     s: [["CNBC","https://www.cnbc.com/2026/12/02/rubio-ukraine-war-nato-border-security.html"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats"]] },
@@ -630,7 +647,7 @@ const EVENTS = [
   { d: "2026-12-02", cat: "outages", dev: true, h: "Duffy blames a contractor for the flight halt and admits weak oversight",
     p: "Transportation Secretary Sean Duffy told senators Wednesday that a router misconfigured by contractor L3Harris in El Dorado, Arkansas, caused the Nov. 13 nationwide ground stop. He said the FAA should have had better oversight of the work, and that the agency still lacks the network's logs from that day. Senators questioned his request, nearly doubled to $50 billion, for air traffic control upgrades. Sen. Maria Cantwell said she was not satisfied with his answers.",
     s: [["Yahoo News","https://www.yahoo.com/news/us/article/transportation-secretary-duffy-blames-contractor-for-faa-outage-that-grounded-thousands-of-flights-acknowledges-oversight-failures-165101262.html"],["MS NOW","https://www.ms.now/liveblog/sean-duffy-ground-stop-hearing-live-updates"],["Fox News","https://www.foxnews.com/live-news/faa-ground-stop-outage-sean-duffy-senate-12-2-26"],["ABC News","https://abcnews.com/Politics/transportation-secretary-duffy-testify-ground-stop-50b-funding/story?id=138536973"],["PBS NewsHour","https://www.pbs.org/newshour/politics/watch-live-duffy-expected-to-testify-in-senate-hearing-on-preventing-the-next-ground-stop"]] },
-  { d: "2026-12-02", cat: "iran", dev: true, h: "Iran says more tankers caught fire after hitting mines",
+  { d: "2026-12-02", cat: "iran", h: "Iran says more tankers caught fire after hitting mines",
     p: "Iran's Revolutionary Guard said tankers trying to pass through the Strait of Hormuz caught fire after striking mines. Reports differ on how many, and Iran's claims have not been independently confirmed. Separately, Iranian media said a cargo ship carrying Russian corn sank at the Caspian port of Anzali, with crew members missing. State TV blamed bad weather and technical problems.",
     s: [["Jerusalem Post","http://www.jpost.com/middle-east/iran-news/article-916815"],["Saudi Gazette","https://saudigazette.com.sa/article/666687/world/iran-says-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz"],["CBS News","https://cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue"]] },
   { d: "2026-12-02", cat: "iran", h: "Russia is helping Iran build long-range missile engines, WSJ reports",
@@ -662,7 +679,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "congress", h: "Huang tells the House he did not believe Alice Huang was a spy",
     p: "In a prepared statement, Nvidia's CEO said he does not believe he ever gave her sensitive information and that the company followed export laws. He said he made \"serious mistakes\" in his personal life. Trump said he has \"always felt very good\" about Huang. His public Senate hearing is Thursday.",
     s: [["CBS News","https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"],["CNBC","https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html"],["PBS NewsHour","https://www.pbs.org/newshour/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill"]] },
-  { d: "2026-12-01", cat: "congress", dev: true, bill: ["HR 11142"], h: "A Republican revolt stalls the House stock-trading ban",
+  { d: "2026-12-01", cat: "congress", bill: ["HR 11142"], h: "A Republican revolt stalls the House stock-trading ban",
     p: "House leaders pulled the bill, H.R. 11142, from the floor Tuesday after a group of Republicans called it too weak. It would let members keep stocks they already own. The holdouts, including Reps. Chip Roy, Tim Burchett and Brian Fitzpatrick, want a tougher ban.",
     s: [["The Hill","https://thehill.com/homenews/house/6252206-house-gop-stock-ban-revolt/"],["Politico","https://www.politico.com/live-updates/2026/12/01/congress/another-floor-meltdown-01186666"]] },
   { d: "2026-12-01", cat: "congress", bill: ["HR 2347"], h: "The House sends the permitting overhaul to Trump",
@@ -1439,12 +1456,12 @@ const RACES_NOTABLE = [
 
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
-  ["Coming weeks", "House stock-trading ban in limbo", "Leaders pulled H.R. 11142 on Dec. 1. Speaker Johnson said the vote may slip past this week.", "congress"],
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["Thu, Dec 3", "Nvidia's Jensen Huang testifies in the Senate", "A public Banking Committee hearing, after a private House interview Dec. 1.", "congress"],
   ["Fri, Dec 4", "November jobs report", "The last jobs numbers before the Fed meets.", "economy"],
   ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot has signed deals with key allies but can ask for two more weeks.", "world"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
+  ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Speaker Johnson promised a vote on a ban covering all three branches, after pulling H.R. 11142.", "congress"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy"],
   ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
@@ -1620,7 +1637,7 @@ const BILLS = [
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
   { num: "HR 11142", title: "Stop Insider Trading Act", status: "Pulled from a vote", topic: "Ethics", stage: 2,
     act: { d: "2026-12-01", t: "Pulled from a House vote" },
-    what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead. Leaders pulled it after Republicans called it too weak.",
+    what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead. Leaders pulled it after Republicans called it too weak. On Dec. 2, Speaker Johnson promised a vote next week on a broader ban that also covers the president and the courts.",
     votes: [],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/11142", floor: "https://thefloorhq.com/bills/hr11142-119" },
   { num: "HR 6500", title: "Continuing Appropriations and Extensions Act, 2027", status: "Current law", kind: "law", topic: "Economy & Jobs", stage: 7,
