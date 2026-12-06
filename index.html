@@ -609,15 +609,21 @@ const ELECTION = "2026-11-03";
 
 const EVENTS = [
   // Dec 6
+  { d: "2026-12-06", cat: "courts", h: "Attorney General Blanche says there's no evidence Nvidia or Huang committed a crime",
+    p: "On Sunday news shows, Todd Blanche said the Justice Department's investigations focus on other companies that sold Nvidia's AI chips to firms tied to China's military. He called Nvidia a good corporate citizen. He also said anyone at Nvidia, including CEO Jensen Huang, would be charged if evidence of a crime turns up. Trump had said Huang was \"exonerated.\"",
+    s: [["ABC News","https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"],["The Hill","https://thehill.com/homenews/administration/6262198-todd-blanche-no-evidence-nvidia-breaking-law/"],["Fortune","https://fortune.com/2026/12/06/attorney-general-todd-blanche-nvidia-jensen-huang-china-spy-scandal-charges-criminal-evidence/"]] },
+  { d: "2026-12-06", cat: "iran", h: "A drone strike claimed by the Houthis hits a skyscraper in Riyadh",
+    p: "A landmark office tower in Saudi Arabia's capital was hit Sunday in an attack claimed by Yemen's Iran-backed Houthis. Saudi civil defense reported limited damage and no injuries. The Houthis had threatened the building a day earlier and called the strike retaliation for a Saudi attack on Sanaa. It follows a Houthi missile attack on central Riyadh on Thursday.",
+    s: [["PBS (AP)","https://www.pbs.org/newshour/world/skyscraper-in-saudi-arabias-capital-is-hit-in-attack-claimed-by-iran-backed-houthis"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut"]] },
   { d: "2026-12-06", cat: "congress", h: "Chuck Schumer says he will retire in 2028",
     p: "The Senate Democratic leader told The New York Times in an interview published Sunday that he won't seek a sixth term. He said he wanted to leave on his own terms. The news came days after he beat back a challenge from Sen. Chris Van Hollen to stay as leader, and he will lead the Senate when Democrats take the majority in January. His exit opens a 2028 race for his New York seat.",
     s: [["Axios","https://www.axios.com/2026/12/06/chuck-schumer-retire-2028"],["U.S. News (Reuters)","https://www.usnews.com/news/politics/articles/2026-12-06/senator-chuck-schumer-to-retire-in-2028-nyt-reports"],["Japan Times (Reuters)","https://www.japantimes.co.jp/news/2026/12/06/world/politics/chuck-schumer-to-retire/"]] },
   { d: "2026-12-06", cat: "world", h: "Israel says it killed the head of Hamas's armed wing in Gaza",
     p: "Israel's military said an overnight airstrike on Gaza City killed Nafez Sbeih, the latest leader of Hamas's military wing. Prime Minister Benjamin Netanyahu and his defense minister said they approved the strike. Gaza's health ministry said six people were killed. Reports differed on whether Hamas has confirmed his death.",
     s: [["Times of Israel","https://www.timesofisrael.com/israel-says-it-killed-latest-chief-of-hamas-military-wing-in-gaza-city-strike/"],["Korea Times","https://www.koreatimes.co.kr/world/20261206/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike"],["Deccan Herald","https://www.deccanherald.com/west-asia/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike-4244109"]] },
-  { d: "2026-12-06", cat: "world", dev: true, h: "Israel's Eisenkot hits his deadline to form a government",
-    p: "Gadi Eisenkot's mandate from President Isaac Herzog runs out at midnight Sunday. Reports said he plans to tell Herzog he has a government, with or without the ultra-Orthodox United Torah Judaism party, though he could ask for two more weeks. If a broad coalition fails, he has said he will try a minority emergency government. Once he tells Herzog, he has up to a week to bring it to the Knesset.",
-    s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand"],["Jerusalem Post","https://www.jpost.com/israel-news/politics-and-diplomacy/article-917198"],["RTÉ","https://rte.ie/news/world/2026/1206/1601847-israel-election-deadline"]] },
+  { d: "2026-12-06", cat: "world", dev: true, h: "Eisenkot tells Israel's president he has formed a government",
+    p: "Gadi Eisenkot told President Isaac Herzog on Sunday night, hours before his deadline, that he has formed a government. Reports describe it as a minority government. The Knesset must hold a session to present it within seven days, and a confidence vote there would make him prime minister and end Benjamin Netanyahu's time in office. Herzog urged him to widen the coalition.",
+    s: [["Times of Israel","https://www.timesofisrael.com/liveblog-december-06-2026/"],["Jerusalem Post","https://www.jpost.com/israel-news/politics-and-diplomacy/article-917230"],["Haaretz","https://www.haaretz.com/israel-news/israel-politics/2026-12-06/ty-article/eisenkot-tells-president-herzog-he-succeeded-in-forming-a-government/000001a2-3b62-d445-a3ab-fffb48a30000"],["JNS","https://www.jns.org/news/israel-news/eisenkot-tells-president-herzog-he-has-formed-government-hours-before-midnight-deadline"]] },
 
   // Dec 5
   { d: "2026-12-05", cat: "courts", h: "The Army executes Fort Hood gunman Nidal Hasan by firing squad",
@@ -1542,7 +1548,7 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
-  ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot's mandate ends at midnight. He can ask for two more weeks.", "world"],
+  ["By Sun, Dec 13", "Knesset vote on Eisenkot's government", "He told Herzog he formed a government. A confidence vote would replace Netanyahu.", "world"],
   ["Early next week", "Senate procedural vote on a funding deal", "Thune filed for a vote on a bill to carry a stopgap. It needs 60 votes.", "congress"],
   ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
