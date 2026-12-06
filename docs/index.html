@@ -464,7 +464,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 5</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Dec 6</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -631,7 +631,27 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 6
+  { d: "2026-12-06", cat: "congress", h: "Chuck Schumer says he will retire in 2028",
+    p: "The Senate Democratic leader told The New York Times in an interview published Sunday that he won't seek a sixth term. He said he wanted to leave on his own terms. The news came days after he beat back a challenge from Sen. Chris Van Hollen to stay as leader, and he will lead the Senate when Democrats take the majority in January. His exit opens a 2028 race for his New York seat.",
+    s: [["Axios","https://www.axios.com/2026/12/06/chuck-schumer-retire-2028"],["U.S. News (Reuters)","https://www.usnews.com/news/politics/articles/2026-12-06/senator-chuck-schumer-to-retire-in-2028-nyt-reports"],["Japan Times (Reuters)","https://www.japantimes.co.jp/news/2026/12/06/world/politics/chuck-schumer-to-retire/"]] },
+  { d: "2026-12-06", cat: "world", h: "Israel says it killed the head of Hamas's armed wing in Gaza",
+    p: "Israel's military said an overnight airstrike on Gaza City killed Nafez Sbeih, the latest leader of Hamas's military wing. Prime Minister Benjamin Netanyahu and his defense minister said they approved the strike. Gaza's health ministry said six people were killed. Reports differed on whether Hamas has confirmed his death.",
+    s: [["Times of Israel","https://www.timesofisrael.com/israel-says-it-killed-latest-chief-of-hamas-military-wing-in-gaza-city-strike/"],["Korea Times","https://www.koreatimes.co.kr/world/20261206/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike"],["Deccan Herald","https://www.deccanherald.com/west-asia/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike-4244109"]] },
+  { d: "2026-12-06", cat: "world", dev: true, h: "Israel's Eisenkot hits his deadline to form a government",
+    p: "Gadi Eisenkot's mandate from President Isaac Herzog runs out at midnight Sunday. Reports said he plans to tell Herzog he has a government, with or without the ultra-Orthodox United Torah Judaism party, though he could ask for two more weeks. If a broad coalition fails, he has said he will try a minority emergency government. Once he tells Herzog, he has up to a week to bring it to the Knesset.",
+    s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand"],["Jerusalem Post","https://www.jpost.com/israel-news/politics-and-diplomacy/article-917198"],["RTÉ","https://rte.ie/news/world/2026/1206/1601847-israel-election-deadline"]] },
+
   // Dec 5
+  { d: "2026-12-05", cat: "courts", h: "The Army executes Fort Hood gunman Nidal Hasan by firing squad",
+    p: "Hasan, a former Army major who killed 13 people at Fort Hood in 2009, was pronounced dead Saturday afternoon at the Texas base. It was the first U.S. military execution since 1961 and the first by firing squad since 1945. The Supreme Court refused a last-minute request to stop it. About 55 victims and family members watched, and his attorney called the execution unlawful.",
+    s: [["Washington Post","https://www.washingtonpost.com/national-security/2026/12/05/fort-hood-shooter-nidal-hasan-set-be-executed-by-firing-squad/"],["PBS (AP)","https://www.pbs.org/newshour/nation/army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad"],["The Hill","https://thehill.com/homenews/administration/6261761-fort-hood-attorney-barbaric/"]] },
+  { d: "2026-12-05", cat: "congress", dev: true, bill: ["HR 6500"], h: "Shutdown talks stretch into the weekend over Iran war limits",
+    p: "Thune said bill text needs to come out this weekend to leave time for votes before funding runs out Dec. 11. Democrats want to bar offensive operations against Iran without approval from Congress, with exceptions for defense. Money for the naval blockade of Iranian ports is a major sticking point. Senate leaders have not ruled out a one-week stopgap to buy more time.",
+    s: [["WMUR (AP)","https://www.wmur.com/article/democrats-seek-iran-war-restrictions-shutdown-talks/74620006"],["Yahoo News","https://www.yahoo.com/news/politics/article/with-a-government-shutdown-deadline-looming-congress-struggles-to-settle-a-dispute-over-iran-war-funding-222528763.html"],["Washington Sun","https://washingtonsun.com/congress/senate-leaders-government-funding-shutdown-weeklong-stopgap-iran-war"]] },
+  { d: "2026-12-05", cat: "iran", h: "Iran's military says another U.S. jet shot down the F-16",
+    p: "Iran's joint military command said its air defense data showed the F-16 that crashed Friday was hit by another U.S. F-16, calling it a misidentification. An Iranian news agency had first said Iran shot it down, then withdrew that report. The U.S. is investigating friendly fire but has not ruled out a missile.",
+    s: [["Haaretz","https://www.haaretz.com/middle-east-news/iran/2026-12-05/ty-article/iranian-army-says-u-s-f-16-was-shot-down-by-another-u-s-f-16-over-hormuz/000001a2-4505-df29-afbb-7fcdcd710000"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how"]] },
   { d: "2026-12-05", cat: "world", h: "Militants storm a giant gold and copper mine in Pakistan, and 8 hostages die",
     p: "Separatist militants attacked the Reko Diq mining camp in Balochistan on Saturday and took dozens of hostages. Pakistani officials said eight hostages were killed, including one Australian and two South Africans, before security forces killed all seven attackers. A Pakistani soldier also died. Canada's Barrick owns half of the project, one of the world's largest untapped copper and gold deposits.",
     s: [["CBC","https://www.cbc.ca/news/world/pakistan-balochistan-mine-attack-barrick-9.7449456"],["Seattle Times (AP)","https://www.seattletimes.com/nation-world/insurgents-in-pakistan-attack-vast-mining-project-taking-hostages/"],["Al Jazeera","https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet"],["Korea Times (AP)","https://www.koreatimes.co.kr/world/20261206/pakistan-says-all-attackers-dead-following-mining-camp-attack-that-killed-8-hostages"]] },
@@ -678,7 +698,7 @@ const EVENTS = [
   { d: "2026-12-03", cat: "congress", h: "Huang tells senators Nvidia chips were likely smuggled into China",
     p: "In a three-hour Senate Banking hearing, Nvidia's CEO said he believes its AI chips reached China through smuggling. He again denied giving sensitive information to Alice Huang. Sen. Elizabeth Warren said he \"simply did not tell the truth\" in the past. The committee also voted to let its chairman subpoena Commerce Secretary Howard Lutnick if he does not appear within two weeks.",
     s: [["NPR","https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing"],["Washington Post","https://www.washingtonpost.com/technology/2026/12/03/jensen-huang-hearing-live-updates-nvidia-ceo-testify-before-senate-committee/"],["ABC News","https://abcnews.com/Politics/live-updates/jensen-huang-testimony-nvidia/?id=138611876"]] },
-  { d: "2026-12-03", cat: "congress", dev: true, bill: ["HR 6500"], h: "Shutdown talks hinge on Iran war limits as Thune tees up a vote",
+  { d: "2026-12-03", cat: "congress", bill: ["HR 6500"], h: "Shutdown talks hinge on Iran war limits as Thune tees up a vote",
     p: "Majority Leader John Thune filed for a procedural vote early next week on an unrelated bill that would carry a funding deal. Funding runs out Dec. 11, and the bill needs 60 Senate votes. Democrats want limits on the Iran war in the bill itself, and Sen. Tim Kaine said a separate vote won't do. Leaders are also weighing adding the defense, farm and FAA bills.",
     s: [["Roll Call","https://www.rollcall.com/2026/12/03/size-and-shape-of-spending-package-a-wild-card-as-talks-ramp-up"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/3/negotiations-avert-shutdown-hinge-pausing-war-iran/"],["The Hill","https://thehill.com/homenews/senate/6255190-lawmakersconsiderndaacrcombo/"]] },
   { d: "2026-12-03", cat: "elections", h: "A Democrat wins Minnesota's last uncalled House race after a recount",
@@ -1545,7 +1565,7 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
-  ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot has signed deals with key allies but can ask for two more weeks.", "world"],
+  ["Sun, Dec 6", "Israel's deadline to form a government", "Gadi Eisenkot's mandate ends at midnight. He can ask for two more weeks.", "world"],
   ["Early next week", "Senate procedural vote on a funding deal", "Thune filed for a vote on a bill to carry a stopgap. It needs 60 votes.", "congress"],
   ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
