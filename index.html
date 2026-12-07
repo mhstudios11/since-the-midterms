@@ -441,7 +441,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Dec 6</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Mon, Dec 7</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -608,7 +608,21 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 7
+  { d: "2026-12-07", cat: "congress", dev: true, bill: ["HR 2913", "HR 6500"], h: "The Senate holds its first vote on a shutdown-averting bill tonight",
+    p: "At 5:30 p.m. the Senate votes on whether to take up H.R. 2913, a House-passed Ukraine aid bill that leaders plan to use as the vehicle for a stopgap funding deal. It needs 60 votes. Thune wants to add the defense policy bill and the farm bill, while House Republican leaders reportedly prefer a clean stopgap. Limits on the Iran war remain the main dispute, and funding runs out Friday.",
+    s: [["The Hill","https://thehill.com/homenews/senate/6256848-government-funding-ndaa-farm-bill/"],["Political Wire (Politico)","https://politicalwire.com/2026/12/07/thune-eyes-megadeal-as-shutdown-looms/"],["HNGN","https://www.hngn.com/articles/274070/20261207/iran-war-limits-emerge-price-shutdown-deal.htm"]] },
+
   // Dec 6
+  { d: "2026-12-06", cat: "disaster", h: "A nighttime tornado tears through Siloam Springs, Arkansas",
+    p: "A tornado hit the northwest Arkansas city just after midnight Sunday, damaging or destroying more than 200 buildings and trapping some residents in rubble. Dozens of people were hurt, and no deaths were reported. The National Weather Service gave it a preliminary EF3 rating. Gov. Sarah Huckabee Sanders declared a state of emergency as storms moved across the South.",
+    s: [["WWNY (AP)","https://www.wwnytv.com/2026/12/06/tornado-injures-least-25-arkansas-dangerous-storm-system-pushes-across-south/"],["5News","https://www.5newsonline.com/article/weather/weather-impact/nws-ef3-tornado-damage-siloam-springs/527-c72cc5b0-6007-48ac-9c50-73c10b2e798d"]] },
+  { d: "2026-12-06", cat: "iran", h: "The U.S. military says one of its own aircraft brought down the F-16",
+    p: "Central Command said Sunday its early review found the pilot ejected because of \"incorrect targeting by another U.S. aircraft.\" The pilot is in good condition, and a full investigation is underway. The Pentagon said it will use the phrase \"incorrect targeting\" rather than friendly fire. Iran had given conflicting accounts of the crash.",
+    s: [["Washington Post","https://www.washingtonpost.com/national-security/2026/12/06/us-says-f-16-that-went-down-near-iran-was-mistakenly-targeted-by-american-aircraft/"],["ABC News (Australia)","https://www.abc.net.au/news/2026-12-07/f16-fighter-jet-crashed-after-incorrect-targeting-by-us-aircraft/107469146"]] },
+  { d: "2026-12-06", cat: "economy", h: "Trump demands a \"giant\" rate cut days before the Fed is expected to raise rates",
+    p: "In a Sunday post, Trump said there is no real inflation and the country needs a giant cut, not a little one. He blamed the Fed for a housing market he called dead. Markets expect the Fed to raise rates by a quarter point at its meeting ending Wednesday. The Fed's preferred inflation gauge hit a three-year high in October.",
+    s: [["Yahoo Finance (Bloomberg)","https://finance.yahoo.com/economy/policy/articles/trump-says-us-economy-needs-013314903.html"],["Quartz","https://qz.com/trump-giant-fed-rate-cut-expected-hike-120626"]] },
   { d: "2026-12-06", cat: "courts", h: "Attorney General Blanche says there's no evidence Nvidia or Huang committed a crime",
     p: "On Sunday news shows, Todd Blanche said the Justice Department's investigations focus on other companies that sold Nvidia's AI chips to firms tied to China's military. He called Nvidia a good corporate citizen. He also said anyone at Nvidia, including CEO Jensen Huang, would be charged if evidence of a crime turns up. Trump had said Huang was \"exonerated.\"",
     s: [["ABC News","https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"],["The Hill","https://thehill.com/homenews/administration/6262198-todd-blanche-no-evidence-nvidia-breaking-law/"],["Fortune","https://fortune.com/2026/12/06/attorney-general-todd-blanche-nvidia-jensen-huang-china-spy-scandal-charges-criminal-evidence/"]] },
@@ -629,7 +643,7 @@ const EVENTS = [
   { d: "2026-12-05", cat: "courts", h: "The Army executes Fort Hood gunman Nidal Hasan by firing squad",
     p: "Hasan, a former Army major who killed 13 people at Fort Hood in 2009, was pronounced dead Saturday afternoon at the Texas base. It was the first U.S. military execution since 1961 and the first by firing squad since 1945. The Supreme Court refused a last-minute request to stop it. About 55 victims and family members watched, and his attorney called the execution unlawful.",
     s: [["Washington Post","https://www.washingtonpost.com/national-security/2026/12/05/fort-hood-shooter-nidal-hasan-set-be-executed-by-firing-squad/"],["PBS (AP)","https://www.pbs.org/newshour/nation/army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad"],["The Hill","https://thehill.com/homenews/administration/6261761-fort-hood-attorney-barbaric/"]] },
-  { d: "2026-12-05", cat: "congress", dev: true, bill: ["HR 6500"], h: "Shutdown talks stretch into the weekend over Iran war limits",
+  { d: "2026-12-05", cat: "congress", bill: ["HR 6500"], h: "Shutdown talks stretch into the weekend over Iran war limits",
     p: "Thune said bill text needs to come out this weekend to leave time for votes before funding runs out Dec. 11. Democrats want to bar offensive operations against Iran without approval from Congress, with exceptions for defense. Money for the naval blockade of Iranian ports is a major sticking point. Senate leaders have not ruled out a one-week stopgap to buy more time.",
     s: [["WMUR (AP)","https://www.wmur.com/article/democrats-seek-iran-war-restrictions-shutdown-talks/74620006"],["Yahoo News","https://www.yahoo.com/news/politics/article/with-a-government-shutdown-deadline-looming-congress-struggles-to-settle-a-dispute-over-iran-war-funding-222528763.html"],["Washington Sun","https://washingtonsun.com/congress/senate-leaders-government-funding-shutdown-weeklong-stopgap-iran-war"]] },
   { d: "2026-12-05", cat: "iran", h: "Iran's military says another U.S. jet shot down the F-16",
@@ -1549,7 +1563,7 @@ const RACES_NOTABLE = [
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["By Sun, Dec 13", "Knesset vote on Eisenkot's government", "He told Herzog he formed a government. A confidence vote would replace Netanyahu.", "world"],
-  ["Early next week", "Senate procedural vote on a funding deal", "Thune filed for a vote on a bill to carry a stopgap. It needs 60 votes.", "congress"],
+  ["Mon, Dec 7", "Senate procedural vote on a funding deal", "A 5:30 p.m. vote to take up H.R. 2913, the vehicle for a stopgap. It needs 60 votes.", "congress"],
   ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
   ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Rival bills from Reps. Bryan Steil and Anna Paulina Luna would cover all three branches.", "congress"],
@@ -1726,6 +1740,11 @@ const BILLS = [
     what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill. The Senate passed it without objection on Dec. 2, with no recorded count. Trump has not said whether he will sign it.",
     votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
+  { num: "HR 2913", title: "Ukraine Support Act", status: "Passed House", topic: "National Security", stage: 4,
+    act: { d: "2026-12-03", t: "Teed up for a Senate vote" },
+    what: "A House-passed bill from Rep. Gregory Meeks that would send aid to Ukraine and sanction Russia. Senate leaders plan to use it as the vehicle for a stopgap funding deal before the Dec. 11 deadline, which could also carry the defense policy and farm bills. The Senate votes Dec. 7 on whether to take it up; that step needs 60 votes.",
+    votes: [],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/2913", floor: "https://thefloorhq.com/bills/hr2913-119" },
   { num: "HR 11142", title: "Stop Insider Trading Act", status: "Pulled from a vote", topic: "Ethics", stage: 2,
     act: { d: "2026-12-01", t: "Pulled from a House vote" },
     what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead. Leaders pulled it after Republicans called it too weak. On Dec. 2, Speaker Johnson promised a vote next week on a broader ban that also covers the president and the courts. Rep. Bryan Steil has since filed a revised version, and Rep. Anna Paulina Luna is pushing a tougher rival bill.",
