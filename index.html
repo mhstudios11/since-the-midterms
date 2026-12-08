@@ -609,6 +609,12 @@ const ELECTION = "2026-11-03";
 
 const EVENTS = [
   // Dec 8
+  { d: "2026-12-08", cat: "congress", dev: true, bill: ["HR 6500", "HR 2913", "HR 8800", "HR 7567"], h: "The House and Senate pursue rival plans to avoid a Friday shutdown",
+    p: "House Republicans released a stopgap Tuesday that would keep most of the government funded at current levels through March 19. It would also fully fund two of the 12 yearly spending bills, for Congress itself and for military construction and veterans. Senate leaders are instead working on a bigger package that adds the defense and farm bills. House conservatives object to the farm bill deal's two-year delay of SNAP cost shifts to states. No final vote has been set, and funding runs out at midnight Friday.",
+    s: [["NBC News","https://www.nbcnews.com/politics/congress/house-releases-short-term-bill-avert-government-shutdown-holiday-rcna613341"],["The Hill","https://thehill.com/homenews/house/6266374-house-proposes-march-stopgap/"],["CBS News","https://cbsnews.com/news/government-shutdown-house-bill-senate-deal"]] },
+  { d: "2026-12-08", cat: "elections", h: "Alexandria Ocasio-Cortez announces a run for Chuck Schumer's Senate seat",
+    p: "The New York congresswoman said Tuesday that she will run for the Senate in 2028, two days after Schumer said he will retire. The move ends talk that she might run for president that year. Her campaign will formally launch next year.",
+    s: [["CBS News","https://www.cbsnews.com/news/alexandria-ocasio-cortez-aoc-senate-race-chuck-schumer/"],["CNBC","https://www.cnbc.com/2026/12/08/progressive-ocasio-cortez-launches-bid-to-succeed-schumer-in-us-senate.html"],["The Hill","https://thehill.com/homenews/campaign/6265230-alexandria-ocasio-cortez-announces-ny-senate-run/"],["UPI","https://www.upi.com/Top_News/US/2026/12/08/ocasio-cortez-announces-senate-campaign-schumer/9601796741227/"]] },
   { d: "2026-12-08", cat: "courts", h: "The Supreme Court hears a fight over Arizona's proof-of-citizenship rule for voters",
     p: "The justices heard arguments Tuesday in Republican National Committee v. Mi Familia Vota. The case asks whether Arizona can reject state voter registration forms that come without documents proving citizenship. It also asks whether officials can cancel the registrations of suspected noncitizens in the 90 days before an election. Lower courts ruled against the state, and a decision has not been announced.",
     s: [["NPR","https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican"],["ABC News","https://abcnews.com/Politics/supreme-court-weighs-arizona-proof-citizenship-rule-voter/story?id=138726839"],["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-weighs-proof-citizenship-register-vote-arizona-rcna610229"]] },
@@ -638,7 +644,7 @@ const EVENTS = [
   { d: "2026-12-07", cat: "world", h: "Thomas Begay, one of the last Navajo Code Talkers, dies at 101",
     p: "Begay died Dec. 6 at his home in Albuquerque. He was one of the Navajo Marines who used their language as a code to send messages in World War II. CBS News reported that one Code Talker is still living. His death came on the eve of the 85th anniversary of the Pearl Harbor attack.",
     s: [["NPR","https://www.npr.org/2026/12/07/nx-s1-6067814/thomas-begay-navajo-code-talker-obit"],["CBS News","https://www.cbsnews.com/news/thomas-begay-dies-navajo-code-talker-wwii-one-surviving-member/"],["Washington Post","https://washingtonpost.com/obituaries/2026/12/07/one-last-navajo-code-talkers-has-died-thomas-begay-was-101"]] },
-  { d: "2026-12-07", cat: "congress", dev: true, bill: ["HR 2913", "HR 6500"], h: "The Senate postpones its first vote on a shutdown-averting bill",
+  { d: "2026-12-07", cat: "congress", bill: ["HR 2913", "HR 6500"], h: "The Senate postpones its first vote on a shutdown-averting bill",
     p: "The Senate had planned a Monday evening test vote on taking up H.R. 2913, a House-passed Ukraine aid bill leaders want to use as the vehicle for a stopgap funding deal. Sen. Jon Husted got unanimous consent to delay it, and no new time was set. No final deal text had been released. Limits on the Iran war remain the main dispute, and funding runs out Friday.",
     s: [["Bloomberg Government","https://news.bgov.com/bloomberg-government-news/senate-punts-test-vote-on-stopgap-as-shutdown-deadline-nears"],["Alhurra","https://alhurra.com/en/59958"],["The Hill","https://thehill.com/homenews/senate/6256848-government-funding-ndaa-farm-bill/"],["Political Wire (Politico)","https://politicalwire.com/2026/12/07/thune-eyes-megadeal-as-shutdown-looms/"],["HNGN","https://www.hngn.com/articles/274070/20261207/iran-war-limits-emerge-price-shutdown-deal.htm"]] },
 
@@ -1592,9 +1598,9 @@ const RACES_NOTABLE = [
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["By Mon, Dec 14", "Knesset vote on Eisenkot's government", "The speaker says the confidence vote comes within a week. A win would replace Netanyahu.", "world"],
-  ["This week", "Senate test vote on a funding deal", "Postponed Dec. 7 with no new time set. Taking up H.R. 2913 as the stopgap vehicle needs 60 votes.", "congress"],
+  ["This week", "Votes on a funding deal", "The Senate wants a bigger package built on H.R. 2913. The House released its own stopgap through March 19.", "congress"],
   ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
-  ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
+  ["Wed, Dec 9", "Federal Reserve rate decision", "Due at 2 p.m. ET. Markets expect a quarter-point hike.", "economy"],
   ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Rival bills from Reps. Bryan Steil and Anna Paulina Luna would cover all three branches.", "congress"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy"],
   ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
