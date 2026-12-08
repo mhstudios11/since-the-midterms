@@ -441,7 +441,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Mon, Dec 7</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 8</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -608,22 +608,39 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 8
+  { d: "2026-12-08", cat: "courts", h: "The Supreme Court hears a fight over Arizona's proof-of-citizenship rule for voters",
+    p: "The justices heard arguments Tuesday in Republican National Committee v. Mi Familia Vota. The case asks whether Arizona can reject state voter registration forms that come without documents proving citizenship. It also asks whether officials can cancel the registrations of suspected noncitizens in the 90 days before an election. Lower courts ruled against the state, and a decision has not been announced.",
+    s: [["NPR","https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican"],["ABC News","https://abcnews.com/Politics/supreme-court-weighs-arizona-proof-citizenship-rule-voter/story?id=138726839"],["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-weighs-proof-citizenship-register-vote-arizona-rcna610229"]] },
+  { d: "2026-12-08", cat: "world", h: "Germany's far-right AfD wins a state premiership for the first time",
+    p: "Saxony-Anhalt's parliament elected the AfD's Ulrich Siegmund as state premier on Tuesday. He fell one vote short in the first round and won the second with 44 votes in the 83-seat chamber. The AfD holds 39 seats, so some lawmakers from other parties backed him in the secret ballot. Thousands protested outside, and it is Germany's first far-right state government since World War II.",
+    s: [["Euronews","https://www.euronews.com/2026/12/08/saxony-anhalt-parliament-votes-on-afds-siegmund-as-state-premier-amid-protests"],["Korea Times","https://www.koreatimes.co.kr/world/20261208/afd-to-lead-germanys-first-far-right-state-govt-since-world-war-two"]] },
+
   // Dec 7
+  { d: "2026-12-07", cat: "whitehouse", h: "Trump threatens to pull troops from around the world if the government shuts down",
+    p: "In a Monday post, Trump said a shutdown forced by Democrats would mean moving troops out of Asia, Europe and Africa and ending foreign aid, including to Ukraine. Reuters reported the Pentagon has drafted a memo on halting Ukraine aid and pulling thousands of troops from Europe if funding lapses. A shutdown would not by itself require either step. Funding runs out Friday.",
+    s: [["Axios","https://www.axios.com/2026/12/07/trump-government-shutdown-funding-lapse-deadline"],["ABC News","https://abcnews.com/Politics/trump-threatens-removal-us-troops-world-government-shuts/story?id=138726761"],["CNBC","https://www.cnbc.com/2026/12/08/trump-ukraine-aid-government-shut-down.html"]] },
+  { d: "2026-12-07", cat: "iran", h: "Iran says it has stopped direct contact with Trump envoy Steve Witkoff",
+    p: "Foreign Minister Abbas Araghchi said in an interview released Monday that messages with Washington now go only through mediators. He said Iran is still open to talks with Vice President JD Vance's team. He said Iran would restore shipping through the Strait of Hormuz if the U.S. takes steps agreed earlier.",
+    s: [["Anadolu","https://aa.com.tr/en/middle-east/iran-says-it-halted-direct-contacts-with-us-but-remains-open-to-talks-with-vance/4151248"],["Daily Sabah","https://www.dailysabah.com/world/mid-east/iran-may-talk-with-vance-despite-no-direct-us-contact-araghchi"],["Israel Hayom","https://israelhayom.com/2026/12/08/araghchi-iran-truce-plan-nuclear-fatwa"]] },
+  { d: "2026-12-07", cat: "cleanser", h: "NASA shows off the first images from its new Roman Space Telescope",
+    p: "NASA released seven images Monday from the Nancy Grace Roman Space Telescope, which launched in August. They include the Carina Nebula, the Orion Nebula and the center of the Milky Way. The Carina image alone has more than a billion pixels, and NPR reported it shows about 2.5 million stars. Roman can photograph wide patches of sky in hours that would take similar telescopes weeks.",
+    s: [["NPR","https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos"],["ABC News","https://abcnews.com/US/nasa-unveils-1st-images-new-roman-space-telescope/story?id=138730361"],["Space.com","https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images"]] },
   { d: "2026-12-07", cat: "economy", h: "Tesla and SpaceX call off what would have been the biggest merger ever",
     p: "Both Elon Musk companies said in filings Monday that they could not agree on terms, including the price. Together they are valued at more than $3.5 trillion. Tesla's stock fell sharply after the news, and its special committee for the talks has been dissolved. SpaceX said it will focus on its own plans.",
     s: [["NBC News","https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248"],["PBS (AP)","https://www.pbs.org/newshour/economy/tesla-and-spacex-call-off-merger-talks-after-failing-to-agree-to-terms"],["ABC News","https://abcnews.com/Business/spacex-tesla-end-merger-discussions-sec-filing/story?id=138718160"]] },
-  { d: "2026-12-07", cat: "iran", dev: true, h: "A tanker is hit by an unknown projectile in the Strait of Hormuz",
-    p: "The British maritime agency UKMTO said Monday that a tanker in the strait was struck, and its crew is safe. Iran's navy said an oil tanker caught fire after hitting a mine in the strait's eastern waters, a claim Reuters could not immediately verify. It follows Iran's claim that five tankers exploded there on Saturday.",
-    s: [["Times of Israel","https://www.timesofisrael.com/liveblog_entry/tanker-struck-by-unknown-projectile-within-hormuz-strait-says-monitor/"],["Arab News (Reuters)","https://www.arabnews.pk/middle-east/iran-says-oil-tanker-hit-mine-in-hormuz-ukmto-reports-tanker-struck-by-unknown-projectile-3009260"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft"]] },
+  { d: "2026-12-07", cat: "iran", dev: true, h: "Two more tankers are hit in the Strait of Hormuz, and one catches fire",
+    p: "The British maritime agency UKMTO said a tanker in the strait was struck Monday morning, and its crew is safe. Later in the day, a liquefied natural gas carrier was hit by a projectile and caught fire while leaving the strait near Khasab, Oman; its crew was also reported safe. No one has claimed the attacks. Iran's navy said an oil tanker hit a mine there, a claim that has not been verified.",
+    s: [["Maritime Executive","https://maritime-executive.com/article/lng-carrier-burns-in-strait-of-hormuz"],["Iran International","https://www.iranintl.com/en/202612078195"],["Times of Israel","https://www.timesofisrael.com/liveblog_entry/tanker-struck-by-unknown-projectile-within-hormuz-strait-says-monitor/"],["Arab News (Reuters)","https://www.arabnews.pk/middle-east/iran-says-oil-tanker-hit-mine-in-hormuz-ukmto-reports-tanker-struck-by-unknown-projectile-3009260"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft"]] },
   { d: "2026-12-07", cat: "world", dev: true, h: "Eisenkot formally notifies the Knesset, setting up a vote to replace Netanyahu",
     p: "Gadi Eisenkot formally told the Knesset speaker on Monday that he has formed a government. The speaker said a confidence vote will be held within a week. If Eisenkot wins it, he becomes prime minister and Benjamin Netanyahu's time in office ends.",
     s: [["Times of Israel","https://www.timesofisrael.com/liveblog_entry/eisenkot-formally-notifies-knesset-speaker-he-has-formed-government-paving-way-for-swearing-in-within-a-week-report/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next"],["Tribune India","https://www.tribuneindia.com/news/gadi-eisenkot/israels-knesset-to-hold-confidence-vote-on-eisenkot-govt-within-a-week-says-speaker"]] },
   { d: "2026-12-07", cat: "world", h: "Thomas Begay, one of the last Navajo Code Talkers, dies at 101",
     p: "Begay died Dec. 6 at his home in Albuquerque. He was one of the Navajo Marines who used their language as a code to send messages in World War II. CBS News reported that one Code Talker is still living. His death came on the eve of the 85th anniversary of the Pearl Harbor attack.",
     s: [["NPR","https://www.npr.org/2026/12/07/nx-s1-6067814/thomas-begay-navajo-code-talker-obit"],["CBS News","https://www.cbsnews.com/news/thomas-begay-dies-navajo-code-talker-wwii-one-surviving-member/"],["Washington Post","https://washingtonpost.com/obituaries/2026/12/07/one-last-navajo-code-talkers-has-died-thomas-begay-was-101"]] },
-  { d: "2026-12-07", cat: "congress", dev: true, bill: ["HR 2913", "HR 6500"], h: "The Senate holds its first vote on a shutdown-averting bill tonight",
-    p: "At 5:30 p.m. the Senate votes on whether to take up H.R. 2913, a House-passed Ukraine aid bill that leaders plan to use as the vehicle for a stopgap funding deal. It needs 60 votes. Thune wants to add the defense policy bill and the farm bill, while House Republican leaders reportedly prefer a clean stopgap. Limits on the Iran war remain the main dispute, and funding runs out Friday.",
-    s: [["The Hill","https://thehill.com/homenews/senate/6256848-government-funding-ndaa-farm-bill/"],["Political Wire (Politico)","https://politicalwire.com/2026/12/07/thune-eyes-megadeal-as-shutdown-looms/"],["HNGN","https://www.hngn.com/articles/274070/20261207/iran-war-limits-emerge-price-shutdown-deal.htm"]] },
+  { d: "2026-12-07", cat: "congress", dev: true, bill: ["HR 2913", "HR 6500"], h: "The Senate postpones its first vote on a shutdown-averting bill",
+    p: "The Senate had planned a Monday evening test vote on taking up H.R. 2913, a House-passed Ukraine aid bill leaders want to use as the vehicle for a stopgap funding deal. Sen. Jon Husted got unanimous consent to delay it, and no new time was set. No final deal text had been released. Limits on the Iran war remain the main dispute, and funding runs out Friday.",
+    s: [["Bloomberg Government","https://news.bgov.com/bloomberg-government-news/senate-punts-test-vote-on-stopgap-as-shutdown-deadline-nears"],["Alhurra","https://alhurra.com/en/59958"],["The Hill","https://thehill.com/homenews/senate/6256848-government-funding-ndaa-farm-bill/"],["Political Wire (Politico)","https://politicalwire.com/2026/12/07/thune-eyes-megadeal-as-shutdown-looms/"],["HNGN","https://www.hngn.com/articles/274070/20261207/iran-war-limits-emerge-price-shutdown-deal.htm"]] },
 
   // Dec 6
   { d: "2026-12-06", cat: "disaster", h: "A nighttime tornado tears through Siloam Springs, Arkansas",
@@ -1575,7 +1592,7 @@ const RACES_NOTABLE = [
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["By Mon, Dec 14", "Knesset vote on Eisenkot's government", "The speaker says the confidence vote comes within a week. A win would replace Netanyahu.", "world"],
-  ["Mon, Dec 7", "Senate procedural vote on a funding deal", "A 5:30 p.m. vote to take up H.R. 2913, the vehicle for a stopgap. It needs 60 votes.", "congress"],
+  ["This week", "Senate test vote on a funding deal", "Postponed Dec. 7 with no new time set. Taking up H.R. 2913 as the stopgap vehicle needs 60 votes.", "congress"],
   ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
   ["Dec 8–9", "Federal Reserve meeting", "Markets are pricing in a quarter-point rate hike.", "economy"],
   ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Rival bills from Reps. Bryan Steil and Anna Paulina Luna would cover all three branches.", "congress"],
@@ -1753,8 +1770,8 @@ const BILLS = [
     votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
   { num: "HR 2913", title: "Ukraine Support Act", status: "Passed House", topic: "National Security", stage: 4,
-    act: { d: "2026-12-03", t: "Teed up for a Senate vote" },
-    what: "A House-passed bill from Rep. Gregory Meeks that would send aid to Ukraine and sanction Russia. Senate leaders plan to use it as the vehicle for a stopgap funding deal before the Dec. 11 deadline, which could also carry the defense policy and farm bills. The Senate votes Dec. 7 on whether to take it up; that step needs 60 votes.",
+    act: { d: "2026-12-07", t: "Had its Senate test vote postponed" },
+    what: "A House-passed bill from Rep. Gregory Meeks that would send aid to Ukraine and sanction Russia. Senate leaders plan to use it as the vehicle for a stopgap funding deal before the Dec. 11 deadline, which could also carry the defense policy and farm bills. A Senate test vote on taking it up, which needs 60 votes, was set for Dec. 7 but postponed with no new time set.",
     votes: [],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/2913", floor: "https://thefloorhq.com/bills/hr2913-119" },
   { num: "HR 11142", title: "Stop Insider Trading Act", status: "Pulled from a vote", topic: "Ethics", stage: 2,
