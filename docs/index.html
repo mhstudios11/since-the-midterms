@@ -395,6 +395,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ahead-h { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-2); text-align: center; margin: 0 0 12px; }
 .cal ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px; }
 .cal li { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal .cal-clock { display: inline-flex; color: var(--urgent); flex: none; line-height: 0; }
+.cal .cal-clock svg { width: 16px; height: 16px; }
 .cal time { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-variant-numeric: tabular-nums; }
 .cal strong { font-weight: 700; font-size: 1rem; line-height: 1.3; }
 .cal span { display: block; color: var(--ink-2); font-size: 0.9rem; line-height: 1.45; }
@@ -1560,6 +1563,7 @@ const STATS = [
 
 const HOUSE = "https://www.house.gov/representatives/find-your-representative";
 const ICON = {
+  clock: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 8.54124C14.3938 9.77622 13.937 10.9552 13.1835 11.9394C12.43 12.9236 11.4111 13.6722 10.2466 14.097C9.08213 14.5218 7.82054 14.6052 6.61028 14.3373C5.40002 14.0695 4.29144 13.4615 3.41495 12.585C2.53846 11.7086 1.93053 10.6 1.66268 9.38971C1.39484 8.17945 1.47822 6.91786 1.90302 5.75338C2.32782 4.5889 3.07637 3.56997 4.06059 2.81646C5.04481 2.06295 6.22377 1.60622 7.45875 1.49999C7.52441 1.49457 7.5905 1.50214 7.65323 1.52226C7.71597 1.54239 7.77413 1.57467 7.82439 1.61727C7.87465 1.65987 7.91602 1.71195 7.94616 1.77054C7.97629 1.82913 7.99459 1.89308 8 1.95874C8.00542 2.0244 7.99785 2.09049 7.97773 2.15322C7.9576 2.21596 7.92532 2.27412 7.88272 2.32437C7.84012 2.37463 7.78804 2.41601 7.72945 2.44614C7.67086 2.47628 7.60691 2.49457 7.54125 2.49999C6.49599 2.5898 5.49813 2.97628 4.66507 3.61397C3.83201 4.25165 3.19841 5.11401 2.83883 6.09957C2.47925 7.08513 2.40863 8.15289 2.6353 9.17722C2.86198 10.2016 3.3765 11.1398 4.11833 11.8817C4.86016 12.6235 5.79844 13.138 6.82277 13.3647C7.8471 13.5914 8.91486 13.5207 9.90042 13.1612C10.886 12.8016 11.7483 12.168 12.386 11.3349C13.0237 10.5019 13.4102 9.504 13.5 8.45874C13.5109 8.32613 13.5741 8.2033 13.6756 8.11727C13.7771 8.03124 13.9086 7.98905 14.0413 7.99999C14.1739 8.01093 14.2967 8.0741 14.3827 8.1756C14.4688 8.27711 14.5109 8.40863 14.5 8.54124ZM10 2.99999C10.1483 2.99999 10.2933 2.956 10.4167 2.87359C10.54 2.79118 10.6361 2.67405 10.6929 2.537C10.7497 2.39996 10.7645 2.24916 10.7356 2.10367C10.7067 1.95819 10.6352 1.82455 10.5303 1.71966C10.4254 1.61477 10.2918 1.54334 10.1463 1.5144C10.0008 1.48546 9.85003 1.50031 9.71299 1.55708C9.57594 1.61385 9.45881 1.70998 9.3764 1.83331C9.29399 1.95665 9.25 2.10165 9.25 2.24999C9.25 2.4489 9.32902 2.63967 9.46967 2.78032C9.61032 2.92097 9.80109 2.99999 10 2.99999ZM12.25 4.49999C12.3983 4.49999 12.5433 4.456 12.6667 4.37359C12.79 4.29118 12.8861 4.17405 12.9429 4.037C12.9997 3.89996 13.0145 3.74916 12.9856 3.60367C12.9567 3.45819 12.8852 3.32455 12.7803 3.21966C12.6754 3.11477 12.5418 3.04334 12.3963 3.0144C12.2508 2.98546 12.1 3.00031 11.963 3.05708C11.8259 3.11385 11.7088 3.20998 11.6264 3.33331C11.544 3.45665 11.5 3.60165 11.5 3.74999C11.5 3.9489 11.579 4.13967 11.7197 4.28032C11.8603 4.42097 12.0511 4.49999 12.25 4.49999ZM13.75 6.74999C13.8983 6.74999 14.0433 6.706 14.1667 6.62359C14.29 6.54118 14.3861 6.42405 14.4429 6.287C14.4997 6.14996 14.5145 5.99916 14.4856 5.85367C14.4567 5.70819 14.3852 5.57455 14.2803 5.46966C14.1754 5.36477 14.0418 5.29334 13.8963 5.2644C13.7508 5.23546 13.6 5.25031 13.463 5.30708C13.3259 5.36385 13.2088 5.45998 13.1264 5.58331C13.044 5.70665 13 5.85165 13 5.99999C13 6.1989 13.079 6.38967 13.2197 6.53032C13.3603 6.67097 13.5511 6.74999 13.75 6.74999ZM8 3.49999C8.89002 3.49999 9.76005 3.76391 10.5001 4.25838C11.2401 4.75284 11.8169 5.45565 12.1575 6.27791C12.4981 7.10018 12.5872 8.00498 12.4135 8.8779C12.2399 9.75081 11.8113 10.5526 11.182 11.182C10.5526 11.8113 9.75082 12.2399 8.87791 12.4135C8.00499 12.5872 7.10019 12.498 6.27793 12.1574C5.45566 11.8169 4.75285 11.2401 4.25839 10.5001C3.76392 9.76003 3.5 8.89001 3.5 7.99999C3.50133 6.80692 3.97586 5.6631 4.81948 4.81947C5.66311 3.97584 6.80693 3.50131 8 3.49999ZM7.5 7.99999C7.5 8.1326 7.55268 8.25978 7.64645 8.35354C7.74022 8.44731 7.86739 8.49999 8 8.49999H11C11.1326 8.49999 11.2598 8.44731 11.3536 8.35354C11.4473 8.25978 11.5 8.1326 11.5 7.99999C11.5 7.86738 11.4473 7.7402 11.3536 7.64644C11.2598 7.55267 11.1326 7.49999 11 7.49999H8.5V4.99999C8.5 4.86738 8.44732 4.7402 8.35356 4.64644C8.25979 4.55267 8.13261 4.49999 8 4.49999C7.86739 4.49999 7.74022 4.55267 7.64645 4.64644C7.55268 4.7402 7.5 4.86738 7.5 4.99999V7.99999Z"/></svg>',
   ghost: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   solid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/><path d="M12 20h8"/></svg>',
   go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
@@ -1664,8 +1668,8 @@ const AHEAD = [
   ["Wed, Dec 9", "Federal Reserve rate decision", "Due at 2 p.m. ET. Markets expect a quarter-point hike.", "economy"],
   ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Rival bills from Reps. Bryan Steil and Anna Paulina Luna would cover all three branches.", "congress"],
   ["Thu, Dec 10", "Knesset vote on Eisenkot's government", "Expected Thursday at the earliest, and due by Dec. 14. A win would replace Netanyahu.", "world"],
-  ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy"],
-  ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
+  ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy", "deadline"],
+  ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
@@ -1798,10 +1802,25 @@ function renderFeature() {
       </div></div>`;
   box.hidden = false;
 }
+// Urgent Coming Up cards get the orange clock: anything within 2 days, or a deadline within a week.
+// The date is read from the card's own label ("Fri, Dec 11", "Dec 14–15"); labels like "Coming days" have none.
+function urgency(label, flag) {
+  const m = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/.exec(label);
+  if (!m) return "";
+  const mo = "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1]) / 3, now = new Date(TODAY + "T12:00:00");
+  let yr = now.getFullYear(); if (mo < now.getMonth() - 6) yr++;
+  const n = -ago(ymd(new Date(yr, mo, +m[2])));
+  if (n < 0) return "";
+  if (flag === "deadline" && n <= 7) return n === 0 ? "Deadline today" : n === 1 ? "Deadline tomorrow" : `Deadline in ${n} days`;
+  if (n <= 2) return n === 0 ? "Happening today" : n === 1 ? "Happening tomorrow" : "In 2 days";
+  return "";
+}
 function renderCal(k) {
   const items = AHEAD.filter(([, , , cat]) => k === "all" || cat === k);
-  document.getElementById("cal").innerHTML = items.map(([t, h, s]) =>
-    `<li class="card"><time>${t}</time><strong>${esc(h)}</strong><span>${esc(s)}</span></li>`).join("");
+  document.getElementById("cal").innerHTML = items.map(([t, h, s, , flag]) => {
+    const soon = urgency(t, flag);
+    return `<li class="card${soon ? " urgent" : ""}"><div class="cal-top"><time>${t}</time>${soon ? `<span class="cal-clock" role="img" aria-label="${soon}" title="${soon}">${ICON.clock}</span>` : ""}</div><strong>${esc(h)}</strong><span>${esc(s)}</span></li>`;
+  }).join("");
   const ahead = document.querySelector(".ahead");
   ahead.hidden = items.length === 0;
   ahead.classList.toggle("few", items.length > 0 && items.length <= 2);
