@@ -14,6 +14,7 @@
   --ink-2: #4a5568;
   --rule: #d3d9e3;
   --accent: #1f4fd1;
+  --urgent: #e65100; --urgent-ink: #ffffff;
   --accent-ink: #ffffff;
   --shadow: 0 4px 4px -4px rgba(12, 12, 13, 0.05), 0 16px 32px -4px rgba(12, 12, 13, 0.10);
 
@@ -43,7 +44,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c;
+    --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c; --urgent: #ff8a4c; --urgent-ink: #0e131c;
     --shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.45);
     --c-elections: #7f9dff; --c-congress: #c39bf0; --c-whitehouse: #f08a80; --c-courts: #7cc9a2;
     --c-iran: #f0b35c; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
@@ -54,7 +55,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c;
+  --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c; --urgent: #ff8a4c; --urgent-ink: #0e131c;
   --shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.45);
   --c-elections: #7f9dff; --c-congress: #c39bf0; --c-whitehouse: #f08a80; --c-courts: #7cc9a2;
   --c-iran: #f0b35c; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
@@ -265,6 +266,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bill-act.fresh { color: var(--accent); }
 .bill-act.fresh::before { background: var(--accent); }
 .bill-head { display: grid; gap: 12px; justify-items: center; text-align: center; }
+/* The bill number links to Congress.gov, so the card keeps two buttons: contact and vote. */
+.bill-gov { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.bill-gov svg { width: 12px; height: 12px; }
+.bill-gov:hover { color: var(--accent); }
 /* "View the bill" links on news stories, and the flash on the card they open. */
 /* Figma 187:7952: a right-aligned nav-style link 8px under the story, outside its colored rule. */
 .bill-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
@@ -377,6 +382,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .more .caret { width: 16px; height: 16px; background: currentColor; -webkit-mask: url("assets/caret-down.svg") center / 16px 16px no-repeat; mask: url("assets/caret-down.svg") center / 16px 16px no-repeat; transition: transform 0.2s; }
 .more[aria-expanded="true"] .caret { transform: rotate(180deg); }
 .cal:not(:has(li:nth-child(7))) .more { display: none; }
+/* Feature tile: the single most important thing coming up, above the date cards. */
+.feature { display: grid; gap: 12px; padding: 24px 24px 20px; margin-bottom: 24px; border: 1px solid var(--urgent); }
+.feature-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.feature-kicker { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); }
+.feature-count { font: 500 0.75rem/1 var(--f-body); text-transform: uppercase; color: var(--urgent-ink); background: var(--urgent); border-radius: 8px; padding: 6px 10px; }
+.feature h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 2rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+.feature p { margin: 0; color: var(--ink-2); max-width: 64rem; line-height: 1.45; }
+.feature .feature-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.feature .src { margin: 0; }
+.feature-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+@media (max-width: 760px) { .feature { padding: 18px 18px 14px; } .feature h3 { font-size: 1.6rem; } }
 
 /* Footer (Figma 129:6407, nodes 158:7599-7608): notes, a rule, then the centered credit line. */
 footer { max-width: 1192px; margin: 96px auto 0; padding-block: 32px 48px; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); }
@@ -454,6 +470,7 @@ footer .credit a:hover { text-decoration: underline; }
   <main class="wrap">
     <section class="ahead" aria-labelledby="ahead-h">
       <h2 class="ahead-h" id="ahead-h">Developing / coming up</h2>
+      <article class="card feature" id="feature" hidden></article>
       <div class="cal collapsed" id="cal-wrap"><ul id="cal"></ul>
         <button class="more" type="button" aria-expanded="false" aria-controls="cal"><span class="more-label">See more</span><span class="caret" aria-hidden="true"></span></button>
       </div>
@@ -608,6 +625,11 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 9
+  { d: "2026-12-09", cat: "congress", dev: true, bill: ["HR 5371"], h: "A federal ban on most hemp THC products is set to start Friday",
+    p: "A 2025 law redefined hemp so that products with more than 0.4 milligrams of total THC per container, which covers most THC gummies, drinks and vapes, become illegal under federal law. A one-month delay runs out Dec. 11, the same day government funding does, and neither chamber's new funding bill extends it. The White House and some senators are pushing to keep certain products legal.",
+    s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"],["Yahoo News","https://www.yahoo.com/news/politics/articles/house-gop-bill-leaves-38-225043601.html"]] },
+
   // Dec 8 (evening)
   { d: "2026-12-08", cat: "congress", dev: true, bill: ["HR 6500"], h: "The House sets a Wednesday vote on its stopgap through March 19",
     p: "House leaders plan to vote Wednesday on their bill to keep most of the government funded through March 19. It will come up under a fast-track process that needs a two-thirds majority, so it will need Democratic votes. Speaker Mike Johnson called it a clean bill and predicted support from both parties. The Senate would still have to pass it, and Senate leaders are working on a bigger package. Funding runs out at midnight Friday.",
@@ -1606,6 +1628,13 @@ const RACES_NOTABLE = [
 ];
 
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
+// The feature tile above the Coming Up cards: the single most important thing coming up.
+// d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
+const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp THC ban takes effect",
+  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law, unless Congress delays the ban again in this week's funding deal. Neither the House nor the Senate bill does so far.",
+  bill: "HR 5371",
+  s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
+
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["Wed, Dec 9", "House vote on a stopgap through March 19", "Needs two-thirds to pass. The Senate is still working on a bigger package built on H.R. 2913.", "congress"],
@@ -1626,7 +1655,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",
 const ymd = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
 const TODAY = ymd(new Date()), YESTERDAY = ymd(new Date(Date.now() - 864e5));
 const ago = d => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5);
-const short = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const short = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", d.slice(0, 4) === TODAY.slice(0, 4) ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
 const when = d => d === TODAY ? "today" : d === YESTERDAY ? "yesterday" : "on " + short(d);
 
 const itemHTML = e => `
@@ -1728,6 +1757,24 @@ capDays();
 
 // Upcoming
 // Only dates in the selected topic are shown; the section hides when none match.
+function renderFeature() {
+  const box = document.getElementById("feature");
+  const f = typeof FEATURED === "object" && FEATURED;
+  if (!f || f.d < TODAY) { box.hidden = true; return; }
+  const n = -ago(f.d);
+  const count = n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
+  const bill = f.bill && BILLS.find(b => b.num === f.bill);
+  box.innerHTML = `
+    <div class="feature-top"><span class="feature-count">${count}</span><span class="feature-kicker">Most important · ${esc(f.when)}</span></div>
+    <h3>${esc(f.h)}</h3>
+    <p>${esc(f.p)}</p>
+    <div class="feature-foot">${srcHTML(f.s)}
+      <div class="feature-actions">
+        ${f.bill ? `<a class="bill-link" href="#bills" data-bill="${esc(f.bill)}">View the Bill${ICON.go}</a>` : ""}
+        <a class="btn btn-solid" href="#reps" data-locate>${f.contact || (bill ? contactFor(bill) : "Contact Your Reps")} ${ICON.go}</a>
+      </div></div>`;
+  box.hidden = false;
+}
 function renderCal(k) {
   const items = AHEAD.filter(([, , , cat]) => k === "all" || cat === k);
   document.getElementById("cal").innerHTML = items.map(([t, h, s]) =>
@@ -1795,6 +1842,11 @@ const BILLS = [
     what: "A new version of HR 7008 without its voter ID rule. Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead. Leaders pulled it after Republicans called it too weak. On Dec. 2, Speaker Johnson promised a vote next week on a broader ban that also covers the president and the courts. Rep. Bryan Steil has since filed a revised version, and Rep. Anna Paulina Luna is pushing a tougher rival bill.",
     votes: [],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/11142", floor: "https://thefloorhq.com/bills/hr11142-119" },
+  { num: "HR 5371", title: "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026", status: "Current law", kind: "law", topic: "Health", stage: 7,
+    act: { d: "2025-11-12", t: "Signed into law" }, pin: "2026-12-11",
+    what: "The law that ended the 2025 shutdown also redefined hemp. Its ban on most hemp THC products, those with more than 0.4 milligrams of total THC per container, was delayed a month by H.R. 6500 and now starts Dec. 11 unless Congress acts again.",
+    votes: [{ ch: "House", y: 222, n: 209, seats: 435, note: "Passed Nov. 12, 2025" }, { ch: "Senate", y: 60, n: 40, seats: 100, note: "Passed Nov. 10, 2025" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/5371", floor: "https://thefloorhq.com/bills/hr5371-119" },
   { num: "HR 6500", title: "Continuing Appropriations and Extensions Act, 2027", status: "Current law", kind: "law", topic: "Economy & Jobs", stage: 7,
     pin: "2026-12-11",
     what: "Keeps the federal government funded at last year's levels through Dec. 11, 2026, while Congress works on full-year spending bills.",
@@ -1827,6 +1879,15 @@ const BILLS = [
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/5572", floor: "https://thefloorhq.com/bills/s5572-119" },
 ];
 const billId = n => "bill-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "");
+// Who to call next, from where the bill stands. Every option opens The Reps (#reps).
+function contactFor(b) {
+  if (b.kind === "law" || b.kind === "failed") return "Contact Your Reps";
+  if (b.stage === 5 || b.stage === 6) return "Contact the White House";
+  if (/^Passed House/i.test(b.status)) return "Contact Your Senators";
+  if (/^Passed Senate/i.test(b.status)) return "Contact Your Rep";
+  return "Contact Your Reps";
+}
+renderFeature();
 const svgCheck ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const billHTML = b => {
   const road = ROAD.map((step, i) => {
@@ -1840,7 +1901,7 @@ const billHTML = b => {
     `<div class="vote"><div class="vote-h">${v.ch}: ${v.y}–${v.n}<span>${esc(v.note)}</span></div>
       <div class="votebar" role="img" aria-label="${v.ch}: ${v.y} yes, ${v.n} no"><span class="y" style="flex:${v.y}"></span><span class="o" style="flex:${Math.max(v.seats - v.y - v.n, 0)}"></span><span class="n" style="flex:${v.n}"></span></div></div>`).join("")}</div>` : "";
   return `<article class="card bill" id="${billId(b.num)}">
-    <div class="bill-top"><span class="bill-num">${esc(b.num)} · 119th Congress</span>
+    <div class="bill-top"><a class="bill-num bill-gov" href="${b.gov}" target="_blank" rel="noopener" aria-label="${esc(b.num)} on Congress.gov">${esc(b.num)} · 119th Congress${ICON.ghost}</a>
       <div class="pills"><span class="pill${b.kind ? " " + b.kind : ""}">${esc(b.status)}</span><span class="pill topic">${esc(b.topic)}</span></div></div>
     ${b.act ? `<p class="bill-act${ago(b.act.d) <= 1 ? " fresh" : ""}">${esc(b.act.t)} ${when(b.act.d)}</p>` : ""}
     <h3>${esc(b.title)}</h3>
@@ -1848,7 +1909,7 @@ const billHTML = b => {
     <div class="road-wrap"><ol class="road" style="--p:${Math.round((b.stage - 1) / 6 * 100)}%" aria-label="Progress: ${ROAD[b.stage - 1]}">${road}</ol>${now}</div>
     ${votes}
     <div class="actions">
-      <a class="btn btn-ghost" href="${b.gov}" target="_blank" rel="noopener">Congress.gov ${ICON.ghost}</a>
+      <a class="btn btn-ghost" href="#reps" data-locate>${contactFor(b)} ${ICON.go}</a>
       ${b.floor ? `<a class="btn btn-solid" href="${b.floor}" target="_blank" rel="noopener">Vote on this Bill ${ICON.ghost}</a>` : ""}
     </div>
   </article>`;
