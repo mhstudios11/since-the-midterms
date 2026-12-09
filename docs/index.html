@@ -464,7 +464,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 8</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Wed, Dec 9</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -631,8 +631,19 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 8 (evening)
+  { d: "2026-12-08", cat: "congress", dev: true, bill: ["HR 6500"], h: "The House sets a Wednesday vote on its stopgap through March 19",
+    p: "House leaders plan to vote Wednesday on their bill to keep most of the government funded through March 19. It will come up under a fast-track process that needs a two-thirds majority, so it will need Democratic votes. Speaker Mike Johnson called it a clean bill and predicted support from both parties. The Senate would still have to pass it, and Senate leaders are working on a bigger package. Funding runs out at midnight Friday.",
+    s: [["The Hill","https://thehill.com/homenews/house/6267436-house-races-senate-stopgap/"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/8/house-tees-stopgap-spending-bill-avert-government-shutdown-weekend/"]] },
+  { d: "2026-12-08", cat: "congress", h: "The Senate fails to block Trump's nuclear deal with Saudi Arabia",
+    p: "The Senate voted 49-50 on Tuesday against taking up a resolution from Democratic Sens. Jeff Merkley and Ed Markey to block the civilian nuclear cooperation agreement. Markey warned the deal could start a nuclear arms race in the Middle East. Reports say the defeat clears the way for the 30-year pact. Merkley and Markey said they will keep trying when Democrats control Congress in January.",
+    s: [["Al-Monitor","https://www.al-monitor.com/originals/2026/12/senate-rejects-bid-block-us-saudi-nuclear-deal"],["Washington Sun","https://www.washingtonsun.com/congress/senate-saudia-arabia-trump-nuclear-deal"],["Alhurra","https://alhurra.com/en/60312"]] },
+  { d: "2026-12-08", cat: "congress", h: "The final defense bill drops the \"Department of War\" name change",
+    p: "House and Senate negotiators released the final text of the yearly defense policy bill late Tuesday. It leaves out a provision that would have legally renamed the Department of Defense the Department of War, which earlier versions included. The Pentagon can keep using the new name informally, but only Congress can change it in law. Votes on the bill have not been scheduled.",
+    s: [["The Hill","https://thehill.com/homenews/house/6267631-gop-defense-bill-war-department-renaming/"],["iHeart (Fox News Radio)","https://foxsportsradio.iheart.com/content/2026-12-09-defense-bills-drop-department-of-war-name-change/"],["Particle","https://particle.news/story/congress-removes-department-of-war-rename-from-ndaa"]] },
+
   // Dec 8
-  { d: "2026-12-08", cat: "congress", dev: true, bill: ["HR 6500", "HR 2913", "HR 8800", "HR 7567"], h: "The House and Senate pursue rival plans to avoid a Friday shutdown",
+  { d: "2026-12-08", cat: "congress", bill: ["HR 6500", "HR 2913", "HR 8800", "HR 7567"], h: "The House and Senate pursue rival plans to avoid a Friday shutdown",
     p: "House Republicans released a stopgap Tuesday that would keep most of the government funded at current levels through March 19. It would also fully fund two of the 12 yearly spending bills, for Congress itself and for military construction and veterans. Senate leaders are instead working on a bigger package that adds the defense and farm bills. House conservatives object to the farm bill deal's two-year delay of SNAP cost shifts to states. No final vote has been set, and funding runs out at midnight Friday.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/house-releases-short-term-bill-avert-government-shutdown-holiday-rcna613341"],["The Hill","https://thehill.com/homenews/house/6266374-house-proposes-march-stopgap/"],["CBS News","https://cbsnews.com/news/government-shutdown-house-bill-senate-deal"]] },
   { d: "2026-12-08", cat: "elections", h: "Alexandria Ocasio-Cortez announces a run for Chuck Schumer's Senate seat",
@@ -1620,11 +1631,10 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
-  ["By Mon, Dec 14", "Knesset vote on Eisenkot's government", "The speaker says the confidence vote comes within a week. A win would replace Netanyahu.", "world"],
-  ["This week", "Votes on a funding deal", "The Senate wants a bigger package built on H.R. 2913. The House released its own stopgap through March 19.", "congress"],
-  ["Tue, Dec 8", "Minnesota certifies its last House race", "Democrat Jake Johnson won the 1st District recount by 317 votes.", "elections"],
+  ["Wed, Dec 9", "House vote on a stopgap through March 19", "Needs two-thirds to pass. The Senate is still working on a bigger package built on H.R. 2913.", "congress"],
   ["Wed, Dec 9", "Federal Reserve rate decision", "Due at 2 p.m. ET. Markets expect a quarter-point hike.", "economy"],
   ["Wed, Dec 9", "House vote on a wider stock-trading ban", "Rival bills from Reps. Bryan Steil and Anna Paulina Luna would cover all three branches.", "congress"],
+  ["Thu, Dec 10", "Knesset vote on Eisenkot's government", "Expected Thursday at the earliest, and due by Dec. 14. A win would replace Netanyahu.", "world"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy"],
   ["Fri, Dec 11", "Government funding runs out", "Congress needs a deal or another stopgap to avoid a shutdown.", "congress"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
