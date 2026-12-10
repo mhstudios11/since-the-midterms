@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Since the Midterms">
 <meta property="og:title" content="Since the Midterms: Day 37">
-<meta property="og:description" content="Day 37 since the 2026 midterms, with sources on every story. Latest: The Senate blocks Thune&#x27;s year-end funding package, and a shutdown nears.">
+<meta property="og:description" content="Day 37 since the 2026 midterms, with sources on every story. Latest: Gadi Eisenkot becomes Israel&#x27;s prime minister, ending Netanyahu&#x27;s time in office.">
 <meta property="og:url" content="https://sincethemidterms.org/">
 <meta property="og:image" content="https://sincethemidterms.org/assets/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="The STM app icon">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Since the Midterms: Day 37">
-<meta name="twitter:description" content="Day 37 since the 2026 midterms, with sources on every story. Latest: The Senate blocks Thune&#x27;s year-end funding package, and a shutdown nears.">
+<meta name="twitter:description" content="Day 37 since the 2026 midterms, with sources on every story. Latest: Gadi Eisenkot becomes Israel&#x27;s prime minister, ending Netanyahu&#x27;s time in office.">
 <meta name="twitter:image" content="https://sincethemidterms.org/assets/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -687,8 +687,19 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 10
+  { d: "2026-12-10", cat: "world", h: "Gadi Eisenkot becomes Israel's prime minister, ending Netanyahu's time in office",
+    p: "The Knesset approved Eisenkot's government 58-50 on Thursday, and he was sworn in as prime minister. He needed only a majority of lawmakers voting, not of the full 120-seat parliament, and about a dozen abstained. A deal with the ultra-Orthodox United Torah Judaism party helped him win. Benjamin Netanyahu, Israel's longest-serving prime minister, stays in the Knesset as a lawmaker.",
+    s: [["CBS News","https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/"],["The Hill","https://thehill.com/policy/international/6272914-gadi-eisenkot-ousts-netanyahu-israel/"],["Times of Israel","https://www.timesofisrael.com/liveblog-december-10-2026/"]] },
+  { d: "2026-12-10", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate turns to the House stopgap, and a shutdown looks less likely",
+    p: "Majority Leader John Thune dropped his bigger year-end package after it failed Wednesday night and set up a vote on the House-passed bill, which funds most of the government through March 19. Minority Leader Chuck Schumer said Thursday he supports it. The vote is expected Friday unless all senators agree to move sooner. Funding runs out at midnight Friday.",
+    s: [["The Hill","https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/"],["ABC News","https://abcnews.com/Politics/senate-majority-leader-john-thune-signals-government-shutdown/story?id=138817147"],["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-10/senate-to-vote-on-house-shutdown-stopgap-gop-leader-thune-says"]] },
+  { d: "2026-12-10", cat: "congress", dev: true, bill: ["HR 5371"], h: "The hemp THC ban looks set to start Friday with no delay",
+    p: "The House stopgap the Senate plans to pass has no extension for hemp, so the federal ban on most intoxicating hemp products is on track to begin Dec. 11. Products with more than 0.4 milligrams of total THC per container, including most THC drinks and gummies, will no longer count as legal hemp. Many stores have spent weeks clearing their shelves.",
+    s: [["Fox 13","https://fox13news.com/news/federal-law-banning-most-hemp-derived-thc-products-take-effect-friday"],["NewsNation","https://newsnationnow.com/politics/hemp-ban-what-to-know"],["MG Magazine","https://mgmagazine.com/policy-regulation/federal-hemp-thc-deadline-december-11/"]] },
+
   // Dec 9
-  { d: "2026-12-09", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate blocks Thune's year-end funding package, and a shutdown nears",
+  { d: "2026-12-09", cat: "congress", bill: ["HR 6500"], h: "The Senate blocks Thune's year-end funding package, and a shutdown nears",
     p: "The Senate voted 45-50 Wednesday night on a procedural motion to take up the bill leaders planned to use for their bigger package, short of the 60 votes needed. Democrats said they would not advance it without seeing the final text, and they want limits on new strikes against Iran. Some Republicans also voted no. Thune set up the steps for a vote on the House-passed stopgap instead, and funding runs out at midnight Friday.",
     s: [["The Hill","https://www.yahoo.com/news/politics/articles/senate-democrats-block-shell-bill-235858885.html"],["Washington Post","https://www.washingtonpost.com/business/2026/12/09/house-votes-avert-shutdown-senate-still-pursuing-separate-plan/"],["Yahoo News","https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html"]] },
   { d: "2026-12-09", cat: "congress", bill: ["HR 6500"], h: "The House passes a stopgap through March 19, but the Senate has its own plan",
@@ -697,19 +708,19 @@ const EVENTS = [
   { d: "2026-12-09", cat: "economy", h: "The Fed raises interest rates again, despite Trump's push for cuts",
     p: "The Federal Reserve raised its benchmark rate by a quarter point on Wednesday, to a range of 4% to 4.25%. It was the second hike of 2026, and the vote was unanimous. The Fed said the move will help bring inflation back to its 2% goal. Trump had demanded a big rate cut days earlier.",
     s: [["CBS News","https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"],["The Hill","https://thehill.com/business/6265424-fed-hikes-interest-rates/"],["CNBC","https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"]] },
-  { d: "2026-12-09", cat: "world", dev: true, h: "Israel's parliament will vote Thursday on Eisenkot's government",
-    p: "The Knesset set the confidence vote for Thursday evening. Gadi Eisenkot needs a simple majority, and his bloc is short of one on its own. Mansour Abbas said his United Arab List party will vote for the new government. If it wins, Benjamin Netanyahu's time as prime minister ends once the ministers are sworn in.",
-    s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/9/israels-knesset-to-hold-confidence-vote-on-new-eisenkot-government"],["U.S. News (Reuters)","https://www.usnews.com/news/world/articles/2026-12-09/israels-knesset-set-to-hold-confidence-vote-on-new-eisenkot-government-on-thursday"],["Al-Monitor","https://www.al-monitor.com/originals/2026/12/israels-knesset-set-hold-confidence-vote-new-eisenkot-government-thursday"]] },
   { d: "2026-12-09", cat: "iran", h: "A Houthi strike on Riyadh's Kingdom Centre tower injures 13",
     p: "A projectile fired by Yemen's Iran-backed Houthis hit the landmark skyscraper in Saudi Arabia's capital. Saudi civil defense said 13 people were hurt, seven Saudis and six foreign residents. UPI counted it as at least the sixth strike on a Riyadh high-rise in a month. The U.S. also announced new sanctions aimed at Iran's oil sales.",
     s: [["NPR","https://www.npr.org/2026/12/09/nx-s1-6070451/houthi-strike-skyscraper-saudi-capital"],["CNBC","https://www.cnbc.com/2026/12/09/iran-trump-war-oil-hormuz.html"],["UPI","https://www.upi.com/Top_News/World-News/2026/12/08/saudiarabia-Houthis-attack-Kingdom-Center/8501796781420"]] },
   { d: "2026-12-09", cat: "world", h: "Afghanistan and Pakistan trade airstrikes after a deadly attack on a mine",
     p: "Separatist militants attacked the Reko Diq copper and gold mine in Pakistan's Balochistan province on Saturday, killing eight civilians, Pakistani officials said. Pakistan blamed Afghanistan's Taliban government and struck what it called a militant compound in Afghanistan. Kabul said it hit back with strikes inside Pakistan, which Pakistani officials denied. Neither side's casualty claims have been independently verified.",
     s: [["NBC News","https://www.nbcnews.com/world/asia/afghanistan-pakistan-say-launched-strikes-barrick-mine-attack-rcna613643"],["CTV News","https://www.ctvnews.ca/world/article/afghanistan-and-pakistan-say-they-launched-strikes-on-each-other-after-barrick-mine-attack/"],["Jerusalem Post","https://www.jpost.com/international/article-917630"]] },
+  { d: "2026-12-09", cat: "courts", h: "The Supreme Court appears split on Trump's deportations to third countries",
+    p: "The justices heard arguments Wednesday on the policy of deporting immigrants to countries where they have no ties, sometimes with about 24 hours' notice. Justices across the court questioned how short that window is. Several conservatives doubted the lower court had power to hear the case. The policy stays in effect while the court decides, likely in the coming months.",
+    s: [["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-scrutinizes-trumps-policy-deporting-people-third-countri-rcna610235"],["CBS News","https://www.cbsnews.com/news/supreme-court-third-country-deportations/"],["ABC News","https://abcnews.com/Politics/justices-divided-trump-policy-rapid-deportations-3rd-countries/story?id=138793697"],["SCOTUSblog","https://www.scotusblog.com/2026/12/supreme-court-appears-split-over-trump-administrations-policy-for-deportation-of-immigrants-to-t/"]] },
   { d: "2026-12-09", cat: "courts", h: "The New York Times finds dozens of records missing from the Epstein files",
     p: "A New York Times analysis published Wednesday found that dozens of possibly relevant records appear to be missing from the Justice Department's Epstein release. The Times said they include FBI interview summaries, a tip involving Trump, and hours of video of Steve Bannon interviewing Epstein. The Justice Department says it followed the law. A new bill to force more releases is waiting for Trump to sign or veto it.",
     s: [["NewsNation","https://www.newsnationnow.com/crime/epstein-files-trump-lesley-groff-are-missing-report/"],["Mediaite","https://www.mediaite.com/media/news/nyt-finds-missing-epstein-files-include-tip-about-trump-bannon-interviews-fbi-and-dea-probe-files/"]] },
-  { d: "2026-12-09", cat: "congress", dev: true, bill: ["HR 5371"], h: "A federal ban on most hemp THC products is set to start Friday",
+  { d: "2026-12-09", cat: "congress", bill: ["HR 5371"], h: "A federal ban on most hemp THC products is set to start Friday",
     p: "A 2025 law redefined hemp so that products with more than 0.4 milligrams of total THC per container, which covers most THC gummies, drinks and vapes, become illegal under federal law. A one-month delay runs out Dec. 11, the same day government funding does, and neither chamber's new funding bill extends it. The White House and some senators are pushing to keep certain products legal.",
     s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"],["Yahoo News","https://www.yahoo.com/news/politics/articles/house-gop-bill-leaves-38-225043601.html"]] },
 
@@ -1712,15 +1723,14 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp THC ban takes effect",
-  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law, unless Congress delays the ban again. The House-passed stopgap does not, and the Senate's bigger package stalled Wednesday night.",
+  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law. The Senate dropped its bigger package and plans to pass the House stopgap, which has no hemp delay, so the ban is on track to start.",
   bill: "HR 5371",
   s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
 
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
-  ["Thu, Dec 10", "Knesset vote on Eisenkot's government", "Set for Thursday evening in Israel. A win would replace Netanyahu.", "world"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy", "deadline"],
-  ["Fri, Dec 11", "Government funding runs out", "The House passed a stopgap through March 19. The Senate blocked its own package 45-50 and may vote on the House bill.", "congress", "deadline"],
+  ["Fri, Dec 11", "Government funding runs out", "The Senate plans to vote on the House stopgap through March 19. Schumer said he supports it.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
