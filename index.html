@@ -373,7 +373,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cal ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px; }
 .cal li { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
 .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cal .cal-clock { display: inline-flex; color: var(--nav-ink); flex: none; line-height: 0; }
+.cal .cal-clock { position: relative; display: inline-flex; color: var(--nav-ink); flex: none; line-height: 0; border-radius: 50%; cursor: default; }
+/* Tooltip (Figma 232:687): why the card has a clock. Shows on hover, keyboard focus, or a tap on phones.
+   It sits above the clock, right-aligned so it never runs off the edge of the screen. */
+.cal .cal-clock::after, .cal .cal-clock::before { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s ease, visibility 0.15s; z-index: 5; }
+.cal .cal-clock::after { content: attr(data-tip); bottom: calc(100% + 10px); right: -8px; width: max-content; max-width: 220px;
+  padding: 8px 12px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 400 14px/1.4 var(--f-body);
+  box-shadow: 0 1px 4px rgba(12, 12, 13, 0.1), 0 1px 4px rgba(12, 12, 13, 0.05); text-align: left; white-space: normal; }
+.cal .cal-clock::before { content: ""; bottom: calc(100% + 6px); right: 6px; width: 8px; height: 8px; background: var(--ink); transform: rotate(45deg); }
+.cal .cal-clock:hover::after, .cal .cal-clock:hover::before, .cal .cal-clock:focus::after, .cal .cal-clock:focus::before { opacity: 1; visibility: visible; }
+.cal .cal-clock:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cal .cal-clock svg { width: 20px; height: 20px; }
 .cal time { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-variant-numeric: tabular-nums; }
 .cal strong { font-weight: 700; font-size: 1rem; line-height: 1.3; }
@@ -473,7 +482,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Wed, Dec 9</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Thu, Dec 10</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -642,7 +651,10 @@ const ELECTION = "2026-11-03";
 
 const EVENTS = [
   // Dec 9
-  { d: "2026-12-09", cat: "congress", dev: true, bill: ["HR 6500"], h: "The House passes a stopgap through March 19, but the Senate has its own plan",
+  { d: "2026-12-09", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate blocks Thune's year-end funding package, and a shutdown nears",
+    p: "The Senate voted 45-50 Wednesday night on a procedural motion to take up the bill leaders planned to use for their bigger package, short of the 60 votes needed. Democrats said they would not advance it without seeing the final text, and they want limits on new strikes against Iran. Some Republicans also voted no. Thune set up the steps for a vote on the House-passed stopgap instead, and funding runs out at midnight Friday.",
+    s: [["The Hill","https://www.yahoo.com/news/politics/articles/senate-democrats-block-shell-bill-235858885.html"],["Washington Post","https://www.washingtonpost.com/business/2026/12/09/house-votes-avert-shutdown-senate-still-pursuing-separate-plan/"],["Yahoo News","https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html"]] },
+  { d: "2026-12-09", cat: "congress", bill: ["HR 6500"], h: "The House passes a stopgap through March 19, but the Senate has its own plan",
     p: "The House voted 344-74 on Wednesday for a bill that keeps most of the government funded through March 19 and fully funds Congress, military construction and veterans programs for the year. Senate Majority Leader John Thune said he is not discussing taking it up. Senators are instead working on a bigger package with limits on the Iran war, and Thune delayed a procedural vote after Democrats objected. Funding runs out at midnight Friday.",
     s: [["The Hill","https://thehill.com/homenews/house/6269240-house-passes-bipartisan-stopgap-measure/"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/9/house-passes-stopgap-spending-bill-avert-government-shutdown-senate/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms"],["The Hill (Senate)","https://thehill.com/homenews/senate/6269300-democrats-block-shutdown-deal/"]] },
   { d: "2026-12-09", cat: "economy", h: "The Fed raises interest rates again, despite Trump's push for cuts",
@@ -1663,7 +1675,7 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp THC ban takes effect",
-  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law, unless Congress delays the ban again in this week's funding deal. Neither the House nor the Senate bill does so far.",
+  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law, unless Congress delays the ban again. The House-passed stopgap does not, and the Senate's bigger package stalled Wednesday night.",
   bill: "HR 5371",
   s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
 
@@ -1671,7 +1683,7 @@ const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
   ["Thu, Dec 10", "Knesset vote on Eisenkot's government", "Set for Thursday evening in Israel. A win would replace Netanyahu.", "world"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy", "deadline"],
-  ["Fri, Dec 11", "Government funding runs out", "The House passed a stopgap through March 19. The Senate is working on its own package.", "congress", "deadline"],
+  ["Fri, Dec 11", "Government funding runs out", "The House passed a stopgap through March 19. The Senate blocked its own package 45-50 and may vote on the House bill.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
@@ -1821,7 +1833,7 @@ function renderCal(k) {
   const items = AHEAD.filter(([, , , cat]) => k === "all" || cat === k);
   document.getElementById("cal").innerHTML = items.map(([t, h, s, , flag]) => {
     const soon = urgency(t, flag);
-    return `<li class="card${soon ? " urgent" : ""}"><div class="cal-top"><time>${t}</time>${soon ? `<span class="cal-clock" role="img" aria-label="${soon}" title="${soon}">${ICON.clock}</span>` : ""}</div><strong>${esc(h)}</strong><span>${esc(s)}</span></li>`;
+    return `<li class="card${soon ? " urgent" : ""}"><div class="cal-top"><time>${t}</time>${soon ? `<span class="cal-clock" role="img" tabindex="0" aria-label="${soon}" data-tip="${soon}">${ICON.clock}</span>` : ""}</div><strong>${esc(h)}</strong><span>${esc(s)}</span></li>`;
   }).join("");
   const ahead = document.querySelector(".ahead");
   ahead.hidden = items.length === 0;
