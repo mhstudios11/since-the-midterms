@@ -418,7 +418,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .feature .feature-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .feature .src { margin: 0; }
 .feature-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
-@media (max-width: 760px) { .feature { padding: 18px 18px 14px; } .feature h3 { font-size: 1.6rem; } }
+/* Phones (Figma 232:693): 24px between sections, 8px headline to summary, 32px sources to buttons, buttons on the right. */
+@media (max-width: 760px) {
+  .feature { gap: 24px; padding: 24px 24px 20px; }
+  .feature h3 { font-size: 2rem; line-height: 1.25; }
+  .feature h3 + p { margin-top: -16px; font-size: 1rem; line-height: 1.45; }
+  .feature .feature-foot { flex-direction: column; align-items: stretch; gap: 32px; }
+  .feature-actions { width: 100%; }
+}
+/* The smallest iPhones (375px): a little less padding so both buttons stay on one row. */
+@media (max-width: 400px) {
+  .feature { padding-inline: 18px; }
+  .feature-actions { gap: 4px; }
+  .feature-actions .bill-link { padding-inline: 8px; }
+}
 
 /* Footer (Figma 129:6407, nodes 158:7599-7608): notes, a rule, then the centered credit line. */
 footer { max-width: 1192px; margin: 96px auto 0; padding-block: 32px 48px; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); }
