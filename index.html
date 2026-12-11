@@ -483,7 +483,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Thu, Dec 10</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Fri, Dec 11</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -652,14 +652,25 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 11
+  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "Government funding runs out at midnight as the Senate takes up the House stopgap",
+    p: "The Senate plans to vote Friday on the House-passed bill that funds most of the government through March 19. Leaders of both parties back it. Unless every senator agrees to speed things up, the final vote could slip to Saturday, which would mean a brief lapse in funding.",
+    s: [["NewsNation","https://www.newsnationnow.com/politics/government-shutdown-senate-vote/"],["The Washington Times","https://www.washingtontimes.com/news/2026/dec/10/senate-take-house-passed-stopgap-spending-bill-avert-shutdown/"],["NBC News","https://www.nbcnews.com/politics/trump-administration/live-blog/trump-senate-government-shutdown-congress-nvidia-live-updates-rcna614013"]] },
+  { d: "2026-12-11", cat: "health", bill: ["HR 5371"], h: "The federal ban on most hemp THC products takes effect",
+    p: "Starting Friday, hemp products with more than 0.4 milligrams of total THC per container no longer count as legal hemp under federal law. That covers most THC gummies, drinks and vapes sold in gas stations and smoke shops. Congress did not delay the ban again.",
+    s: [["PBS News","https://www.pbs.org/newshour/health/restrictions-on-hemp-based-thc-drinks-and-gummies-are-coming-heres-what-to-know"],["Forbes","https://www.forbes.com/sites/jessepines/2026/12/07/hemp-thc-ban-starts-dec-11-a-doctor-explains-what-users-should-do/"],["Fox 13","https://fox13news.com/news/federal-law-banning-most-hemp-derived-thc-products-take-effect-friday"]] },
+
   // Dec 10
+  { d: "2026-12-10", cat: "iran", bill: ["H.Con.Res. 126"], h: "The House votes again to pull U.S. forces out of the Iran war",
+    p: "The House passed Rep. Thomas Massie's war powers resolution 213-208 on Thursday, the fourth such House vote this year. Four Republicans voted yes. The measure, H.Con.Res. 126, now goes to the Senate, and the White House opposes it.",
+    s: [["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-ball-americas-court-araghchi-amid/?id=138715944"],["Washington Examiner","https://www.washingtonexaminer.com/news/house/4830536/house-passes-iran-war-powers-resolution-trump/"]] },
   { d: "2026-12-10", cat: "world", h: "Gadi Eisenkot becomes Israel's prime minister, ending Netanyahu's time in office",
     p: "The Knesset approved Eisenkot's government 58-50 on Thursday, and he was sworn in as prime minister. He needed only a majority of lawmakers voting, not of the full 120-seat parliament, and about a dozen abstained. A deal with the ultra-Orthodox United Torah Judaism party helped him win. Benjamin Netanyahu, Israel's longest-serving prime minister, stays in the Knesset as a lawmaker.",
     s: [["CBS News","https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/"],["The Hill","https://thehill.com/policy/international/6272914-gadi-eisenkot-ousts-netanyahu-israel/"],["Times of Israel","https://www.timesofisrael.com/liveblog-december-10-2026/"]] },
-  { d: "2026-12-10", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate turns to the House stopgap, and a shutdown looks less likely",
+  { d: "2026-12-10", cat: "congress", bill: ["HR 6500"], h: "The Senate turns to the House stopgap, and a shutdown looks less likely",
     p: "Majority Leader John Thune dropped his bigger year-end package after it failed Wednesday night and set up a vote on the House-passed bill, which funds most of the government through March 19. Minority Leader Chuck Schumer said Thursday he supports it. The vote is expected Friday unless all senators agree to move sooner. Funding runs out at midnight Friday.",
     s: [["The Hill","https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/"],["ABC News","https://abcnews.com/Politics/senate-majority-leader-john-thune-signals-government-shutdown/story?id=138817147"],["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-10/senate-to-vote-on-house-shutdown-stopgap-gop-leader-thune-says"]] },
-  { d: "2026-12-10", cat: "congress", dev: true, bill: ["HR 5371"], h: "The hemp THC ban looks set to start Friday with no delay",
+  { d: "2026-12-10", cat: "congress", bill: ["HR 5371"], h: "The hemp THC ban looks set to start Friday with no delay",
     p: "The House stopgap the Senate plans to pass has no extension for hemp, so the federal ban on most intoxicating hemp products is on track to begin Dec. 11. Products with more than 0.4 milligrams of total THC per container, including most THC drinks and gummies, will no longer count as legal hemp. Many stores have spent weeks clearing their shelves.",
     s: [["Fox 13","https://fox13news.com/news/federal-law-banning-most-hemp-derived-thc-products-take-effect-friday"],["NewsNation","https://newsnationnow.com/politics/hemp-ban-what-to-know"],["MG Magazine","https://mgmagazine.com/policy-regulation/federal-hemp-thc-deadline-december-11/"]] },
 
@@ -1688,14 +1699,13 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp THC ban takes effect",
-  p: "Most THC gummies, drinks and vapes sold under the hemp label become illegal under federal law. The Senate dropped its bigger package and plans to pass the House stopgap, which has no hemp delay, so the ban is on track to start.",
+  p: "Most THC gummies, drinks and vapes sold under the hemp label are no longer legal under federal law as of Friday. The House stopgap the Senate plans to pass has no hemp delay, so the ban starts on schedule.",
   bill: "HR 5371",
   s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
 
 const AHEAD = [
   ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "epstein"],
-  ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy", "deadline"],
-  ["Fri, Dec 11", "Government funding runs out", "The Senate plans to vote on the House stopgap through March 19. Schumer said he supports it.", "congress", "deadline"],
+  ["Fri, Dec 11", "Government funding runs out", "The Senate plans to pass the House stopgap through March 19. The final vote could slip to Saturday.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
@@ -1925,6 +1935,11 @@ const BILLS = [
     what: "Bans members of Congress, their spouses and dependent children from buying individual stocks, and makes them announce planned sales 7 to 14 days ahead.",
     votes: [{ ch: "House", y: 232, n: 198, seats: 435, note: "Passed July 22" }, { ch: "Senate", y: 53, n: 47, seats: 100, note: "Fell short of the 60 needed to advance, Sept. 30" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/7008", floor: "https://thefloorhq.com/bills/hr7008-119" },
+  { num: "H.Con.Res. 126", title: "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran", status: "Passed House", topic: "National Security", stage: 4,
+    act: { d: "2026-12-10", t: "Passed the House" },
+    what: "Rep. Thomas Massie's resolution directs the president to remove U.S. forces from hostilities with Iran. It passed the House Dec. 10 and goes to the Senate, which rejected an earlier version in September.",
+    votes: [{ ch: "House", y: 213, n: 208, seats: 435, note: "Passed Dec. 10" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126", floor: "https://thefloorhq.com/bills/hconres126-119" },
   { num: "H.Con.Res. 89", title: "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran", status: "Failed in Senate", kind: "failed", topic: "National Security", stage: 4,
     act: { d: "2026-09-24", t: "Failed in the Senate" },
     what: "Directs the president to remove U.S. forces from hostilities with Iran unless Congress declares war or authorizes force. It still allows the U.S. to defend itself and its allies from an imminent attack.",
