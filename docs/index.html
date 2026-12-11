@@ -46,6 +46,7 @@ img { max-width: 100%; }
   --c-whitehouse: #b0322a;
   --c-courts: #2f6b4f;
   --c-iran: #a65d00;
+  --c-epstein: #3a3631;
   --c-economy: #0e7490;
   --c-disaster: #5b6474;
   --c-world: #b5306b;
@@ -70,7 +71,7 @@ img { max-width: 100%; }
     --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c; --urgent: #ff8a4c; --urgent-ink: #0e131c;
     --shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.45);
     --c-elections: #7f9dff; --c-congress: #c39bf0; --c-whitehouse: #f08a80; --c-courts: #7cc9a2;
-    --c-iran: #f0b35c; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
+    --c-iran: #f0b35c; --c-epstein: #d8d1c4; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
     --pill-ink: #dfe3ec; --pill-gray: #263042; --pill-green: #1d3a28; --pill-red: #47222a; --pill-topic: #262f52; --vote-bg: #1b2333; --road-todo: #2e3a55; --road-halo: #33427a;
     --ink-3: #8f99ab; --nav-ink: #b9c8ff; --nav-bg: rgba(21, 28, 40, 0.85);
     --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-line: rgba(255, 255, 255, 0.08);
@@ -81,7 +82,7 @@ img { max-width: 100%; }
   --paper: #0e131c; --sheet: #151c28; --ink: #e6eaf2; --ink-2: #9aa5b8; --rule: #2a3445; --accent: #7f9dff; --accent-ink: #0e131c; --urgent: #ff8a4c; --urgent-ink: #0e131c;
   --shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.45);
   --c-elections: #7f9dff; --c-congress: #c39bf0; --c-whitehouse: #f08a80; --c-courts: #7cc9a2;
-  --c-iran: #f0b35c; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
+  --c-iran: #f0b35c; --c-epstein: #d8d1c4; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
     --pill-ink: #dfe3ec; --pill-gray: #263042; --pill-green: #1d3a28; --pill-red: #47222a; --pill-topic: #262f52; --vote-bg: #1b2333; --road-todo: #2e3a55; --road-halo: #33427a;
     --ink-3: #8f99ab; --nav-ink: #b9c8ff; --nav-bg: rgba(21, 28, 40, 0.85);
     --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-line: rgba(255, 255, 255, 0.08);
@@ -661,6 +662,7 @@ const CATS = {
   whitehouse: { label: "White House",         c: "--c-whitehouse" },
   courts:     { label: "Courts",              c: "--c-courts" },
   iran:       { label: "Iran war",            c: "--c-iran" },
+  epstein:    { label: "Epstein files",       c: "--c-epstein" },
   economy:    { label: "Economy & business",  c: "--c-economy" },
   disaster:   { label: "Disasters & travel",  c: "--c-disaster" },
   world:      { label: "World",               c: "--c-world" },
@@ -703,7 +705,7 @@ const EVENTS = [
   { d: "2026-12-09", cat: "courts", h: "The Supreme Court appears split on Trump's deportations to third countries",
     p: "The justices heard arguments Wednesday on the policy of deporting immigrants to countries where they have no ties, sometimes with about 24 hours' notice. Justices across the court questioned how short that window is. Several conservatives doubted the lower court had power to hear the case. The policy stays in effect while the court decides, likely in the coming months.",
     s: [["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-scrutinizes-trumps-policy-deporting-people-third-countri-rcna610235"],["CBS News","https://www.cbsnews.com/news/supreme-court-third-country-deportations/"],["ABC News","https://abcnews.com/Politics/justices-divided-trump-policy-rapid-deportations-3rd-countries/story?id=138793697"],["SCOTUSblog","https://www.scotusblog.com/2026/12/supreme-court-appears-split-over-trump-administrations-policy-for-deportation-of-immigrants-to-t/"]] },
-  { d: "2026-12-09", cat: "courts", h: "The New York Times finds dozens of records missing from the Epstein files",
+  { d: "2026-12-09", cat: "epstein", h: "The New York Times finds dozens of records missing from the Epstein files",
     p: "A New York Times analysis published Wednesday found that dozens of possibly relevant records appear to be missing from the Justice Department's Epstein release. The Times said they include FBI interview summaries, a tip involving Trump, and hours of video of Steve Bannon interviewing Epstein. The Justice Department says it followed the law. A new bill to force more releases is waiting for Trump to sign or veto it.",
     s: [["NewsNation","https://www.newsnationnow.com/crime/epstein-files-trump-lesley-groff-are-missing-report/"],["Mediaite","https://www.mediaite.com/media/news/nyt-finds-missing-epstein-files-include-tip-about-trump-bannon-interviews-fbi-and-dea-probe-files/"]] },
   { d: "2026-12-09", cat: "congress", bill: ["HR 5371"], h: "A federal ban on most hemp THC products is set to start Friday",
@@ -817,7 +819,7 @@ const EVENTS = [
   { d: "2026-12-04", cat: "whitehouse", h: "Trump names Mike Waltz as his next press secretary",
     p: "Waltz, now ambassador to the United Nations, will start Jan. 1, Trump said Friday. He left the national security adviser job in 2025 after a journalist was added to a Signal chat about military strikes. The post has been hard to fill since Karoline Leavitt resigned in August. Leavitt said she is confident Waltz will do a great job.",
     s: [["NBC News","https://www.nbcnews.com/politics/politics-news/un-ambassador-michael-waltz-press-secretary-rcna612944"],["CBS News","https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/"],["Axios","https://www.axios.com/2026/12/05/trump-mike-waltz-white-house-press-secretary"]] },
-  { d: "2026-12-04", cat: "congress", dev: true, bill: ["HR 185"], h: "Trump won't commit to signing the second Epstein files bill",
+  { d: "2026-12-04", cat: "epstein", dev: true, bill: ["HR 185"], h: "Trump won't commit to signing the second Epstein files bill",
     p: "Asked Friday, Trump said the bill \"has nothing to do with me\" and that it has not reached his desk. He did not threaten a veto. Once it arrives, he has 10 days, not counting Sundays, to act, or it becomes law without his signature. Both chambers passed it by more than the two-thirds needed to override a veto.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/4/nobody-cared-about-him-trump-hedges-on-signing-new-epstein-files-bill"],["Seattle Times (AP)","https://seattletimes.com/nation-world/nation-politics/trump-declines-to-commit-to-signing-new-jeffrey-epstein-bill"],["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"]] },
   { d: "2026-12-04", cat: "congress", dev: true, h: "Two rival stock-trading bans head for a House vote next week",
@@ -869,7 +871,7 @@ const EVENTS = [
   { d: "2026-12-02", cat: "congress", bill: ["HR 11142"], h: "Johnson promises a vote on a wider stock-trading ban next week",
     p: "Speaker Mike Johnson struck a deal Wednesday with the Republicans who stalled H.R. 11142. He promised a vote next Wednesday on a broader ban that would also cover the executive and judicial branches, including the president and vice president. Rep. Anna Paulina Luna said it would also ban trading on prediction markets. The text has not been released, and it would still need the Senate and Trump.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/new-stock-trading-restrictions-congress-president-show-signs-life-rcna612248"],["The Hill","https://thehill.com/homenews/house/6255258-new-stock-trading-legislation-vote/"],["Roll Call","http://www.rollcall.com/2026/12/02/stock-ban-effort-moves-forward-setting-up-showdown-next-week"]] },
-  { d: "2026-12-02", cat: "congress", bill: ["HR 185"], h: "The Senate passes the second Epstein files bill, sending it to Trump",
+  { d: "2026-12-02", cat: "epstein", bill: ["HR 185"], h: "The Senate passes the second Epstein files bill, sending it to Trump",
     p: "The Senate approved Rep. Thomas Massie's bill Wednesday without objection, a day after the House passed it 419-4. It would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more Epstein files. The White House did not say whether Trump will sign it.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390"],["Baltimore Sun (AP)","https://www.baltimoresun.com/2026/12/02/senate-passes-epstein-bill/"]] },
   { d: "2026-12-02", cat: "world", h: "Russian strikes hit a Kharkiv bus station and damage Germany's embassy in Kyiv",
@@ -931,7 +933,7 @@ const EVENTS = [
   { d: "2026-12-01", cat: "congress", bill: ["HR 2347"], h: "The House sends the permitting overhaul to Trump",
     p: "The House passed H.R. 2347 249-176, after the Senate passed it 62-33 in November. It speeds up federal permits for energy, transmission and other big projects, and makes data centers pay for the new power they need. Trump backs it. Forty-six Democrats voted yes; environmental groups say it weakens bedrock protections.",
     s: [["CBS News","https://www.cbsnews.com/news/house-permitting-reform-bill/"],["Bloomberg","https://bloomberg.com/news/articles/2026-12-01/house-passes-landmark-permitting-overhaul-sending-bill-to-trump"],["PBS NewsHour","https://www.pbs.org/newshour/politics/house-passes-sweeping-overhaul-of-permitting-for-energy-and-infrastructure-projects"]] },
-  { d: "2026-12-01", cat: "congress", bill: ["HR 185"], h: "The House passes a second Epstein files bill, 419-4",
+  { d: "2026-12-01", cat: "epstein", bill: ["HR 185"], h: "The House passes a second Epstein files bill, 419-4",
     p: "Rep. Thomas Massie's bill would let victims, state prosecutors and members of Congress sue the Justice Department to force the release of more files. All four no votes were Republicans. Speaker Mike Johnson called it unnecessary but didn't fight it. It now needs the Senate and Trump.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/house-vote-second-epstein-files-bill-thomas-massie-justice-department-rcna612197"],["Axios","https://www.axios.com/2026/12/01/epstein-files-trump-massie-khanna-house-vote"],["Roll Call","http://www.rollcall.com/2026/12/01/second-epstein-files-bill-passes-house-massie-swan-song"]] },
   { d: "2026-12-01", cat: "iran", dev: true, h: "Trump says the U.S. is no longer looking for a deal with Iran",
@@ -1714,7 +1716,7 @@ const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp TH
   s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
 
 const AHEAD = [
-  ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "congress"],
+  ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "epstein"],
   ["Thu, Dec 10", "Last day to comment on a SNAP rule", "USDA estimates its proposed eligibility change would cut about 6.3 million people by 2029.", "economy", "deadline"],
   ["Fri, Dec 11", "Government funding runs out", "The Senate plans to vote on the House stopgap through March 19. Schumer said he supports it.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
