@@ -78,4 +78,39 @@ cp manifest.webmanifest sw.js docs/
 cp assets/apple-touch-icon.png docs/apple-touch-icon.png
 cp assets/apple-touch-icon.png docs/apple-touch-icon-precomposed.png
 touch docs/.nojekyll
+# Link previews and crawlers read the HTML before any script runs. Stamp in today's day number
+# (Eastern time) and add preview tags with the newest headline, so shared links show a real card.
+python3 -I - docs/index.html index.html <<'PY'
+import sys, re, json, html, datetime
+from zoneinfo import ZoneInfo
+out, src = sys.argv[1], sys.argv[2]
+page, data = open(out).read(), open(src).read()
+today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+day = (today - datetime.date(2026, 11, 3)).days
+ev = data[data.index("const EVENTS = ["):]
+m = re.search(r'\bh: "((?:[^"\\]|\\.)*)"', ev)
+latest = json.loads('"' + m.group(1) + '"') if m else ""
+title = f"Since the Midterms: Day {day}"
+desc = f"Day {day} since the 2026 midterms, with sources on every story." + (f" Latest: {latest}." if latest else "")
+a = lambda v: html.escape(v, quote=True)
+tags = "\n".join([
+  '<link rel="canonical" href="https://sincethemidterms.org/">',
+  '<meta property="og:type" content="website">',
+  '<meta property="og:site_name" content="Since the Midterms">',
+  f'<meta property="og:title" content="{a(title)}">',
+  f'<meta property="og:description" content="{a(desc)}">',
+  '<meta property="og:url" content="https://sincethemidterms.org/">',
+  '<meta property="og:image" content="https://sincethemidterms.org/assets/icon-512.png">',
+  '<meta property="og:image:width" content="512">',
+  '<meta property="og:image:height" content="512">',
+  '<meta property="og:image:alt" content="The STM app icon">',
+  '<meta name="twitter:card" content="summary">',
+  f'<meta name="twitter:title" content="{a(title)}">',
+  f'<meta name="twitter:description" content="{a(desc)}">',
+  '<meta name="twitter:image" content="https://sincethemidterms.org/assets/icon-512.png">',
+])
+page = page.replace('<link rel="manifest"', tags + '\n<link rel="manifest"', 1)
+page = re.sub(r'(<span class="count" id="daycount">)Day \d+(</span>)', rf'\g<1>Day {day}\g<2>', page, count=1)
+open(out, "w").write(page)
+PY
 echo "Built docs/index.html"
