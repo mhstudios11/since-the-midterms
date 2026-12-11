@@ -219,6 +219,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cat { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); font-weight: 500; }
 .item h3 { font-family: var(--f-body); font-weight: 700; font-size: 1.25rem; line-height: 1.2; margin: 0; text-wrap: balance; }
 .item p { margin: 0; }
+/* Breaking: a red pill above the topic, shown only on the story's own day. */
+.cat .breaking { display: block; width: fit-content; margin-bottom: 16px; padding: 2px 6px; border-radius: 4px; background: #c8102e; color: #ffffff; letter-spacing: 0.08em; }
 .src { font-family: var(--f-mono); font-size: 0.76rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
 .src a { color: var(--ink-2); }
 .src a:hover { color: var(--accent); }
@@ -653,6 +655,9 @@ const ELECTION = "2026-11-03";
 
 const EVENTS = [
   // Dec 11
+  { d: "2026-12-11", cat: "outages", dev: true, breaking: true, h: "Maryland declares a state of emergency as cyberattacks hit state unemployment systems",
+    p: "Gov. Wes Moore declared the emergency Friday, the first governor to do so, and is sending Maryland National Guard cybersecurity specialists to help. Since Dec. 4, attacks have hit unemployment or payment systems in more than a dozen states, and several, including Maryland, Kansas, New Jersey, Texas and Wisconsin, took their sites down at some point. Officials believe AI tools helped in some of the attacks. The Labor Department says it is leading a federal criminal investigation. No one has said who is behind the attacks.",
+    s: [["PBS News (AP)","https://www.pbs.org/newshour/nation/maryland-is-1st-state-to-declare-emergency-over-cyberattacks-targeting-government-agencies"],["WYPR","https://www.wypr.org/wypr-news/2026-12-11/maryland-gov-wes-moore-declares-state-of-emergency-amid-nationwide-cyberattacks"],["Maryland Governor's Office","https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"]] },
   { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate clears a key vote on the stopgap hours before funding runs out",
     p: "The Senate voted 85-14 on Friday to advance the House-passed bill that funds most of the government through March 19. A final vote is still needed, and Senate rules allow up to 30 hours of debate unless every senator agrees to move faster. Sen. Rick Scott has been holding out for a vote on his bill to make daylight saving time permanent. If the final vote slips past midnight, funding would lapse briefly.",
     s: [["The Hill","https://thehill.com/homenews/senate/6274889-government-shutdown-senate-house-continuing-resolution-procedural-vote/"],["ABC News","https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"],["NBC News","https://www.nbcnews.com/politics/congress/senate-votes-short-term-funding-bill-avert-shutdown-weekend-rcna613838"],["WUSA9","https://www.wusa9.com/article/news/nation-world/daylight-saving-bill-government-shutdown-sunshine-protection-act-rick-scott-florida/507-74853200-b990-491d-a73c-46175df3a177"]] },
@@ -1730,7 +1735,7 @@ const when = d => d === TODAY ? "today" : d === YESTERDAY ? "yesterday" : "on " 
 const itemHTML = e => `
   <div class="entry" data-cat="${e.cat}">
     <article class="item" style="--c: var(${CATS[e.cat].c})">
-      <span class="cat">${CATS[e.cat].label}${e.on ? " · " + short(e.on) : ""}${e.dev ? " · Still developing" : ""}</span>
+      <span class="cat">${e.breaking && e.d === TODAY ? `<span class="breaking">Breaking</span>` : ""}${CATS[e.cat].label}${e.on ? " · " + short(e.on) : ""}${e.dev ? " · Still developing" : ""}</span>
       <h3>${esc(e.h)}</h3>
       <p>${esc(e.p)}</p>
       <div class="src">${e.s.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")}</div>
@@ -1834,7 +1839,7 @@ function renderFeature() {
   const count = n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
   const bill = f.bill && BILLS.find(b => b.num === f.bill);
   box.innerHTML = `
-    <div class="feature-top"><span class="feature-count">${count}</span><span class="feature-kicker">Most important · ${esc(f.when)}</span></div>
+    <div class="feature-top"><span class="feature-count">${count}</span><span class="feature-kicker">${esc(f.when)}</span></div>
     <h3>${esc(f.h)}</h3>
     <p>${esc(f.p)}</p>
     <div class="feature-foot">${srcHTML(f.s)}
