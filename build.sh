@@ -113,4 +113,50 @@ page = page.replace('<link rel="manifest"', tags + '\n<link rel="manifest"', 1)
 page = re.sub(r'(<span class="count" id="daycount">)Day \d+(</span>)', rf'\g<1>Day {day}\g<2>', page, count=1)
 open(out, "w").write(page)
 PY
+# Search engines read the HTML before any script runs, and the timeline is drawn by a script.
+# Write the stories into the page as plain HTML; the script replaces them with the full
+# timeline when a visitor's page loads. If anything here fails, publish without the snapshot.
+python3 -I - docs/index.html index.html <<'PY' || echo "Story snapshot skipped (build continues)" >&2
+import sys, re, json, html, datetime
+out, src = sys.argv[1], sys.argv[2]
+page, data = open(out).read(), open(src).read()
+STR = r'"((?:[^"\\]|\\.)*)"'
+js = lambda s: json.loads('"' + s + '"')
+esc = lambda s: html.escape(s, quote=True)
+labels = {k: js(v) for k, v in re.findall(r'^\s*(\w+):\s*\{ label: ' + STR, data[data.index("const CATS = {"):], re.M)}
+body = data[data.index("const EVENTS = ["):data.index("const STATS = [")]
+starts = [m.start() for m in re.finditer(r'\{ d: "\d{4}-\d{2}-\d{2}"', body)] + [len(body)]
+events = []
+for a, b in zip(starts, starts[1:]):
+    e = body[a:b]
+    get = lambda k: (lambda m: js(m.group(1)) if m else "")(re.search(r'\b' + k + r': ' + STR, e))
+    s = e[e.index("s: [") :] if "s: [" in e else ""
+    srcs = [(js(n), js(u)) for n, u in re.findall(r'\[' + STR + r',\s*' + STR + r'\]', s)]
+    ev = {"d": get("d"), "cat": get("cat"), "h": get("h"), "p": get("p"), "s": srcs, "dev": bool(re.search(r'\bdev: true', e))}
+    if not (ev["d"] and ev["h"] and ev["p"]):
+        raise SystemExit("story without a date, headline or summary near: " + e[:80])
+    events.append(ev)
+if len(events) < 10:
+    raise SystemExit(f"only {len(events)} stories found")
+election = datetime.date(2026, 11, 3)
+parts = []
+for d in sorted({e["d"] for e in events}, reverse=True):
+    day = datetime.date.fromisoformat(d)
+    n = (day - election).days
+    stamp = "Election Day" if n == 0 else f"Day {n}"
+    items = []
+    for e in (x for x in events if x["d"] == d):
+        cat = labels.get(e["cat"], e["cat"].title()) + (" · Still developing" if e["dev"] else "")
+        links = "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(nm)}</a>' for nm, u in e["s"])
+        items.append(f'<div class="entry" data-cat="{esc(e["cat"])}"><article class="item"><span class="cat">{esc(cat)}</span>'
+                     f'<h3>{esc(e["h"])}</h3><p>{esc(e["p"])}</p><div class="src">{links}</div></article></div>')
+    parts.append(f'<section class="day" data-day="{d}"><h2 class="stamp"><span class="dn">{stamp}</span>, '
+                 f'{day.strftime("%a, %b")} {day.day}</h2><div class="items">{"".join(items)}</div></section>')
+slot = '<div id="days"></div>'
+if page.count(slot) != 1:
+    raise SystemExit("timeline slot not found")
+page = page.replace(slot, '<div id="days">' + "".join(parts) + '</div>', 1)
+open(out, "w").write(page)
+print(f"Story snapshot: {len(events)} stories")
+PY
 echo "Built docs/index.html"
