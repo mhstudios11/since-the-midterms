@@ -653,14 +653,20 @@ const ELECTION = "2026-11-03";
 
 const EVENTS = [
   // Dec 11
-  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "Government funding runs out at midnight as the Senate takes up the House stopgap",
-    p: "The Senate plans to vote Friday on the House-passed bill that funds most of the government through March 19. Leaders of both parties back it. Unless every senator agrees to speed things up, the final vote could slip to Saturday, which would mean a brief lapse in funding.",
-    s: [["NewsNation","https://www.newsnationnow.com/politics/government-shutdown-senate-vote/"],["The Washington Times","https://www.washingtontimes.com/news/2026/dec/10/senate-take-house-passed-stopgap-spending-bill-avert-shutdown/"],["NBC News","https://www.nbcnews.com/politics/trump-administration/live-blog/trump-senate-government-shutdown-congress-nvidia-live-updates-rcna614013"]] },
+  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate clears a key vote on the stopgap hours before funding runs out",
+    p: "The Senate voted 85-14 on Friday to advance the House-passed bill that funds most of the government through March 19. A final vote is still needed, and Senate rules allow up to 30 hours of debate unless every senator agrees to move faster. Sen. Rick Scott has been holding out for a vote on his bill to make daylight saving time permanent. If the final vote slips past midnight, funding would lapse briefly.",
+    s: [["The Hill","https://thehill.com/homenews/senate/6274889-government-shutdown-senate-house-continuing-resolution-procedural-vote/"],["ABC News","https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"],["NBC News","https://www.nbcnews.com/politics/congress/senate-votes-short-term-funding-bill-avert-shutdown-weekend-rcna613838"],["WUSA9","https://www.wusa9.com/article/news/nation-world/daylight-saving-bill-government-shutdown-sunshine-protection-act-rick-scott-florida/507-74853200-b990-491d-a73c-46175df3a177"]] },
+  { d: "2026-12-11", cat: "congress", h: "The House passes a five-year farm bill by a wide bipartisan margin",
+    p: "The House voted 376-43 on Friday for a new farm bill, the first since 2018, negotiated by the Republican and Democratic leaders of both chambers' agriculture committees. It delays planned cuts to federal SNAP food aid funding for two years and allows year-round sales of E15 gasoline. The Senate could vote on it next week, though some Republican senators object to the SNAP delay.",
+    s: [["Washington Post","https://www.washingtonpost.com/politics/2026/12/11/house-passes-farm-aid-bill-delay-federal-snap-cuts/"],["CNBC","https://www.cnbc.com/amp/2026/12/11/house-passes-five-year-farm-bill.html"],["Farm Progress","https://www.farmprogress.com/farm-policy/u-s-house-passes-farm-bill-by-376-43-margin"]] },
   { d: "2026-12-11", cat: "health", bill: ["HR 5371"], h: "The federal ban on most hemp THC products takes effect",
     p: "Starting Friday, hemp products with more than 0.4 milligrams of total THC per container no longer count as legal hemp under federal law. That covers most THC gummies, drinks and vapes sold in gas stations and smoke shops. Congress did not delay the ban again.",
     s: [["PBS News","https://www.pbs.org/newshour/health/restrictions-on-hemp-based-thc-drinks-and-gummies-are-coming-heres-what-to-know"],["Forbes","https://www.forbes.com/sites/jessepines/2026/12/07/hemp-thc-ban-starts-dec-11-a-doctor-explains-what-users-should-do/"],["Fox 13","https://fox13news.com/news/federal-law-banning-most-hemp-derived-thc-products-take-effect-friday"]] },
 
   // Dec 10
+  { d: "2026-12-10", cat: "economy", h: "Stocks plunge, and the Dow falls more than 1,500 points",
+    p: "The S&P 500 fell 2.9% on Thursday and the Dow dropped more than 1,500 points, its worst day since early November. Investors worried about heavy spending on artificial intelligence and about more interest rate hikes, a day after the Fed raised rates and signaled more could come next year. Inflation data showed prices still up 3.7% from a year ago.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"],["Spectrum News (AP)","https://spectrumlocalnews.com/us/snplus/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high"],["Fox Business","https://www.foxbusiness.com/markets/stocks-12-10-2026"]] },
   { d: "2026-12-10", cat: "iran", bill: ["H.Con.Res. 126"], h: "The House votes again to pull U.S. forces out of the Iran war",
     p: "The House passed Rep. Thomas Massie's war powers resolution 213-208 on Thursday, the fourth such House vote this year. Four Republicans voted yes. The measure, H.Con.Res. 126, now goes to the Senate, and the White House opposes it.",
     s: [["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-ball-americas-court-araghchi-amid/?id=138715944"],["Washington Examiner","https://www.washingtonexaminer.com/news/house/4830536/house-passes-iran-war-powers-resolution-trump/"]] },
@@ -1698,15 +1704,15 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
-const FEATURED = { d: "2026-12-11", when: "Fri, Dec 11", h: "The federal hemp THC ban takes effect",
-  p: "Most THC gummies, drinks and vapes sold under the hemp label are no longer legal under federal law as of Friday. The House stopgap the Senate plans to pass has no hemp delay, so the ban starts on schedule.",
-  bill: "HR 5371",
-  s: [["The Hill","https://thehill.com/homenews/house/6267246-house-funding-bill-hemp-ban/"],["Marijuana Moment","https://www.marijuanamoment.net/hemp-thc-product-ban-remains-on-track-for-friday-under-senate-and-house-funding-bills"]] };
+const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to act on the Epstein files bill",
+  p: "The president has until Dec. 16 to sign or veto H.R. 185, which would let state attorneys general, Epstein victims and members of Congress sue over withheld or redacted Epstein records. The White House hasn't said what he will do, and Trump has called the bill a waste of time. It passed the House 419-4 and the Senate unanimously.",
+  bill: "HR 185",
+  s: [["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
 
 const AHEAD = [
-  ["Coming days", "Trump decides on the Epstein files bill", "H.R. 185 passed Congress Dec. 2. The White House hasn't said if he will sign it.", "epstein"],
-  ["Fri, Dec 11", "Government funding runs out", "The Senate plans to pass the House stopgap through March 19. The final vote could slip to Saturday.", "congress", "deadline"],
+  ["Fri, Dec 11", "Government funding runs out", "The Senate advanced the House stopgap 85-14. The final vote could slip past midnight.", "congress", "deadline"],
   ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
+  ["Next week", "Senate may vote on the farm bill", "The House passed it 376-43 on Dec. 11. It delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
 ];
@@ -1906,7 +1912,7 @@ const BILLS = [
     votes: [{ ch: "House", y: 249, n: 176, seats: 435, note: "Passed Dec. 1" }, { ch: "Senate", y: 62, n: 33, seats: 100, note: "Passed Nov. 19" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/2347", floor: "https://thefloorhq.com/bills/hr2347-119" },
   { num: "HR 185", title: "Epstein Files Transparency Act II", status: "Passed Congress", topic: "Ethics", stage: 5,
-    act: { d: "2026-12-02", t: "Passed Congress" },
+    act: { d: "2026-12-02", t: "Passed Congress" }, pin: "2026-12-16",
     what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill. The Senate passed it without objection on Dec. 2, with no recorded count. Trump has not said whether he will sign it.",
     votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
