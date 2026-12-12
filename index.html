@@ -485,7 +485,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Fri, Dec 11</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 12</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -654,13 +654,21 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 12
+  { d: "2026-12-12", cat: "world", dev: true, h: "Explosions at a Serbian explosives factory near Belgrade injure hundreds",
+    p: "A series of blasts tore through the Prva Iskra plant in Baric, a suburb southwest of Belgrade, at about 3:30 a.m. Saturday. An assistant interior minister said about 700 people were injured and at least one firefighter was killed. Fire spread to a nearby factory, homes were damaged and residents were evacuated. Officials have not said what caused it.",
+    s: [["ABC News","https://abcnews.com/International/huge-blast-reported-serbian-explosives-factory-belgrade/story?id=138867932"],["NBC News","https://www.nbcnews.com/world/europe/powerful-explosions-rip-industrial-area-serbia-rcna614184"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents"]] },
+
   // Dec 11
   { d: "2026-12-11", cat: "outages", dev: true, breaking: true, h: "Maryland declares a state of emergency as cyberattacks hit state unemployment systems",
     p: "Gov. Wes Moore declared the emergency Friday, the first governor to do so, and is sending Maryland National Guard cybersecurity specialists to help. Since Dec. 4, attacks have hit unemployment or payment systems in more than a dozen states, and several, including Maryland, Kansas, New Jersey, Texas and Wisconsin, took their sites down at some point. Officials believe AI tools helped in some of the attacks. The Labor Department says it is leading a federal criminal investigation. No one has said who is behind the attacks.",
     s: [["PBS News (AP)","https://www.pbs.org/newshour/nation/maryland-is-1st-state-to-declare-emergency-over-cyberattacks-targeting-government-agencies"],["WYPR","https://www.wypr.org/wypr-news/2026-12-11/maryland-gov-wes-moore-declares-state-of-emergency-amid-nationwide-cyberattacks"],["Maryland Governor's Office","https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"]] },
-  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate clears a key vote on the stopgap hours before funding runs out",
-    p: "The Senate voted 85-14 on Friday to advance the House-passed bill that funds most of the government through March 19. A final vote is still needed, and Senate rules allow up to 30 hours of debate unless every senator agrees to move faster. Sen. Rick Scott has been holding out for a vote on his bill to make daylight saving time permanent. If the final vote slips past midnight, funding would lapse briefly.",
-    s: [["The Hill","https://thehill.com/homenews/senate/6274889-government-shutdown-senate-house-continuing-resolution-procedural-vote/"],["ABC News","https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"],["NBC News","https://www.nbcnews.com/politics/congress/senate-votes-short-term-funding-bill-avert-shutdown-weekend-rcna613838"],["WUSA9","https://www.wusa9.com/article/news/nation-world/daylight-saving-bill-government-shutdown-sunshine-protection-act-rick-scott-florida/507-74853200-b990-491d-a73c-46175df3a177"]] },
+  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate passes the stopgap, and a shutdown is averted",
+    p: "The Senate voted 82-14 late Friday, hours before funding ran out, to pass the House bill that funds most of the government through March 19. It also fully funds Congress, military construction and veterans programs for the year. Earlier in the day the Senate voted 85-14 to advance it, after Sen. Rick Scott dropped his holdout over daylight saving time. The bill now goes to Trump, who has signaled he will sign it. Fights over the Iran war and the farm bill were left for later.",
+    s: [["NPR","https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote"],["ABC News","https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"],["Government Executive","https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/"],["Jerusalem Post","http://www.jpost.com/international/article-917906"]] },
+  { d: "2026-12-11", cat: "world", h: "A car bomb in central Kyiv kills a Ukrainian general and three others",
+    p: "The blast on Friday killed Brig. Gen. Serhii Sirchenko, deputy commander of Ukraine's Operational Command North, along with two other officers and a former National Guard member. Ukraine's security service called it a terrorist act and blamed Russia, though prosecutors say the circumstances are still being investigated. The same day, a Russian strike on a bus killed at least 20 people.",
+    s: [["PBS News (AP)","https://www.pbs.org/newshour/world/kyiv-car-bomb-kills-4-including-a-senior-military-commander-and-russian-bus-attack-kills-20"],["Kyiv Independent","https://kyivindependent.com/deadly-car-explosion-rocks-central-kyiv-kills-4/"],["Star-Advertiser (Bloomberg)","https://www.staradvertiser.com/2026/12/11/breaking-news/kyiv-car-bomb-kills-general-25-dead-in-insane-bus-strikes/"]] },
   { d: "2026-12-11", cat: "congress", h: "The House passes a five-year farm bill by a wide bipartisan margin",
     p: "The House voted 376-43 on Friday for a new farm bill, the first since 2018, negotiated by the Republican and Democratic leaders of both chambers' agriculture committees. It delays planned cuts to federal SNAP food aid funding for two years and allows year-round sales of E15 gasoline. The Senate could vote on it next week, though some Republican senators object to the SNAP delay.",
     s: [["Washington Post","https://www.washingtonpost.com/politics/2026/12/11/house-passes-farm-aid-bill-delay-federal-snap-cuts/"],["CNBC","https://www.cnbc.com/amp/2026/12/11/house-passes-five-year-farm-bill.html"],["Farm Progress","https://www.farmprogress.com/farm-policy/u-s-house-passes-farm-bill-by-376-43-margin"]] },
@@ -1715,8 +1723,8 @@ const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to
   s: [["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
 
 const AHEAD = [
-  ["Fri, Dec 11", "Government funding runs out", "The Senate advanced the House stopgap 85-14. The final vote could slip past midnight.", "congress", "deadline"],
-  ["Dec 14–15", "G20 summit near Miami", "World leaders meet at Trump's Doral golf club. Putin is invited.", "world"],
+  ["Sat, Dec 12", "Louisiana House runoffs", "The last two House races of the midterms, in the 5th and 6th districts. Republicans are favored, and Democrats already control the House.", "elections"],
+  ["Dec 14–15", "G20 summit near Miami", "About 35 world leaders are expected at Trump's Doral resort. Expect road closures around Doral.", "world"],
   ["Next week", "Senate may vote on the farm bill", "The House passed it 376-43 on Dec. 11. It delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["January 2027", "New Congress convenes", "Democrats take control of both chambers, and the House elects its Speaker.", "congress"],
