@@ -485,7 +485,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 12</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Dec 13</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -654,19 +654,27 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 12 (evening)
+  { d: "2026-12-12", cat: "congress", bill: ["HR 1520"], h: "Trump signs the stopgap, and the government stays open",
+    p: "Trump signed the funding bill Saturday, the day after the Senate passed it 82-14. It keeps most of the government funded through March 19 and fully funds Congress, military construction and veterans programs for the year. The defense and farm bills were left out. Democrats will control both chambers when the next deadline arrives.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html"],["CBS News","https://www.cbsnews.com/news/government-shutdown-senate-house/"],["Washington Post","https://www.washingtonpost.com/business/2026/12/12/trump-government-shutdown-funding-march-deadline/e2a54f0c-f655-11f1-86fa-1c77a3d526b5_story.html"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/12/trump-signs-spending-bill-averting-last-minute-government-shutdown"]] },
+  { d: "2026-12-12", cat: "elections", h: "Republicans win the last two House races of the midterms in Louisiana",
+    p: "Republican state Sen. Blake Miguez beat Democrat Chauna Banks in the 6th District runoff Saturday, and Republican state Rep. Gabe Firment won the 5th District. The 6th District was redrawn after a Supreme Court ruling, and Miguez will replace Democratic Rep. Cleo Fields, who did not run again. CBS News reports Democrats will hold 260 seats in the new House to 175 for Republicans.",
+    s: [["CBS News","https://www.cbsnews.com/news/louisiana-house-runoffs-republicans-win-midterm-seats/"],["The Hill","https://thehill.com/homenews/house/6275454-firment-wins-louisiana-runoff/"],["WAFB","https://www.wafb.com/2026/12/13/blake-miguez-wins-louisianas-6th-congressional-district-runoff/"],["Roll Call","http://www.rollcall.com/2026/12/12/louisiana-republicans-runoff-elections-miguez-firment"]] },
+
   // Dec 12
   { d: "2026-12-12", cat: "courts", dev: true, h: "Prosecutors ask for a life sentence for Luigi Mangione",
     p: "ABC News reported Saturday that federal prosecutors have asked a judge to sentence Luigi Mangione to life in prison for killing UnitedHealthcare CEO Brian Thompson. Mangione pleaded guilty to federal charges in August. His lawyers have asked for no more than 25 years. Judge Margaret Garnett is set to sentence him Dec. 18.",
     s: [["ABC News","https://abcnews.com/US/prosecutors-urge-life-sentence-luigi-mangione-unitedhealthcare-ceos/story?id=138871026"]] },
-  { d: "2026-12-12", cat: "world", dev: true, h: "Explosions at a Serbian explosives factory near Belgrade injure hundreds",
-    p: "A series of blasts tore through the Prva Iskra plant in Baric, a suburb southwest of Belgrade, at about 3:30 a.m. Saturday. An assistant interior minister said about 700 people were injured and at least one firefighter was killed. Fire spread to a nearby factory, homes were damaged and residents were evacuated. Officials have not said what caused it.",
-    s: [["ABC News","https://abcnews.com/International/huge-blast-reported-serbian-explosives-factory-belgrade/story?id=138867932"],["NBC News","https://www.nbcnews.com/world/europe/powerful-explosions-rip-industrial-area-serbia-rcna614184"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents"]] },
+  { d: "2026-12-12", cat: "world", dev: true, h: "Explosions at a Serbian explosives factory near Belgrade kill at least 11",
+    p: "A series of blasts tore through the Prva Iskra plant in Baric, a suburb southwest of Belgrade, early Saturday. At least 11 people were killed and more than 1,700 were treated for injuries, according to reports Sunday, and about 6,000 residents were evacuated. Serbia declared three days of mourning. Officials have not said what caused it, and prosecutors are investigating.",
+    s: [["ABC7 (ABC News)","https://abc7news.com/post/serbia-explosion-today-prva-iskra-baric-factory-belgrade-causes-fatalities-injures-hundreds/20151742/"],["ABC News (Australia)","https://www.abc.net.au/news/2026-12-13/what-we-know-serbia-prva-iskra-explosion-why-it-matters/107493994"],["ABC News","https://abcnews.com/International/huge-blast-reported-serbian-explosives-factory-belgrade/story?id=138867932"],["NBC News","https://www.nbcnews.com/world/europe/powerful-explosions-rip-industrial-area-serbia-rcna614184"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents"]] },
 
   // Dec 11
   { d: "2026-12-11", cat: "outages", dev: true, breaking: true, h: "Maryland declares a state of emergency as cyberattacks hit state unemployment systems",
     p: "Gov. Wes Moore declared the emergency Friday, the first governor to do so, and is sending Maryland National Guard cybersecurity specialists to help. Since Dec. 4, attacks have hit unemployment or payment systems in more than a dozen states, and several, including Maryland, Kansas, New Jersey, Texas and Wisconsin, took their sites down at some point. Officials believe AI tools helped in some of the attacks. The Labor Department says it is leading a federal criminal investigation. No one has said who is behind the attacks.",
     s: [["PBS News (AP)","https://www.pbs.org/newshour/nation/maryland-is-1st-state-to-declare-emergency-over-cyberattacks-targeting-government-agencies"],["WYPR","https://www.wypr.org/wypr-news/2026-12-11/maryland-gov-wes-moore-declares-state-of-emergency-amid-nationwide-cyberattacks"],["Maryland Governor's Office","https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"]] },
-  { d: "2026-12-11", cat: "congress", dev: true, bill: ["HR 6500"], h: "The Senate passes the stopgap, and a shutdown is averted",
+  { d: "2026-12-11", cat: "congress", bill: ["HR 1520"], h: "The Senate passes the stopgap, and a shutdown is averted",
     p: "The Senate voted 82-14 late Friday, hours before funding ran out, to pass the House bill that funds most of the government through March 19. It also fully funds Congress, military construction and veterans programs for the year. Earlier in the day the Senate voted 85-14 to advance it, after Sen. Rick Scott dropped his holdout over daylight saving time. The bill now goes to Trump, who has signaled he will sign it. Fights over the Iran war and the farm bill were left for later.",
     s: [["NPR","https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote"],["ABC News","https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"],["Government Executive","https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/"],["Jerusalem Post","http://www.jpost.com/international/article-917906"]] },
   { d: "2026-12-11", cat: "world", h: "A car bomb in central Kyiv kills a Ukrainian general and three others",
@@ -689,7 +697,7 @@ const EVENTS = [
   { d: "2026-12-10", cat: "world", h: "Gadi Eisenkot becomes Israel's prime minister, ending Netanyahu's time in office",
     p: "The Knesset approved Eisenkot's government 58-50 on Thursday, and he was sworn in as prime minister. He needed only a majority of lawmakers voting, not of the full 120-seat parliament, and about a dozen abstained. A deal with the ultra-Orthodox United Torah Judaism party helped him win. Benjamin Netanyahu, Israel's longest-serving prime minister, stays in the Knesset as a lawmaker.",
     s: [["CBS News","https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/"],["The Hill","https://thehill.com/policy/international/6272914-gadi-eisenkot-ousts-netanyahu-israel/"],["Times of Israel","https://www.timesofisrael.com/liveblog-december-10-2026/"]] },
-  { d: "2026-12-10", cat: "congress", bill: ["HR 6500"], h: "The Senate turns to the House stopgap, and a shutdown looks less likely",
+  { d: "2026-12-10", cat: "congress", bill: ["HR 1520"], h: "The Senate turns to the House stopgap, and a shutdown looks less likely",
     p: "Majority Leader John Thune dropped his bigger year-end package after it failed Wednesday night and set up a vote on the House-passed bill, which funds most of the government through March 19. Minority Leader Chuck Schumer said Thursday he supports it. The vote is expected Friday unless all senators agree to move sooner. Funding runs out at midnight Friday.",
     s: [["The Hill","https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/"],["ABC News","https://abcnews.com/Politics/senate-majority-leader-john-thune-signals-government-shutdown/story?id=138817147"],["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-10/senate-to-vote-on-house-shutdown-stopgap-gop-leader-thune-says"]] },
   { d: "2026-12-10", cat: "congress", bill: ["HR 5371"], h: "The hemp THC ban looks set to start Friday with no delay",
@@ -697,10 +705,10 @@ const EVENTS = [
     s: [["Fox 13","https://fox13news.com/news/federal-law-banning-most-hemp-derived-thc-products-take-effect-friday"],["NewsNation","https://newsnationnow.com/politics/hemp-ban-what-to-know"],["MG Magazine","https://mgmagazine.com/policy-regulation/federal-hemp-thc-deadline-december-11/"]] },
 
   // Dec 9
-  { d: "2026-12-09", cat: "congress", bill: ["HR 6500"], h: "The Senate blocks Thune's year-end funding package, and a shutdown nears",
+  { d: "2026-12-09", cat: "congress", bill: ["HR 1520"], h: "The Senate blocks Thune's year-end funding package, and a shutdown nears",
     p: "The Senate voted 45-50 Wednesday night on a procedural motion to take up the bill leaders planned to use for their bigger package, short of the 60 votes needed. Democrats said they would not advance it without seeing the final text, and they want limits on new strikes against Iran. Some Republicans also voted no. Thune set up the steps for a vote on the House-passed stopgap instead, and funding runs out at midnight Friday.",
     s: [["The Hill","https://www.yahoo.com/news/politics/articles/senate-democrats-block-shell-bill-235858885.html"],["Washington Post","https://www.washingtonpost.com/business/2026/12/09/house-votes-avert-shutdown-senate-still-pursuing-separate-plan/"],["Yahoo News","https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html"]] },
-  { d: "2026-12-09", cat: "congress", bill: ["HR 6500"], h: "The House passes a stopgap through March 19, but the Senate has its own plan",
+  { d: "2026-12-09", cat: "congress", bill: ["HR 1520"], h: "The House passes a stopgap through March 19, but the Senate has its own plan",
     p: "The House voted 344-74 on Wednesday for a bill that keeps most of the government funded through March 19 and fully funds Congress, military construction and veterans programs for the year. Senate Majority Leader John Thune said he is not discussing taking it up. Senators are instead working on a bigger package with limits on the Iran war, and Thune delayed a procedural vote after Democrats objected. Funding runs out at midnight Friday.",
     s: [["The Hill","https://thehill.com/homenews/house/6269240-house-passes-bipartisan-stopgap-measure/"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/9/house-passes-stopgap-spending-bill-avert-government-shutdown-senate/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms"],["The Hill (Senate)","https://thehill.com/homenews/senate/6269300-democrats-block-shutdown-deal/"]] },
   { d: "2026-12-09", cat: "economy", h: "The Fed raises interest rates again, despite Trump's push for cuts",
@@ -731,7 +739,7 @@ const EVENTS = [
     s: [["The Hill","https://thehill.com/homenews/house/6267631-gop-defense-bill-war-department-renaming/"],["iHeart (Fox News Radio)","https://foxsportsradio.iheart.com/content/2026-12-09-defense-bills-drop-department-of-war-name-change/"],["Particle","https://particle.news/story/congress-removes-department-of-war-rename-from-ndaa"]] },
 
   // Dec 8
-  { d: "2026-12-08", cat: "congress", bill: ["HR 6500", "HR 2913", "HR 8800", "HR 7567"], h: "The House and Senate pursue rival plans to avoid a Friday shutdown",
+  { d: "2026-12-08", cat: "congress", bill: ["HR 1520", "HR 2913", "HR 8800", "HR 7567"], h: "The House and Senate pursue rival plans to avoid a Friday shutdown",
     p: "House Republicans released a stopgap Tuesday that would keep most of the government funded at current levels through March 19. It would also fully fund two of the 12 yearly spending bills, for Congress itself and for military construction and veterans. Senate leaders are instead working on a bigger package that adds the defense and farm bills. House conservatives object to the farm bill deal's two-year delay of SNAP cost shifts to states. No final vote has been set, and funding runs out at midnight Friday.",
     s: [["NBC News","https://www.nbcnews.com/politics/congress/house-releases-short-term-bill-avert-government-shutdown-holiday-rcna613341"],["The Hill","https://thehill.com/homenews/house/6266374-house-proposes-march-stopgap/"],["CBS News","https://cbsnews.com/news/government-shutdown-house-bill-senate-deal"]] },
   { d: "2026-12-08", cat: "elections", h: "Alexandria Ocasio-Cortez announces a run for Chuck Schumer's Senate seat",
@@ -800,7 +808,7 @@ const EVENTS = [
   { d: "2026-12-05", cat: "courts", h: "The Army executes Fort Hood gunman Nidal Hasan by firing squad",
     p: "Hasan, a former Army major who killed 13 people at Fort Hood in 2009, was pronounced dead Saturday afternoon at the Texas base. It was the first U.S. military execution since 1961 and the first by firing squad since 1945. The Supreme Court refused a last-minute request to stop it. About 55 victims and family members watched, and his attorney called the execution unlawful.",
     s: [["Washington Post","https://www.washingtonpost.com/national-security/2026/12/05/fort-hood-shooter-nidal-hasan-set-be-executed-by-firing-squad/"],["PBS (AP)","https://www.pbs.org/newshour/nation/army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad"],["The Hill","https://thehill.com/homenews/administration/6261761-fort-hood-attorney-barbaric/"]] },
-  { d: "2026-12-05", cat: "congress", bill: ["HR 6500"], h: "Shutdown talks stretch into the weekend over Iran war limits",
+  { d: "2026-12-05", cat: "congress", bill: ["HR 1520"], h: "Shutdown talks stretch into the weekend over Iran war limits",
     p: "Thune said bill text needs to come out this weekend to leave time for votes before funding runs out Dec. 11. Democrats want to bar offensive operations against Iran without approval from Congress, with exceptions for defense. Money for the naval blockade of Iranian ports is a major sticking point. Senate leaders have not ruled out a one-week stopgap to buy more time.",
     s: [["WMUR (AP)","https://www.wmur.com/article/democrats-seek-iran-war-restrictions-shutdown-talks/74620006"],["Yahoo News","https://www.yahoo.com/news/politics/article/with-a-government-shutdown-deadline-looming-congress-struggles-to-settle-a-dispute-over-iran-war-funding-222528763.html"],["Washington Sun","https://washingtonsun.com/congress/senate-leaders-government-funding-shutdown-weeklong-stopgap-iran-war"]] },
   { d: "2026-12-05", cat: "iran", h: "Iran's military says another U.S. jet shot down the F-16",
@@ -852,7 +860,7 @@ const EVENTS = [
   { d: "2026-12-03", cat: "congress", h: "Huang tells senators Nvidia chips were likely smuggled into China",
     p: "In a three-hour Senate Banking hearing, Nvidia's CEO said he believes its AI chips reached China through smuggling. He again denied giving sensitive information to Alice Huang. Sen. Elizabeth Warren said he \"simply did not tell the truth\" in the past. The committee also voted to let its chairman subpoena Commerce Secretary Howard Lutnick if he does not appear within two weeks.",
     s: [["NPR","https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing"],["Washington Post","https://www.washingtonpost.com/technology/2026/12/03/jensen-huang-hearing-live-updates-nvidia-ceo-testify-before-senate-committee/"],["ABC News","https://abcnews.com/Politics/live-updates/jensen-huang-testimony-nvidia/?id=138611876"]] },
-  { d: "2026-12-03", cat: "congress", bill: ["HR 6500"], h: "Shutdown talks hinge on Iran war limits as Thune tees up a vote",
+  { d: "2026-12-03", cat: "congress", bill: ["HR 1520"], h: "Shutdown talks hinge on Iran war limits as Thune tees up a vote",
     p: "Majority Leader John Thune filed for a procedural vote early next week on an unrelated bill that would carry a funding deal. Funding runs out Dec. 11, and the bill needs 60 Senate votes. Democrats want limits on the Iran war in the bill itself, and Sen. Tim Kaine said a separate vote won't do. Leaders are also weighing adding the defense, farm and FAA bills.",
     s: [["Roll Call","https://www.rollcall.com/2026/12/03/size-and-shape-of-spending-package-a-wild-card-as-talks-ramp-up"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/3/negotiations-avert-shutdown-hinge-pausing-war-iran/"],["The Hill","https://thehill.com/homenews/senate/6255190-lawmakersconsiderndaacrcombo/"]] },
   { d: "2026-12-03", cat: "elections", h: "A Democrat wins Minnesota's last uncalled House race after a recount",
@@ -896,7 +904,7 @@ const EVENTS = [
   { d: "2026-12-02", cat: "courts", h: "The Supreme Court appears divided over AR-15 bans",
     p: "The justices heard challenges Wednesday to bans on AR-15-style rifles in Connecticut and Cook County, Illinois. Justices Clarence Thomas and Samuel Alito seemed ready to strike them down, while the three liberal justices leaned toward upholding them. Chief Justice John Roberts and Justice Amy Coney Barrett appeared to hold the deciding votes. A ruling is expected by the end of June.",
     s: [["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-hears-major-gun-cases-challenging-bans-ar-15s-rcna610289"],["Deseret News","https://www.deseret.com/politics/2026/12/02/the-supreme-court-hears-arguments-in-case-related-to-banning-ar-15-guns/"],["Yahoo News","https://www.yahoo.com/news/politics/article/supreme-court-scrutinizes-ar-15-bans-in-oral-arguments-on-its-latest-major-gun-rights-case-heres-whats-at-stake-172620316.html"],["NPR","https://www.npr.org/2026/12/02/nx-s1-6037796/supreme-court-ar-15-semi-automatic-weapon-ban"]] },
-  { d: "2026-12-02", cat: "congress", bill: ["HR 6500"], h: "Senate Democrats want to cut off Iran war money in the funding bill",
+  { d: "2026-12-02", cat: "congress", bill: ["HR 1520"], h: "Senate Democrats want to cut off Iran war money in the funding bill",
     p: "Sens. Tammy Duckworth, Tim Kaine and Jeff Merkley want to add a ban on Pentagon money for force against Iran without Congress's approval to the stopgap needed by Dec. 11. It counts enforcing the naval blockade as force but allows self-defense. The bill needs 60 Senate votes. Sen. Susan Collins said she is open to some limits, while Armed Services Chairman Roger Wicker said the language needs more work.",
     s: [["CNBC","https://www.cnbc.com/2026/12/02/iran-trump-hormuz-oil-.html"],["Breaking Defense","https://breakingdefense.com/2026/12/senate-democrats-propose-adding-iran-war-funding-restrictions-to-cr/"],["The Hill","https://thehill.com/homenews/senate/6252417-democrats-republicans-negotiate-cr/"]] },
   { d: "2026-12-02", cat: "outages", dev: true, h: "Duffy blames a contractor for the flight halt and admits weak oversight",
@@ -1103,7 +1111,7 @@ const EVENTS = [
   { d: "2026-11-30", cat: "world", h: "Haloti Ngata, Super Bowl champion with the Ravens, dies at 42",
     p: "The team confirmed his death Monday. No cause was announced. Ngata was one of the top defensive tackles of his era and won the Super Bowl with Baltimore.",
     s: [["Baltimore Sun","https://www.baltimoresun.com/2026/11/30/ravens-legend-haloti-ngata-dies/"],["CBS Baltimore","https://www.cbsnews.com/baltimore/news/former-baltimore-ravens-defensive-lineman-haloti-ngata-dies-at-42/"]] },
-  { d: "2026-11-30", cat: "congress", bill: ["HR 6500"], h: "Congress returns with 11 days to avoid a shutdown",
+  { d: "2026-11-30", cat: "congress", bill: ["HR 1520"], h: "Congress returns with 11 days to avoid a shutdown",
     p: "Lawmakers came back Monday from Thanksgiving with government funding set to run out Dec. 11. Leaders in both parties hope to pass a short-term extension. Some Democrats want to use the deal to restrict money for the Iran war. The House is also expected to take up the permitting bill the Senate passed Nov. 19 and a ban on members of Congress buying stocks.",
     s: [["The Hill","https://thehill.com/newsletters/this-week-on-the-hill/6244314-congress-returns-government-funding-deadline/"],["WTOP","https://wtop.com/us-politics/2026/11/fw-post-holiday-push-for-congress-to-wrap-up-lame-duck-session/"],["KCRA","https://www.kcra.com/article/congress-thanksgiving-recess-little-time-government-shutdown/74556373"]] },
   { d: "2026-11-30", cat: "world", h: "A Paris court upholds Sarkozy's conviction and five-year sentence",
@@ -1726,7 +1734,6 @@ const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to
   s: [["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
 
 const AHEAD = [
-  ["Sat, Dec 12", "Louisiana House runoffs", "The last two House races of the midterms, in the 5th and 6th districts. Republicans are favored, and Democrats already control the House.", "elections"],
   ["Dec 14–15", "G20 summit near Miami", "About 35 world leaders are expected at Trump's Doral resort. Expect road closures around Doral.", "world"],
   ["Next week", "Senate may vote on the farm bill", "The House passed it 376-43 on Dec. 11. It delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
@@ -1948,9 +1955,15 @@ const BILLS = [
     what: "The law that ended the 2025 shutdown also redefined hemp. Its ban on most hemp THC products, those with more than 0.4 milligrams of total THC per container, was delayed a month by H.R. 6500 and now starts Dec. 11 unless Congress acts again.",
     votes: [{ ch: "House", y: 222, n: 209, seats: 435, note: "Passed Nov. 12, 2025" }, { ch: "Senate", y: 60, n: 40, seats: 100, note: "Passed Nov. 10, 2025" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/5371", floor: "https://thefloorhq.com/bills/hr5371-119" },
-  { num: "HR 6500", title: "Continuing Appropriations and Extensions Act, 2027", status: "Current law", kind: "law", topic: "Economy & Jobs", stage: 7,
-    pin: "2026-12-11",
-    what: "Keeps the federal government funded at last year's levels through Dec. 11, 2026, while Congress works on full-year spending bills.",
+  { num: "HR 1520", title: "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027", status: "Signed into law", kind: "law", topic: "Economy & Jobs", stage: 7,
+    act: { d: "2026-12-12", t: "Signed into law" },
+    pin: "2027-03-19",
+    what: "Keeps most of the government funded at current levels through March 19, 2027, and gives Congress, military construction and veterans programs their full-year funding. It replaced the stopgap that ran out Dec. 11, and Trump signed it Dec. 12.",
+    votes: [{ ch: "House", y: 344, n: 74, seats: 435, note: "Passed Dec. 9" }, { ch: "Senate", y: 82, n: 14, seats: 100, note: "Passed Dec. 11" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/1520", floor: "https://thefloorhq.com/bills/hr1520-119" },
+  { num: "HR 6500", title: "Continuing Appropriations and Extensions Act, 2027", status: "Expired", topic: "Economy & Jobs", stage: 7,
+    act: { d: "2026-12-11", t: "Expired, replaced by H.R. 1520" },
+    what: "Kept the federal government funded at last year's levels through Dec. 11, 2026. H.R. 1520 replaced it and funds most agencies through March 19.",
     votes: [{ ch: "House", y: 370, n: 48, seats: 435, note: "Passed Sept. 1" }, { ch: "Senate", y: 90, n: 6, seats: 100, note: "Passed Aug. 8" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/6500", floor: "https://thefloorhq.com/bills/hr6500-119" },
   { num: "HR 7008", title: "Stop Insider Trading Act", status: "Stalled", topic: "Ethics", stage: 4,
