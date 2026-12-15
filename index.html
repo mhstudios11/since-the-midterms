@@ -485,7 +485,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Mon, Dec 14</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 15</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -654,6 +654,22 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 15
+  { d: "2026-12-15", cat: "outages", h: "Two planes clip tails at JFK Airport, and three people are hurt",
+    p: "An El Al Boeing 787 headed for Tel Aviv and a Delta Connection jet run by Endeavor Air bound for Buffalo touched tails at about 12:11 a.m. Tuesday at New York's JFK Airport, officials said. The Port Authority reported three minor injuries, and the fire department said about 310 passengers were taken off the planes and bused back to the terminal. El Al canceled its flight. The airport is operating normally.",
+    s: [["NBC News","https://www.nbcnews.com/news/us-news/two-planes-collide-jfk-airport-tarmac-minor-injuries-el-al-endeavour-rcna614664"],["ABC7 New York","https://abc7ny.com/post/el-al-delta-connection-planes-collide-jfk-airport-new-york/20164543/"],["Fox Weather","https://www.foxweather.com/weather-news/3-injured-two-planes-collide-jfk-airport-tarmac-east-coast-storm"]] },
+
+  // Dec 14 (evening)
+  { d: "2026-12-14", cat: "courts", h: "The Supreme Court lets Ten Commandments classroom laws stand in Texas and Louisiana",
+    p: "The justices on Monday turned down challenges to state laws that require the Ten Commandments to be posted in public school classrooms, with no explanation and no noted dissents. Turning down a case is not a ruling that the laws are constitutional, but it leaves in place an appeals court decision that upheld them. The Supreme Court struck down a similar Kentucky law in 1980.",
+    s: [["ABC News","https://abcnews.com/Politics/supreme-court-allows-ten-commandment-laws-texas-louisiana/story?id=138906368"],["CBS News","https://www.cbsnews.com/news/supreme-court-texas-louisiana-ten-commandments-public-schools/"],["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-texas-louisiana-laws-ten-commandments-public-schools-rcna614509"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/14/supreme-court-declines-challenge-ten-commandments-classrooms/"]] },
+  { d: "2026-12-14", cat: "economy", h: "The U.S. and India announce a trade deal at the G20",
+    p: "Trump and Indian Prime Minister Narendra Modi announced a trade deal Monday on the sidelines of the summit. Modi said Indian goods will face an 18% U.S. tariff, and India says the goal is to more than double yearly trade between the two countries to $500 billion by 2030. Some details are still unsettled, including whether India will cut its tariffs on U.S. goods to zero, as Trump says.",
+    s: [["Al Jazeera","https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit"],["Yahoo News","https://www.yahoo.com/news/articles/modi-trump-announce-india-us-131726103.html"],["Fox News","https://www.foxnews.com/live-news/g20-summit-miami-trump-putin-ukraine-december-14"]] },
+  { d: "2026-12-14", cat: "world", h: "European leaders confront Putin at the G20 over the war in Ukraine",
+    p: "Vladimir Putin spoke to the summit by video, and the leaders of Britain, France and Germany used the meeting to condemn him and call for an end to what they called an illegal war. The clash overshadowed a summit Trump had hoped would focus on the economy. Ukraine was not invited.",
+    s: [["RTÉ","https://www.rte.ie/news/us/2026/1214/1602789-g20-summit-miami/"],["Yahoo News UK","https://uk.news.yahoo.com/ukraine-russia-war-latest-burnham-041339204.html"]] },
+
   // Dec 14
   { d: "2026-12-14", cat: "disaster", dev: true, h: "An earthquake in northwest China kills at least 61 people",
     p: "A shallow earthquake struck Huining County in Gansu province early Monday local time. Chinese state media say at least 59 people died in Gansu and two in neighboring Ningxia, and more than 100 were hurt. China measured it at magnitude 5.8, and the U.S. Geological Survey at 5.4. Thousands of homes were damaged, and rescuers are still searching collapsed buildings.",
@@ -1769,7 +1785,7 @@ const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to
 
 const AHEAD = [
   ["Tue, Dec 15", "G20 summit wraps up near Miami", "Trump has a private dinner with Xi Jinping as their trade truce nears its Jan. 10 end. Expect road closures around Doral.", "world"],
-  ["Next week", "Senate may vote on the farm bill", "Majority Leader John Thune says the Senate will take it up. The House passed it 376-43 on Dec. 11, and it delays SNAP funding cuts for two years.", "congress"],
+  ["Coming days", "Senate vote on the farm bill", "Majority Leader John Thune says he wants it passed before Christmas. The House passed it 376-43 on Dec. 11, and it delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["Fri, Dec 18", "Luigi Mangione is sentenced", "A federal judge in Manhattan sentences him for killing UnitedHealthcare CEO Brian Thompson. Prosecutors want life; his lawyers ask for 25 years.", "courts"],
   ["Dec 31–Jan 2", "Holiday ceasefire in Ukraine", "Trump says Russia agreed to pause fighting for New Year's, and again Jan. 6 to 8 for Orthodox Christmas.", "world"],
