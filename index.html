@@ -654,6 +654,23 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 15 (afternoon)
+  { d: "2026-12-15", cat: "congress", h: "Sherrod Brown is sworn in, and the Republican Senate majority shrinks to 52-48",
+    p: "The Ohio Democrat took the oath Tuesday to fill the rest of the term JD Vance left when he became vice president. Brown won the seat in November, beating Republican Sen. Jon Husted, who had been appointed to it. He served in the Senate from 2007 to 2025 and will be up for election again in 2028.",
+    s: [["ABC News (AP)","https://abcnews.com/US/wireStory/ohio-democrat-sherrod-brown-sworn-office-cutting-gops-138937324"],["The Hill","https://thehill.com/homenews/senate/6279720-brown-ohio-senate-sworn-in/"],["PBS News","https://www.pbs.org/newshour/politics/watch-welcome-back-ohios-sherrod-brown-sworn-in-as-senator-after-winning-back-a-seat"],["WLWT","https://www.wlwt.com/article/sherrod-brown-to-be-sworn-in-us-senate-jon-husted/74706567"]] },
+  { d: "2026-12-15", cat: "world", dev: true, h: "The G20 summit ends, and Trump says the U.S. will sell F-35 jets to Turkey",
+    p: "The two-day summit at Trump's Doral resort wrapped up Tuesday, and Trump planned a press conference and a private dinner with Chinese President Xi Jinping as their trade truce nears its Jan. 10 end. Trump said Turkey can buy F-35s now that it has made a deal on its Russian S-400 missile system. Turkey has been barred from the F-35 program since 2019, and its own statement only welcomed progress in talks. By law, Congress must first be told Turkey no longer has the Russian system.",
+    s: [["The Hill","https://thehill.com/policy/defense/6280143-trump-turkey-s400-us-f-35-jets/"],["Times of Israel","https://www.timesofisrael.com/liveblog_entry/trump-says-us-has-agreed-to-sell-f-35s-to-turkey-talks-ongoing-over-scale-of-deal/"],["NBC News","https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/15/g20-summit-opens-with-leaders-divided-on-ukraine-war-international-trade"]] },
+  { d: "2026-12-15", cat: "iran", dev: true, h: "Iran orders strikes on U.S. ships enforcing the blockade, and a Qatari gas tanker is hit",
+    p: "Mohsen Rezaei, the head of Iran's Supreme National Security Council, said on state TV that the armed forces received \"the first order to break the blockade\" and will strike U.S. ships that come too close. Separately, Qatar's Nakilat said its gas carrier Al Kharsaah was damaged Monday by an unidentified object in the Strait of Hormuz, with no crew hurt. It is the third Nakilat ship hit in about six weeks, and no one has confirmed who fired.",
+    s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz"],["Khaleej Times","https://www.khaleejtimes.com/world/mena/qatari-lng-tanker-al-kharsaah-hit-december-14-2026"],["NewsNation","https://www.newsnationnow.com/world/us-iran-war-kuwait-air-base-strike-strait-of-hormuz/"]] },
+  { d: "2026-12-14", cat: "courts", h: "A judge throws out the classified leak case against James Comey",
+    p: "U.S. District Judge Trevor McFadden in Washington dismissed the case Monday, ruling that prosecutors missed the legal time limit for charging the former FBI director over an alleged 2016 leak to a New York Times reporter. The ruling was not about whether the charges were true, and the judge left open the chance of a new indictment. A separate case against Comey in North Carolina is still pending.",
+    s: [["KPBS (AP)","https://www.kpbs.org/news/politics/2026/12/15/judge-dismisses-classified-leak-case-against-ex-fbi-director-james-comey"],["ABC News","https://abcnews.com/Politics/judge-dismisses-classified-leaks-charges-former-fbi-director/story?id=138918996"],["UPI","https://www.upi.com/Top_News/US/2026/12/14/judge-dismisses-another-comey-case/4731797288559/"]] },
+  { d: "2026-12-14", cat: "congress", bill: ["HR 11270"], h: "The farm bill clears its first Senate test vote, 83-6",
+    p: "The Senate voted 83-6 Monday evening to move toward debating the bipartisan farm bill the House passed last week. More procedural votes come before final passage, which Agriculture Committee Chairman John Boozman said could come by Friday. The bill delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales.",
+    s: [["DTN","https://www.dtnpf.com/agriculture/web/ag/columns/washington-insider/article/2026/12/15/senate-passes-first-procedural-farm"],["Farm Policy News (Politico)","https://farmpolicynews.illinois.edu/2026/12/senate-advances-farm-bill-toward-potential-passage-later-this-week/"],["Senate Press Gallery","https://www.dailypress.senate.gov/monday-december-14-2026/"]] },
+
   // Dec 15
   { d: "2026-12-15", cat: "outages", h: "Two planes clip tails at JFK Airport, and three people are hurt",
     p: "An El Al Boeing 787 headed for Tel Aviv and a Delta Connection jet run by Endeavor Air bound for Buffalo touched tails at about 12:11 a.m. Tuesday at New York's JFK Airport, officials said. The Port Authority reported three minor injuries, and the fire department said about 310 passengers were taken off the planes and bused back to the terminal. El Al canceled its flight. The airport is operating normally.",
@@ -674,7 +691,7 @@ const EVENTS = [
   { d: "2026-12-14", cat: "disaster", dev: true, h: "An earthquake in northwest China kills at least 61 people",
     p: "A shallow earthquake struck Huining County in Gansu province early Monday local time. Chinese state media say at least 59 people died in Gansu and two in neighboring Ningxia, and more than 100 were hurt. China measured it at magnitude 5.8, and the U.S. Geological Survey at 5.4. Thousands of homes were damaged, and rescuers are still searching collapsed buildings.",
     s: [["CBS News","https://www.cbsnews.com/news/gansu-china-deadly-earthquake/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39"],["UPI","https://www.upi.com/Top_News/World-News/2026/12/14/northwestern-Gansu-earthquake/7091797215903"]] },
-  { d: "2026-12-14", cat: "iran", dev: true, h: "Iran says it struck a U.S. base in Kuwait",
+  { d: "2026-12-14", cat: "iran", h: "Iran says it struck a U.S. base in Kuwait",
     p: "Iran's Revolutionary Guards said Monday they hit a U.S. drone control center at Kuwait's Ali Al Salem air base with missiles and drones, calling it payback for a U.S. strike on an island in the Strait of Hormuz. Kuwait confirmed it was attacked but gave no details. Iran also claims several tankers hit mines near Hormuz, which U.S. Central Command denies.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again"],["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-kuwaits-army-reports-fresh-drone/?id=138898700"],["Yahoo News","https://www.yahoo.com/news/world/articles/iran-says-attacked-us-military-074827551.html"]] },
   { d: "2026-12-14", cat: "world", h: "The G20 summit opens at Trump's Doral resort",
@@ -730,7 +747,7 @@ const EVENTS = [
   { d: "2026-12-11", cat: "world", h: "A car bomb in central Kyiv kills a Ukrainian general and three others",
     p: "The blast on Friday killed Brig. Gen. Serhii Sirchenko, deputy commander of Ukraine's Operational Command North, along with two other officers and a former National Guard member. Ukraine's security service called it a terrorist act and blamed Russia, though prosecutors say the circumstances are still being investigated. The same day, a Russian strike on a bus killed at least 20 people.",
     s: [["PBS News (AP)","https://www.pbs.org/newshour/world/kyiv-car-bomb-kills-4-including-a-senior-military-commander-and-russian-bus-attack-kills-20"],["Kyiv Independent","https://kyivindependent.com/deadly-car-explosion-rocks-central-kyiv-kills-4/"],["Star-Advertiser (Bloomberg)","https://www.staradvertiser.com/2026/12/11/breaking-news/kyiv-car-bomb-kills-general-25-dead-in-insane-bus-strikes/"]] },
-  { d: "2026-12-11", cat: "congress", bill: ["HR 7567"], h: "The House passes a five-year farm bill by a wide bipartisan margin",
+  { d: "2026-12-11", cat: "congress", bill: ["HR 11270"], h: "The House passes a five-year farm bill by a wide bipartisan margin",
     p: "The House voted 376-43 on Friday for a new farm bill, the first since 2018, negotiated by the Republican and Democratic leaders of both chambers' agriculture committees. It delays planned cuts to federal SNAP food aid funding for two years and allows year-round sales of E15 gasoline. The Senate could vote on it next week, though some Republican senators object to the SNAP delay.",
     s: [["Washington Post","https://www.washingtonpost.com/politics/2026/12/11/house-passes-farm-aid-bill-delay-federal-snap-cuts/"],["CNBC","https://www.cnbc.com/amp/2026/12/11/house-passes-five-year-farm-bill.html"],["Farm Progress","https://www.farmprogress.com/farm-policy/u-s-house-passes-farm-bill-by-376-43-margin"]] },
   { d: "2026-12-11", cat: "health", bill: ["HR 5371"], h: "The federal ban on most hemp THC products takes effect",
@@ -1784,8 +1801,7 @@ const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to
   s: [["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
 
 const AHEAD = [
-  ["Tue, Dec 15", "G20 summit wraps up near Miami", "Trump has a private dinner with Xi Jinping as their trade truce nears its Jan. 10 end. Expect road closures around Doral.", "world"],
-  ["Coming days", "Senate vote on the farm bill", "Majority Leader John Thune says he wants it passed before Christmas. The House passed it 376-43 on Dec. 11, and it delays SNAP funding cuts for two years.", "congress"],
+  ["Coming days", "Senate vote on the farm bill", "The Senate voted 83-6 on Dec. 14 to move toward debating it, and a final vote could come by Friday. The House passed it 376-43, and it delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["Fri, Dec 18", "Luigi Mangione is sentenced", "A federal judge in Manhattan sentences him for killing UnitedHealthcare CEO Brian Thompson. Prosecutors want life; his lawyers ask for 25 years.", "courts"],
   ["Dec 31–Jan 2", "Holiday ceasefire in Ukraine", "Trump says Russia agreed to pause fighting for New Year's, and again Jan. 6 to 8 for Orthodox Christmas.", "world"],
@@ -2037,6 +2053,11 @@ const BILLS = [
     what: "Sets Pentagon policy and spending limits for the year, including troop pay raises. Congress has passed one every year for more than six decades.",
     votes: [{ ch: "House", y: 216, n: 212, seats: 435, note: "Passed July 22" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/8800", floor: "https://thefloorhq.com/bills/hr8800-119" },
+  { num: "HR 11270", title: "Farm, Food, and National Security Act of 2026", status: "Passed House", topic: "Economy & Jobs", stage: 4,
+    act: { d: "2026-12-14", t: "Cleared a Senate test vote" },
+    what: "The bipartisan five-year farm bill worked out by both chambers' agriculture committees, the first since 2018. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. The House passed it Dec. 11, and the Senate voted 83-6 on Dec. 14 to move toward debating it, a procedural step, not passage.",
+    votes: [{ ch: "House", y: 376, n: 43, seats: 435, note: "Passed Dec. 11" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/11270", floor: "https://thefloorhq.com/bills/hr11270-119" },
   { num: "HR 7567", title: "Farm, Food, and National Security Act of 2026", status: "Passed House", topic: "Economy & Jobs", stage: 4,
     act: { d: "2026-04-30", t: "Passed the House" },
     what: "Renews farm subsidies, crop insurance, conservation programs and SNAP food assistance. The last farm bill's extension expired Sept. 30.",
@@ -2113,7 +2134,7 @@ let goBill = null;
 document.addEventListener("click", e => { const a = e.target.closest("a[data-bill]"); if (a) goBill = a.dataset.bill; });
 
 // The Reps. SENATORS: [state, name, party, DC office phone, contact form URL],
-// from Senate.gov's official list (senate.gov/general/contact_information/senators_cfm.xml), Dec 1, 2026.
+// from Senate.gov's official list (senate.gov/general/contact_information/senators_cfm.xml), Dec 15, 2026.
 // Replace with the new Senate's list on Jan. 3, 2027.
 const SENATORS = [
   ["AK", "Lisa Murkowski", "R", "(202) 224-6665", "https://www.murkowski.senate.gov/public/index.cfm/contact"],
@@ -2184,7 +2205,7 @@ const SENATORS = [
   ["NV", "Jacky Rosen", "D", "(202) 224-6244", "https://www.rosen.senate.gov/contact_jacky"],
   ["NY", "Kirsten E. Gillibrand", "D", "(202) 224-4451", "https://www.gillibrand.senate.gov/contact/email-me"],
   ["NY", "Charles E. Schumer", "D", "(202) 224-6542", "https://www.schumer.senate.gov/contact/email-chuck"],
-  ["OH", "Jon Husted", "R", "(202) 224-3353", "https://www.husted.senate.gov/contact/"],
+  ["OH", "Sherrod Brown", "D", "(202) 224-3353", "https://www.brown.senate.gov/"],
   ["OH", "Bernie Moreno", "R", "(202) 224-2315", "https://www.moreno.senate.gov/contact/"],
   ["OK", "Kevin Hern", "R", "(202) 224-4721", "https://www.hern.senate.gov/"],
   ["OK", "James Lankford", "R", "(202) 224-5754", "https://www.lankford.senate.gov/contact/email"],
