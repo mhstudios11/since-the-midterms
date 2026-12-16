@@ -654,6 +654,17 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 16 (afternoon)
+  { d: "2026-12-16", cat: "world", h: "Russian missiles kill 7 in Kyiv as the largest prisoner swap of the war begins",
+    p: "A ballistic missile attack hit Ukraine's capital overnight into Wednesday, killing at least seven people, including one who died in the hospital, Ukrainian officials said. Reports of the number injured vary. The strike came as the two countries began a two-day prisoner exchange in Belarus, with Russia's defense ministry saying each side handed over 500 prisoners of war. Ukraine called it the largest swap yet, and U.S. envoys Steve Witkoff and Jared Kushner were heading to Belarus to oversee it.",
+    s: [["RFE/RL","https://www.rferl.org/a/russia-strikes-kyiv-largest-ukraine-russia-prisoner-swap/33921826.html"],["Kyiv Independent","https://kyivindependent.com/russian-ballistic-missiles-slam-kyiv-in-massive-attack-as-prisoner-exchange-underway/"],["Euronews","https://www.euronews.com/2026/12/16/at-least-seven-killed-as-russia-strikes-kyiv-despite-start-of-two-day-prisoner-swap"],["RTÉ","https://www.rte.ie/news/2026/1216/1603064-russia-ukraine/"]] },
+  { d: "2026-12-16", cat: "epstein", dev: true, bill: ["HR 185"], h: "The second Epstein files bill is set to become law at midnight unless Trump acts",
+    p: "Rep. Thomas Massie, a Kentucky Republican who co-wrote the bill, said Wednesday he expects Trump to let it become law without his signature. If the president doesn't sign or veto it by the end of the day, it becomes law at 12:01 a.m. Thursday. The White House hasn't said what Trump will do. Massie says Congress can't adjourn in a way that would allow a pocket veto because it still has work to finish.",
+    s: [["KRDO (CNN)","https://krdo.com/politics/cnn-us-politics/2026/12/16/new-epstein-files-bill-will-become-law-today-if-trump-doesnt-act-massie-says/"],["NewsNation","https://www.newsnationnow.com/politics/trump-epstein-files-transparency-act-deadline/"],["Democracy Now!","https://www.democracynow.org/2026/12/16/headlines/trump_faces_midnight_deadline_to_sign_or_veto_epstein_files_transparency_act_ii"]] },
+  { d: "2026-12-15", cat: "courts", h: "A Border Patrol agent is charged with murder in the killing of Alex Pretti",
+    p: "Hennepin County prosecutors in Minnesota charged agent Jesus Ochoa, 44, with two counts of second-degree murder Tuesday in the Jan. 24 shooting of Pretti in Minneapolis during the federal immigration surge there. Prosecutors say Pretti had already been disarmed before the first shot. A second agent involved has not been charged, and the Border Patrol union says it will defend Ochoa.",
+    s: [["CBS News","https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/"],["MPR News","https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge"],["Washington Post","https://www.washingtonpost.com/immigration/2026/12/15/border-patrol-agent-charged-with-second-degree-murder-alex-pretti-shooting/"],["CNBC","https://www.cnbc.com/2026/12/15/alex-pretti-murder-dhs-jesus-ochoa-minneapolis.html"]] },
+
   // Dec 16
   { d: "2026-12-16", cat: "iran", dev: true, h: "Iran threatens \"preemptive\" strikes on U.S. Navy ships in the Strait of Hormuz",
     p: "Ahmadreza Pourdastan, who heads the Iranian army's strategic studies center, said Wednesday that preemptive operations against U.S. vessels \"may take place in the near future\" if the naval blockade continues. He said a first step would be to stop any ship from passing through the strait without Iran's permission. It follows Tuesday's statement by Mohsen Rezaei that Iran's forces have orders to break the blockade. No attack on U.S. ships has been reported.",
@@ -912,7 +923,7 @@ const EVENTS = [
   { d: "2026-12-04", cat: "whitehouse", h: "Trump names Mike Waltz as his next press secretary",
     p: "Waltz, now ambassador to the United Nations, will start Jan. 1, Trump said Friday. He left the national security adviser job in 2025 after a journalist was added to a Signal chat about military strikes. The post has been hard to fill since Karoline Leavitt resigned in August. Leavitt said she is confident Waltz will do a great job.",
     s: [["NBC News","https://www.nbcnews.com/politics/politics-news/un-ambassador-michael-waltz-press-secretary-rcna612944"],["CBS News","https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/"],["Axios","https://www.axios.com/2026/12/05/trump-mike-waltz-white-house-press-secretary"]] },
-  { d: "2026-12-04", cat: "epstein", dev: true, bill: ["HR 185"], h: "Trump won't commit to signing the second Epstein files bill",
+  { d: "2026-12-04", cat: "epstein", bill: ["HR 185"], h: "Trump won't commit to signing the second Epstein files bill",
     p: "Asked Friday, Trump said the bill \"has nothing to do with me\" and that it has not reached his desk. He did not threaten a veto. Once it arrives, he has 10 days, not counting Sundays, to act, or it becomes law without his signature. Both chambers passed it by more than the two-thirds needed to override a veto.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/4/nobody-cared-about-him-trump-hedges-on-signing-new-epstein-files-bill"],["Seattle Times (AP)","https://seattletimes.com/nation-world/nation-politics/trump-declines-to-commit-to-signing-new-jeffrey-epstein-bill"],["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"]] },
   { d: "2026-12-04", cat: "congress", dev: true, h: "Two rival stock-trading bans head for a House vote next week",
@@ -1804,9 +1815,9 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2026-12-16", when: "Wed, Dec 16", h: "Trump's deadline to act on the Epstein files bill",
-  p: "Today is the last day for the president to sign or veto H.R. 185, which would let state attorneys general, Epstein victims and members of Congress sue over withheld or redacted Epstein records. The White House hasn't said what he will do, and Trump has called the bill a waste of time. It passed the House 419-4 and the Senate unanimously. If he does neither, it becomes law without his signature.",
+  p: "Today is the last day for the president to sign or veto H.R. 185, which would let state attorneys general, Epstein victims and members of Congress sue over withheld or redacted Epstein records. The White House hasn't said what he will do, and Trump has called the bill a waste of time. It passed the House 419-4 and the Senate unanimously. If he does neither, it becomes law at 12:01 a.m. Thursday without his signature, which co-author Rep. Thomas Massie says he expects.",
   bill: "HR 185",
-  s: [["The Hill","https://thehill.com/homenews/administration/6283153-trump-epstein-files-act-deadline/"],["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
+  s: [["The Hill","https://thehill.com/homenews/administration/6283153-trump-epstein-files-act-deadline/"],["KRDO (CNN)","https://krdo.com/politics/cnn-us-politics/2026/12/16/new-epstein-files-bill-will-become-law-today-if-trump-doesnt-act-massie-says/"],["NewsNation","https://www.newsnationnow.com/politics/trump-veto-epstein-transparency-act-ii/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-veto-second-epstein-transparency-224354750.html"]] };
 
 const AHEAD = [
   ["Coming days", "Senate vote on the farm bill", "The Senate voted 83-6 on Dec. 14 to move toward debating it, and a final vote could come by Friday. The House passed it 376-43, and it delays SNAP funding cuts for two years.", "congress"],
@@ -2012,7 +2023,7 @@ const BILLS = [
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/2347", floor: "https://thefloorhq.com/bills/hr2347-119" },
   { num: "HR 185", title: "Epstein Files Transparency Act II", status: "Passed Congress", topic: "Ethics", stage: 5,
     act: { d: "2026-12-02", t: "Passed Congress" }, pin: "2026-12-16",
-    what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill. The Senate passed it without objection on Dec. 2, with no recorded count. Trump has not said whether he will sign it.",
+    what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Rep. Thomas Massie's text replaces that of an unrelated House bill. The Senate passed it without objection on Dec. 2, with no recorded count. Trump's deadline to act is the end of Dec. 16; if he does nothing, it becomes law at 12:01 a.m. Dec. 17.",
     votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
   { num: "HR 2913", title: "Ukraine Support Act", status: "Passed House", topic: "National Security", stage: 4,
