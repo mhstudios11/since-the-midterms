@@ -233,25 +233,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .row[hidden] { display: none !important; }
 /* News days (Figma 129:6422 Stamp, 129:6424 Items): a centered stamp over a 1104px column. */
 #days .day { display: block; max-width: 1104px; margin-inline: auto; border-top: 0; padding-block: 64px 0; }
-#days .day:not([hidden]) ~ .day:not([hidden]) { border-top: 1px solid var(--rule); margin-top: 72px; }
-.stamp { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; text-transform: uppercase; text-align: center; margin: 0 0 48px; }
+/* Figma 251:393: open days sit 80px apart with no rule between them. */
+#days .day:not([hidden]) ~ .day:not([hidden]) { margin-top: 80px; padding-top: 0; }
+.stamp { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; text-transform: uppercase; text-align: center; margin: 0 0 64px; }
 .stamp .dn { color: var(--accent); }
-.cycle { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-2); text-align: center; margin: -36px 0 48px; }
+.cycle { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-2); text-align: center; margin: -40px 0 64px; }
 .entry.capped { display: none !important; }
-.day-more { margin-top: 24px; }
+.more.day-more { margin: 48px auto 0; }
 /* Folded 7-day groups (Figma 251:393): past the 14 open days, older days fold into groups counted from Election Day.
    Each shows its day range as a stamp, its top headline, and an outlined button that opens its days. */
-.wk { max-width: 1104px; margin: 72px auto 0; padding-top: 64px; border-top: 1px solid var(--rule); }
+.wk { max-width: 1104px; margin: 72px auto 0; padding: 68px 0 32px; border-top: 1px solid var(--rule); }
+.wk + .wk { margin-top: 0; }
+.wk:last-of-type { border-bottom: 1px solid var(--rule); }
 .wk[hidden] { display: none; }
 .wk-head { text-align: center; }
-.wk-head .stamp { margin-bottom: 12px; }
-.wk-top { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin: 0 auto; max-width: 46rem; }
-.more.wk-more { margin: 24px auto 0; height: 35px; padding: 6px 16px; border: 1px solid var(--accent); }
+.wk-head .stamp { margin-bottom: 20px; }
+.wk-top { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; line-height: 24px; color: var(--accent); margin: 0 auto; max-width: 46rem; }
+.more.wk-more { margin: 32px auto 0; height: 35px; padding: 6px 16px; border: 1px solid var(--accent); }
 .wk-days[hidden] { display: none; }
 .wk-days .day:first-child { padding-top: 48px; }
 #days.filtering .wk-head { display: none; }
-#days.filtering .wk { border-top: 0; margin-top: 0; padding-top: 0; }
-#days.filtering .wk .day:not([hidden]) { border-top: 1px solid var(--rule); margin-top: 72px; padding-top: 64px; }
+#days.filtering .wk { border: 0; margin-top: 0; padding: 0; }
+#days.filtering .wk .day:not([hidden]) { margin-top: 80px; padding-top: 0; }
 .label { align-self: start; display: grid; gap: 9px; }
 .sticky-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6.5rem); }
 .label .dn, .label h2 { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; margin: 0; }
@@ -261,9 +264,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Event items */
 .items { display: grid; min-width: 0; }
-.entry { padding-block: 24px; border-top: 1px solid var(--rule); }
+.entry { padding-block: 32px; border-top: 1px solid var(--rule); }
 .entry.first { border-top: 0; padding-top: 0; }
-.entry:last-child { padding-bottom: 0; }
+.entry:last-child, .entry.lastshown { padding-bottom: 0; }
 .entry[hidden] { display: none !important; }
 .item { display: grid; gap: 6px; min-width: 0; padding-left: 14px; border-left: 3px solid var(--c); }
 .cat { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); font-weight: 500; }
@@ -504,10 +507,12 @@ footer .credit a:hover { text-decoration: underline; }
   .cal ul, .ahead.few .cal ul { grid-template-columns: 1fr; gap: 16px; }
   .cal.collapsed li:nth-child(n+4) { display: none; }
   .cal:has(li:nth-child(4)) .more { display: flex; }
-  #days .day:not([hidden]) ~ .day:not([hidden]) { margin-top: 40px; }
-  .wk { margin-top: 40px; padding-top: 40px; }
-  .wk-days .day:first-child { padding-top: 32px; }
-  #days.filtering .wk .day:not([hidden]) { margin-top: 40px; padding-top: 40px; }
+  #days .day:not([hidden]) ~ .day:not([hidden]) { margin-top: 48px; }
+  .wk { margin-top: 48px; padding: 40px 0 32px; }
+  .wk + .wk { margin-top: 0; }
+  .wk-days .day:first-child { padding-top: 40px; }
+  #days.filtering .wk .day:not([hidden]) { margin-top: 48px; padding-top: 0; }
+  .more.day-more { margin-top: 32px; }
   .voice { padding-top: 32px; gap: 32px; }
   .actions { justify-content: flex-start; }
   .chips { gap: 8px; }
@@ -1993,6 +1998,7 @@ function capDays() {
     const open = btn.getAttribute("aria-expanded") === "true";
     const shown = [...day.querySelectorAll(".entry")].filter(en => !en.hidden);
     shown.forEach((en, i) => en.classList.toggle("capped", !open && i >= CAP));
+    shown.forEach((en, i) => en.classList.toggle("lastshown", i === (open ? shown.length : Math.min(CAP, shown.length)) - 1));
     btn.hidden = shown.length <= CAP;
     btn.querySelector(".more-label").textContent = open ? "See less" : `See ${shown.length - CAP} more`;
   });
