@@ -675,6 +675,9 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  { d: "2026-12-17", cat: "epstein", dev: true, bill: ["HR 185"], h: "The House overrides Trump's Epstein files veto, 415-5, and the Senate is next",
+    p: "The House voted 415-5 Thursday to override Trump's veto of H.R. 185, far more than the two-thirds it needed. The bill now goes to the Senate, which also needs a two-thirds vote. Majority Leader John Thune said the Senate would take it up \"as soon as we can.\" If the Senate overrides too, the bill becomes law without Trump's signature. It would let Epstein victims, state attorneys general and members of Congress sue over withheld or redacted Epstein records.",
+    s: [["NPR","https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trump-veto-jeffrey-epstein"],["NBC News","https://www.nbcnews.com/politics/congress/house-votes-override-trumps-veto-epstein-files-enforcement-bill-rcna615136"],["Roll Call","https://rollcall.com/2026/12/17/veto-override-epstein-trump"]] },
   // Dec 16 (evening)
   { d: "2026-12-16", cat: "epstein", dev: true, bill: ["HR 185"], h: "Trump vetoes the second Epstein files bill, and the House plans an override vote",
     p: "Trump vetoed the Epstein Files Transparency Act II late Wednesday, shortly before the midnight deadline when it would have become law without him. In his veto message he called the bill \"patently unconstitutional\" and said it would put the privacy of Epstein's victims and witnesses at risk and intrude on the executive branch's power to protect confidential records. The House agreed to debate an override Thursday morning. Overriding takes a two-thirds vote in both the House and the Senate; the bill passed the House 419-4 and the Senate without objection.",
@@ -1864,12 +1867,13 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
-const FEATURED = { d: "2026-12-17", when: "Thu, Dec 17", h: "The House votes on overriding Trump's Epstein files veto",
-  p: "Trump vetoed H.R. 185 late Wednesday, calling it unconstitutional. The bill would let Epstein victims, state attorneys general and members of Congress sue over withheld or redacted Epstein records. The House agreed to debate an override Thursday morning. It takes two-thirds of both chambers; the House first passed the bill 419-4, and the Senate passed it without objection, so the Senate would have to vote next.",
-  bill: "HR 185",
-  s: [["CNBC","https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html"],["Fox News","https://www.foxnews.com/politics/trump-vetoes-epstein-files-bill-calls-legislation-unconstitutional"],["Axios","https://www.axios.com/2026/12/17/trump-epstein-files-bill-veto"]] };
+const FEATURED = { d: "2026-12-17", when: "Thu, Dec 17", h: "The House overrides Trump's Epstein files veto, 415-5",
+  p: "The House voted 415-5 Thursday to override Trump's veto of H.R. 185, far more than the two-thirds it needed. The bill now goes to the Senate, which also needs a two-thirds vote. Majority Leader John Thune said the Senate would take it up \"as soon as we can.\" If the Senate overrides too, the bill becomes law without Trump's signature. It would let Epstein victims, state attorneys general and members of Congress sue over withheld or redacted Epstein records.",
+  bill: "HR 185", contact: "Contact Your Senators",
+  s: [["NPR","https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trump-veto-jeffrey-epstein"],["NBC News","https://www.nbcnews.com/politics/congress/house-votes-override-trumps-veto-epstein-files-enforcement-bill-rcna615136"],["Roll Call","https://rollcall.com/2026/12/17/veto-override-epstein-trump"]] };
 
 const AHEAD = [
+  ["Coming days", "Senate vote to override the Epstein files veto", "The House overrode Trump's veto 415-5 on Dec. 17. If two-thirds of the Senate agrees, H.R. 185 becomes law.", "epstein"],
   ["Coming days", "Senate vote on the farm bill", "The Senate voted 83-6 on Dec. 14 to move toward debating it, and a final vote could come by Friday. The House passed it 376-43, and it delays SNAP funding cuts for two years.", "congress"],
   ["Dec 17–18", "EU leaders try again on the budget", "The 2028–2034 budget and a 45 billion euro Ukraine loan.", "world"],
   ["Fri, Dec 18", "Luigi Mangione is sentenced", "A federal judge in Manhattan sentences him for killing UnitedHealthcare CEO Brian Thompson. Prosecutors want life; his lawyers ask for 25 years.", "courts"],
@@ -2126,7 +2130,7 @@ const BILLS = [
     votes: [{ ch: "House", y: 249, n: 176, seats: 435, note: "Passed Dec. 1" }, { ch: "Senate", y: 62, n: 33, seats: 100, note: "Passed Nov. 19" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/2347", floor: "https://thefloorhq.com/bills/hr2347-119" },
   { num: "HR 185", title: "Epstein Files Transparency Act II", status: "Vetoed", topic: "Ethics", stage: 6,
-    act: { d: "2026-12-16", t: "Vetoed" }, pin: "2026-12-17",
+    act: { d: "2026-12-17", t: "House overrode the veto, 415-5" }, pin: "2026-12-24",
     what: "Lets victims, state prosecutors and members of Congress sue the Justice Department to force the release of Epstein files. Victims could get the full, unredacted records about themselves, and officials who knowingly hide or falsify the files could face criminal penalties. Rep. Thomas Massie's text replaces that of an unrelated House bill. The Senate passed it without objection on Dec. 2, with no recorded count. Trump vetoed it late on Dec. 16, calling it unconstitutional. The House planned an override vote for Dec. 17; overriding takes two-thirds of both chambers.",
     votes: [{ ch: "House", y: 419, n: 4, seats: 435, note: "Passed Dec. 1" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/185", floor: "https://thefloorhq.com/bills/hr185-119" },
