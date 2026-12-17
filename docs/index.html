@@ -239,6 +239,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cycle { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-2); text-align: center; margin: -36px 0 48px; }
 .entry.capped { display: none !important; }
 .day-more { margin-top: 24px; }
+/* Folded 7-day groups (Figma 251:393): past the 14 open days, older days fold into groups counted from Election Day.
+   Each shows its day range as a stamp, its top headline, and an outlined button that opens its days. */
+.wk { max-width: 1104px; margin: 72px auto 0; padding-top: 64px; border-top: 1px solid var(--rule); }
+.wk[hidden] { display: none; }
+.wk-head { text-align: center; }
+.wk-head .stamp { margin-bottom: 12px; }
+.wk-top { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin: 0 auto; max-width: 46rem; }
+.more.wk-more { margin: 24px auto 0; height: 35px; padding: 6px 16px; border: 1px solid var(--accent); }
+.wk-days[hidden] { display: none; }
+.wk-days .day:first-child { padding-top: 48px; }
+#days.filtering .wk-head { display: none; }
+#days.filtering .wk { border-top: 0; margin-top: 0; padding-top: 0; }
+#days.filtering .wk .day:not([hidden]) { border-top: 1px solid var(--rule); margin-top: 72px; padding-top: 64px; }
 .label { align-self: start; display: grid; gap: 9px; }
 .sticky-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6.5rem); }
 .label .dn, .label h2 { font-family: var(--f-display); font-weight: 400; font-size: 2.6rem; line-height: 0.95; margin: 0; }
@@ -492,6 +505,9 @@ footer .credit a:hover { text-decoration: underline; }
   .cal.collapsed li:nth-child(n+4) { display: none; }
   .cal:has(li:nth-child(4)) .more { display: flex; }
   #days .day:not([hidden]) ~ .day:not([hidden]) { margin-top: 40px; }
+  .wk { margin-top: 40px; padding-top: 40px; }
+  .wk-days .day:first-child { padding-top: 32px; }
+  #days.filtering .wk .day:not([hidden]) { margin-top: 40px; padding-top: 40px; }
   .voice { padding-top: 32px; gap: 32px; }
   .actions { justify-content: flex-start; }
   .chips { gap: 8px; }
@@ -1921,18 +1937,54 @@ document.getElementById("senatebar").innerHTML =
   Array.from({ length: 100 }, (_, i) => `<span class="${i < 56 ? "d" : "r"}"></span>`).join("");
 
 // Timeline
+// The 14 newest days are open. Older days fold into 7-day groups counted from Election Day
+// (Day 0–7, 8–14, 15–21, …); the newest group can be partial while days leave the open window.
+// Each day shows its first 6 stories, with "See N more" for the rest (today shows all).
 const days = [...new Set(EVENTS.map(e => e.d))].sort().reverse();
 const tl = document.getElementById("days");
-// Every day but today shows its first 6 stories, with "See more" for the rest.
-tl.innerHTML = days.map((d, i) => {
+const OPEN_DAYS = 14;
+const nowN = Math.max(dayN(TODAY), dayN(days[0]));
+const isOpen = d => dayN(d) > nowN - OPEN_DAYS;
+const grp = d => { const n = dayN(d); return n <= 7 ? 0 : Math.floor((n - 1) / 7); };
+const dayHTML = (d, first) => {
   const n = dayN(d);
   return `<section class="day" data-day="${d}">
     <h2 class="stamp"><span class="dn">${n === 0 ? "Election Day" : "Day " + n}</span>, ${fmt(d)}</h2>
-    ${i === 0 ? `<p class="cycle">News cycle updates at 8am and 4pm ET</p>` : ""}
+    ${first ? `<p class="cycle">News cycle updates at 8am and 4pm ET</p>` : ""}
     <div class="items">${EVENTS.filter(e => e.d === d).map(itemHTML).join("")}</div>
     ${d !== TODAY ? `<button class="more day-more" type="button" aria-expanded="false" hidden><span class="more-label">See more</span><span class="caret" aria-hidden="true"></span></button>` : ""}
   </section>`;
-}).join("") + `<p class="empty" id="empty" hidden>Nothing in this topic yet.</p>`;
+};
+const md = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const range = (a, b) => {   // a = oldest, b = newest
+  if (a === b) return fmt(a);
+  const [ma, mb] = [md(a), md(b)];
+  return ma.split(" ")[0] === mb.split(" ")[0] ? `${ma}–${mb.split(" ")[1]}` : `${ma}–${mb}`;
+};
+const openDays = days.filter(isOpen);
+const groups = [];
+days.filter(d => !isOpen(d)).forEach(d => {
+  const g = grp(d);
+  if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, days: [] });
+  groups[groups.length - 1].days.push(d);
+});
+const groupHTML = ({ g, days: gd }) => {
+  const newest = gd[0], oldest = gd[gd.length - 1];
+  const nA = dayN(oldest), nB = dayN(newest);
+  const stories = EVENTS.filter(e => gd.includes(e.d));
+  const top = stories.find(e => e.cat !== "cleanser") || stories[0];
+  const label = nA === nB ? `Day ${nB}` : `Day ${nA}–${nB}`;
+  return `<section class="wk" data-g="${g}">
+    <div class="wk-head">
+      <h2 class="stamp"><span class="dn">${label}</span>, ${range(oldest, newest)}</h2>
+      <p class="wk-top">Top: ${esc(top.h)}</p>
+      <button class="more wk-more" type="button" aria-expanded="false" aria-controls="wk-${g}"><span class="more-label">See ${stories.length} stories</span><span class="caret" aria-hidden="true"></span></button>
+    </div>
+    <div class="wk-days" id="wk-${g}" hidden>${gd.map(d => dayHTML(d, false)).join("")}</div>
+  </section>`;
+};
+tl.innerHTML = openDays.map((d, i) => dayHTML(d, i === 0)).join("") + groups.map(groupHTML).join("")
+  + `<p class="empty" id="empty" hidden>Nothing in this topic yet.</p>`;
 const CAP = 6;
 function capDays() {
   tl.querySelectorAll(".day").forEach(day => {
@@ -1946,6 +1998,16 @@ function capDays() {
   });
 }
 tl.addEventListener("click", e => {
+  const wb = e.target.closest(".wk-more");
+  if (wb) {
+    const open = wb.getAttribute("aria-expanded") !== "true";
+    const wk = wb.closest(".wk");
+    wb.setAttribute("aria-expanded", String(open));
+    wk.querySelector(".wk-days").hidden = !open;
+    wb.querySelector(".more-label").textContent = open ? "Hide stories" : `See ${wk.querySelectorAll(".entry").length} stories`;
+    if (!open) wk.scrollIntoView({ block: "start" });
+    return;
+  }
   const btn = e.target.closest(".day-more");
   if (!btn) return;
   const open = btn.getAttribute("aria-expanded") !== "true";
@@ -1989,6 +2051,13 @@ function apply(k) {
     });
     day.hidden = shown === 0; if (shown) any = true;
     markFirst(day);
+  });
+  // A topic chip unfolds every group into one filtered list; All folds them back as they were.
+  tl.classList.toggle("filtering", k !== "all");
+  tl.querySelectorAll(".wk").forEach(wk => {
+    const opened = wk.querySelector(".wk-more").getAttribute("aria-expanded") === "true";
+    wk.querySelector(".wk-days").hidden = k === "all" && !opened;
+    wk.hidden = k !== "all" && !wk.querySelector(".day:not([hidden])");
   });
   document.getElementById("empty").hidden = any;
   renderCal(k);
