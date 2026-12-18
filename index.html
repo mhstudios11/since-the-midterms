@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Thu, Dec 17</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Fri, Dec 18</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,6 +675,30 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 18
+  { d: "2026-12-18", cat: "world", h: "Ukraine strikes the bridge to Crimea again, and traffic stops",
+    p: "Crimea's Moscow-appointed leader, Sergei Aksyonov, said early Friday that Ukraine had attacked the Kerch Bridge again and that traffic was suspended. He gave no details on damage, and Ukraine had not commented. Ukrainian attacks last month collapsed part of the bridge's road section. The strike comes less than a week before a planned holiday ceasefire.",
+    s: [["CBS News","https://www.cbsnews.com/news/ukraine-russia-crimea-kerch-bridge-moscow-strike/"],["U.S. News (AP)","https://www.usnews.com/news/world/articles/2026-12-18/ukraine-strikes-the-kerch-bridge-in-crimea-again-a-russia-appointed-official-says"],["UPI","https://www.upi.com/Top_News/World-News/2026/12/18/Ukraine-targets-Crimea-Bridge-again/5161797593448"]] },
+  { d: "2026-12-18", cat: "cleanser", h: "Astronomers find a dead star and a failed star born together",
+    p: "Astronomers identified an unusual pair about 353 light-years from Earth: a white dwarf, the leftover core of a dead star, orbiting with a brown dwarf, an object too small to become a star. The team thinks the two formed from the same collapsing cloud of gas and dust. Pairs like this had been predicted but never confirmed.",
+    s: [["Space.com","https://www.space.com/astronomy/stars/astronomers-discover-a-first-of-its-kind-stellar-partnership-between-a-dead-star-and-a-failed-star"]] },
+
+  // Dec 17 (evening)
+  { d: "2026-12-17", cat: "iran", dev: true, h: "Iran says four tankers hit mines in the Strait of Hormuz in one day",
+    p: "Iran's Revolutionary Guards said Thursday that four tankers exploded after hitting naval mines, the last two east of the strait near Oman's Khasab port. They said the ships were using unauthorized routes under the protection of U.S. jets. The claims have not been independently confirmed, and the U.S. military has disputed similar Iranian claims before.",
+    s: [["New Straits Times","https://www.nst.com.my/world/world/2026/12/1601627/irans-guards-say-four-tankers-exploded-after-hitting-mines-hormuz"],["Times of Israel","https://www.timesofisrael.com/liveblog_entry/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"]] },
+  { d: "2026-12-17", cat: "whitehouse", h: "Trump fires Tammy Bruce, his deputy ambassador to the UN",
+    p: "An administration official confirmed the firing Thursday, after reports of turmoil at the U.S. mission to the United Nations. Bruce, a former Fox News host, had accused UN Ambassador Mike Waltz in a memo of retaliating against her, The Wall Street Journal reported last week. Waltz is leaving to become White House press secretary in the new year, so both top jobs at the mission will soon be open.",
+    s: [["Washington Post","https://www.washingtonpost.com/politics/2026/12/17/tammy-bruce-mike-waltz-united-nations-trump/8673b364-fa32-11f1-bec4-04625276562d_story.html"],["Yahoo News","https://www.yahoo.com/news/politics/articles/trump-fires-deputy-un-ambassador-200006264.html"]] },
+  { d: "2026-12-17", cat: "elections", h: "Trump says a Vance-Rubio ticket in 2028 would be \"great\"",
+    p: "Speaking at a business forum in Miami on Thursday, Trump praised a joint 2028 ticket of Vice President JD Vance and Secretary of State Marco Rubio and asked who could beat it, but he would not say which of them should lead it. Neither man has said he is running. Rubio has said he won't run if Vance does.",
+    s: [["France 24","https://www.france24.com/en/americas/20261217-trump-backs-hypothetical-vance-rubio-joint-ticket-for-2028-presidential-election"],["Times of Israel","https://www.timesofisrael.com/liveblog-december-17-2026/"]] },
+  { d: "2026-12-17", cat: "economy", h: "Europe's central bank raises interest rates for the third time this year",
+    p: "The European Central Bank raised its key rates by a quarter point Thursday, lifting its deposit rate to 2.75%, as the energy shock from the Iran war keeps inflation high. Eurozone inflation was 3.7% in November. The Bank of England held its rates steady the same day.",
+    s: [["Euronews","https://www.euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high"],["France 24","https://www.france24.com/en/live-news/20261217-ecb-lifts-interest-rates-again-amid-persistent-energy-shock"]] },
+  { d: "2026-12-17", cat: "world", h: "An Israeli shell kills four UN peacekeepers in Syria",
+    p: "An Israeli artillery shell hit a United Nations post in southern Syria, killing four peacekeepers from Nepal and wounding 15, the UN said. The death toll rose from two as the day went on. Israel's military said the shell strayed from its target, and Prime Minister Gadi Eisenkot ordered an investigation. Syria condemned the strike.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html"],["Euronews","https://www.euronews.com/2026/12/17/death-toll-from-israels-accidental-strike-on-un-outpost-in-syria-rises-to-four-un-says"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know"]] },
   // Dec 17 (afternoon)
   { d: "2026-12-17", cat: "epstein", bill: ["HR 185"], h: "Congress overrides Trump's veto, and the second Epstein files bill becomes law",
     p: "The House voted 415-5 Thursday morning to override Trump's veto of the Epstein Files Transparency Act II, and the Senate followed hours later, 98-1. Sen. Tommy Tuberville was the only senator to vote no, and five House Republicans voted no. The law lets Epstein survivors, state attorneys general and members of Congress sue the Justice Department if it withholds or over-redacts Epstein records. Attorney General Todd Blanche said the department will challenge parts of it in court.",
@@ -698,9 +722,9 @@ const EVENTS = [
     p: "The European Commission said TikTok's design harms users, especially children, and ordered it to turn off features such as endless scrolling, add screen-time breaks and keep minors off the app at night, or face more fines. It is the largest fine yet under the EU's Digital Services Act. TikTok said it will appeal.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design"],["TheJournal.ie","https://www.thejournal.ie/eu-fines-tiktok-1-9-bn-euros-over-harmful-design-7262054-Dec2026/"],["European Commission","https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act"]] },
   // Dec 17
-  { d: "2026-12-17", cat: "congress", bill: ["HR 11270"], h: "The farm bill clears its last Senate hurdle before a final vote",
-    p: "The Senate voted 92-7 Thursday to end debate on the five-year farm bill, setting up a vote on final passage. Agriculture Committee Chairman John Boozman said that vote would come Thursday afternoon. If the Senate passes it unchanged, it goes to Trump. It would be the first five-year farm bill since 2018, and it delays planned cuts to SNAP food aid funding for two years.",
-    s: [["Reuters (U.S. News)","https://www.usnews.com/news/politics/articles/2026-12-17/us-senate-clears-final-hurdle-before-moving-to-farm-bill-passage-vote"],["Agri-Pulse","https://www.agri-pulse.com/articles/25683-farm-bill-advances-to-final-senate-vote-after-92-7-tally"]] },
+  { d: "2026-12-17", cat: "congress", bill: ["HR 11270"], dev: true, h: "The farm bill clears its last Senate hurdle, but a final vote slips to Friday",
+    p: "The Senate voted 92-7 Thursday to end debate on the five-year farm bill. The final vote, expected Thursday night, was pushed to Friday morning after Sen. Cory Booker took the floor for hours to speak about the food system and a judicial nominee. If the Senate passes it unchanged, it goes to Trump. It would be the first five-year farm bill since 2018, and it delays planned cuts to SNAP food aid funding for two years.",
+    s: [["Agri-Pulse (delay)","https://www.agri-pulse.com/articles/25685-judicial-nomination-dispute-delays-senate-farm-bill-vote"],["Pro Farmer","https://www.profarmer.com/news/first-thing-today/first-thing-today-farm-bill-poised-final-passage"],["Reuters (U.S. News)","https://www.usnews.com/news/politics/articles/2026-12-17/us-senate-clears-final-hurdle-before-moving-to-farm-bill-passage-vote"],["Agri-Pulse","https://www.agri-pulse.com/articles/25683-farm-bill-advances-to-final-senate-vote-after-92-7-tally"]] },
   // Dec 16 (evening)
   { d: "2026-12-16", cat: "congress", bill: ["HR 11244"], h: "The House rejects the defense bill a third time, putting a 65-year streak at risk",
     p: "The yearly defense policy bill failed 205-216 late Wednesday under a fast-track vote that needed two-thirds. Fifteen Republicans joined almost all Democrats in voting no, and four Democrats voted yes. Democrats want limits on money for the offensive war in Iran, and some conservatives objected to the 4,110-page bill's rushed timing. Congress has passed a defense bill every year for 65 years, and hopes now rest on the Senate or a smaller version.",
@@ -716,6 +740,9 @@ const EVENTS = [
     s: [["CNBC","https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/"],["Axios","https://www.axios.com/2026/12/17/trump-epstein-files-bill-veto"],["Fox News","https://www.foxnews.com/politics/trump-vetoes-epstein-files-bill-calls-legislation-unconstitutional"],["NewsNation","https://www.newsnationnow.com/politics/trump-epstein-files-transparency-act-deadline/"]] },
 
   // Dec 16 (afternoon)
+  { d: "2026-12-16", cat: "courts", h: "The Supreme Court will hear the appeal of Trump's $83 million E. Jean Carroll verdict",
+    p: "The justices agreed Wednesday to hear the Justice Department's argument that Trump was acting as president when he made the statements about Carroll that a jury found defamatory. If the court agrees, the $83 million judgment could be thrown out. The court turned down Trump's separate request to review whether he has presidential immunity in the case. Arguments are expected in the coming months.",
+    s: [["NBC News","https://www.nbcnews.com/politics/supreme-court/supreme-court-agrees-hear-trump-e-jean-carroll-83-million-verdict-rcna610230"],["CNBC","https://www.cnbc.com/2026/12/16/supreme-court-trump-carroll-appeal.html"],["ABC News","https://abcnews.com/US/supreme-court-hear-trumps-appeal-83-million-jean/story?id=138974069"]] },
   { d: "2026-12-16", cat: "world", h: "Russian missiles kill 7 in Kyiv as the largest prisoner swap of the war begins",
     p: "A ballistic missile attack hit Ukraine's capital overnight into Wednesday, killing at least seven people, including one who died in the hospital, Ukrainian officials said. Reports of the number injured vary. The strike came as the two countries began a two-day prisoner exchange in Belarus, with Russia's defense ministry saying each side handed over 500 prisoners of war. Ukraine called it the largest swap yet, and U.S. envoys Steve Witkoff and Jared Kushner were heading to Belarus to oversee it.",
     s: [["RFE/RL","https://www.rferl.org/a/russia-strikes-kyiv-largest-ukraine-russia-prisoner-swap/33921826.html"],["Kyiv Independent","https://kyivindependent.com/russian-ballistic-missiles-slam-kyiv-in-massive-attack-as-prisoner-exchange-underway/"],["Euronews","https://www.euronews.com/2026/12/16/at-least-seven-killed-as-russia-strikes-kyiv-despite-start-of-two-day-prisoner-swap"],["RTÉ","https://www.rte.ie/news/2026/1216/1603064-russia-ukraine/"]] },
@@ -724,7 +751,7 @@ const EVENTS = [
     s: [["CBS News","https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/"],["MPR News","https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge"],["Washington Post","https://www.washingtonpost.com/immigration/2026/12/15/border-patrol-agent-charged-with-second-degree-murder-alex-pretti-shooting/"],["CNBC","https://www.cnbc.com/2026/12/15/alex-pretti-murder-dhs-jesus-ochoa-minneapolis.html"]] },
 
   // Dec 16
-  { d: "2026-12-16", cat: "iran", dev: true, h: "Iran threatens \"preemptive\" strikes on U.S. Navy ships in the Strait of Hormuz",
+  { d: "2026-12-16", cat: "iran", h: "Iran threatens \"preemptive\" strikes on U.S. Navy ships in the Strait of Hormuz",
     p: "Ahmadreza Pourdastan, who heads the Iranian army's strategic studies center, said Wednesday that preemptive operations against U.S. vessels \"may take place in the near future\" if the naval blockade continues. He said a first step would be to stop any ship from passing through the strait without Iran's permission. It follows Tuesday's statement by Mohsen Rezaei that Iran's forces have orders to break the blockade. No attack on U.S. ships has been reported.",
     s: [["Al Jazeera","https://aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out"],["Yahoo News","https://www.yahoo.com/news/world/articles/iran-said-taking-steps-break-123548538.html"],["Gulf News","https://gulfnews.com/world/mena/middle-east-war-iran-moves-to-challenge-us-blockade-as-tankers-hit-in-hormuz-1.500785421"]] },
   { d: "2026-12-15", cat: "congress", h: "The House fails a second time to take up the defense bill",
@@ -1905,10 +1932,10 @@ const RACES_NOTABLE = [
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
-const FEATURED = { d: "2026-12-18", when: "Dec 17–18", h: "The Senate's final vote on the farm bill",
-  p: "The Senate voted 92-7 on Dec. 17 to end debate on the bipartisan five-year farm bill, and Agriculture Committee Chairman John Boozman expected final passage that afternoon. The House passed it 376-43. If the Senate passes it unchanged, it goes to Trump. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. It would be the first five-year farm bill since 2018.",
+const FEATURED = { d: "2026-12-18", when: "Fri, Dec 18", h: "The Senate's final vote on the farm bill",
+  p: "The Senate voted 92-7 on Dec. 17 to end debate on the bipartisan five-year farm bill. The final vote was expected that night but slipped to Friday morning after Sen. Cory Booker held the floor for hours. The House passed it 376-43. If the Senate passes it unchanged, it goes to Trump. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. It would be the first five-year farm bill since 2018.",
   bill: "HR 11270", contact: "Contact Your Senators",
-  s: [["Reuters (U.S. News)","https://www.usnews.com/news/politics/articles/2026-12-17/us-senate-clears-final-hurdle-before-moving-to-farm-bill-passage-vote"],["Agri-Pulse","https://www.agri-pulse.com/articles/25683-farm-bill-advances-to-final-senate-vote-after-92-7-tally"]] };
+  s: [["Reuters (U.S. News)","https://www.usnews.com/news/politics/articles/2026-12-17/us-senate-clears-final-hurdle-before-moving-to-farm-bill-passage-vote"],["Agri-Pulse","https://www.agri-pulse.com/articles/25685-judicial-nomination-dispute-delays-senate-farm-bill-vote"],["Pro Farmer","https://www.profarmer.com/news/first-thing-today/first-thing-today-farm-bill-poised-final-passage"]] };
 
 const AHEAD = [
   ["Coming days", "Senate vote on the FISA spy program extension", "The House passed a six-month renewal of Section 702 on Dec. 16, 333-88. The program lapsed in June.", "congress"],
