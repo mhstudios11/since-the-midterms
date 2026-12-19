@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Fri, Dec 18</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 19</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,13 +675,39 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 19
+  { d: "2026-12-19", cat: "congress", dev: true, bill: ["S 1353", "HR 11244"], h: "The Senate works into the weekend with the spy program and defense bill unfinished",
+    p: "Senators had planned to leave for the holidays Friday but scheduled a Saturday session instead. Still waiting for votes are the House-passed extension of the FISA spy program, the yearly defense bill and Trump's nominees. A slimmed-down defense bill is gaining support, though some senators in both parties still want a vote on the full $1.15 trillion version. Republicans lose control of the Senate in January.",
+    s: [["The Hill","https://thehill.com/homenews/senate/6292455-live-senate-voting-bills-trump-tpusa/"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/18/congress-planned-be-holiday-break-its-to-do-list-isnt-done/"],["The Hill (defense bill)","https://thehill.com/homenews/senate/6292324-senate-skinny-ndaa-traction/"]] },
+  // Dec 18 (evening)
+  { d: "2026-12-18", cat: "courts", h: "Luigi Mangione is sentenced to 35 years in federal prison",
+    p: "Judge Margaret Garnett sentenced Mangione on Friday to 425 months, just over 35 years, for killing UnitedHealthcare CEO Brian Thompson. That is above the 24 to 30 years in federal guidelines and below the life term prosecutors and Thompson's family asked for. Mangione apologized to the family in court and said the idea of him as a hero is \"completely backwards.\" The family said it was deeply disappointed. He still faces a state murder trial set for Feb. 9.",
+    s: [["ABC News","https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090"],["Yahoo News","https://www.yahoo.com/news/us/article/luigi-mangione-set-to-be-sentenced-for-the-killing-of-unitedhealthcare-ceo-140622523.html"],["ABC7 New York","https://abc7ny.com/live-updates/luigi-mangione-sentencing-updates-feds-seek-life/20173745/"]] },
+  { d: "2026-12-18", cat: "world", h: "Trump threatens to pull U.S. troops from South Korea and says he'll meet Kim Jong Un",
+    p: "Meeting South Korean President Lee Jae Myung at Mar-a-Lago on Friday, Trump said the U.S. will \"have to leave\" unless Seoul agrees to shrink its trade surplus and pay more for American protection. About 28,500 U.S. troops are stationed there. Trump also said he plans to meet North Korea's leader sometime next year, but gave no date.",
+    s: [["KSAT (AP)","https://www.ksat.com/news/politics/2026/12/18/trump-says-a-meeting-will-be-scheduled-sometime-next-year-with-north-koreas-kim-jong-un/"],["Fox News","https://www.foxnews.com/world/trump-threatens-pull-us-troops-south-korea-trade-military-costs"],["PBS News","https://www.pbs.org/newshour/politics/trump-threatens-to-pull-u-s-troops-from-south-korea-unless-deal-on-trade-is-reached"]] },
+  { d: "2026-12-18", cat: "iran", dev: true, h: "Iran hits at least eight oil tankers in a day, the most since the war began",
+    p: "Reuters reported the count Thursday, citing maritime security sources. The attacks reached beyond the Strait of Hormuz, hitting two tankers loading fuel near Basra, Iraq, and two ships off the United Arab Emirates. Oil prices ended the week up more than 5%, with Brent crude closing Friday at $90.02 a barrel.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"],["Times of Israel","https://www.timesofisrael.com/iran-reportedly-hits-at-least-8-oil-tankers-across-mideast-within-24-hours/"],["CNBC (Thursday)","https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"]] },
+  { d: "2026-12-18", cat: "courts", h: "A judge rules that holding ICE detainees at Guantanamo Bay is illegal",
+    p: "U.S. District Judge Sparkle Sooknanan struck down the Homeland Security policy Friday. She said immigration law does not let the government hold people facing deportation at the base in Cuba, and that officials failed to explain why they needed it. The department's top lawyer criticized the ruling.",
+    s: [["CBS News","https://www.cbsnews.com/news/trump-ice-guantanamo-bay-judge-ruling/"],["Washington Times","https://www.washingtontimes.com/news/2026/dec/18/court-strikes-dhs-policy-letting-migrants-detained-guantanamo-bay/"]] },
+  { d: "2026-12-18", cat: "courts", h: "A judge orders the Energy Department to restore grants it cut in states that voted against Trump",
+    p: "U.S. District Judge Rita Lin said Friday that \"playing politics\" is not a legitimate reason to cancel grants. The administration had targeted projects in states that voted for Kamala Harris and have two Democratic-aligned senators. News reports differ on how much money the order covers. The department said the ruling is wrong and that it reviewed the grants without regard to politics.",
+    s: [["NBC News","https://www.nbcnews.com/politics/trump-administration/judge-orders-trump-administration-reinstate-grants-blue-states-rcna615437"],["San Joaquin Valley Sun","https://sjvsun.com/u-s/judge-orders-trump-administration-to-restore-7-billion-plus-in-energy-grants/"]] },
+  { d: "2026-12-18", cat: "disaster", dev: true, h: "A Christmas week storm threatens travel across much of the country",
+    p: "Forecasters expect a large storm starting Tuesday, with snow in the Plains and Midwest, severe storms and flash flooding in the South, and heavy rain on the East Coast by Christmas Eve. This weekend looks better for travel in most places, except the Northwest, where heavy snow and wind could make Cascade passes nearly impassable. Forecast details could still change.",
+    s: [["Weather.com","https://weather.com/2026/12/18/travel/christmas-travel-forecast-storm"],["Fox Weather","https://www.foxweather.com/weather-news/powerful-christmas-week-storm-threatens-travel-across-35-states"]] },
+  { d: "2026-12-17", cat: "congress", h: "The House Ethics Committee refers Rep. Andy Ogles to the Justice Department",
+    p: "The committee said Thursday it found substantial evidence that the Tennessee Republican knowingly inflated his 2022 campaign fundraising and hid it for two years. His campaign reported a $320,000 personal loan when he had transferred $20,000. Ogles invoked his Fifth Amendment right and did not testify. He lost his primary this year, and no charges have been reported.",
+    s: [["Boston Globe (AP)","https://www.bostonglobe.com/2026/12/17/nation/house-ethics-panel-refers-andy-ogles-crimes/"],["WSMV","https://www.wsmv.com/2026/12/17/house-ethics-panel-refers-rep-andy-ogles-possible-prosecution-after-finding-evidence-crimes/"]] },
+  { d: "2026-12-18", cat: "cleanser", h: "Elton John's \"Step Into Christmas\" hits No. 1 in Britain, 53 years later",
+    p: "A new version of the 1973 song, recorded with Irish singer CMAT, topped the UK singles chart Friday. The original peaked at No. 24 when it came out. It is CMAT's first UK No. 1. Britain's official Christmas No. 1 will be named on Christmas Day.",
+    s: [["PinkNews","https://www.thepinknews.com/2026/12/18/elton-john-christmas-number-one/"]] },
   // Dec 18 (afternoon)
   { d: "2026-12-18", cat: "congress", bill: ["HR 11270"], h: "Congress passes the first five-year farm bill since 2018",
     p: "The Senate voted 88-9 Friday morning to pass the farm bill, sending it to Trump, who is expected to sign it. All nine no votes came from Republicans. The House passed it 376-43 on Dec. 11. The bill renews farm and nutrition programs, delays for two years a 2025 law's requirement that states pay part of SNAP food aid costs, and allows year-round sales of E15 gasoline.",
     s: [["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["CBS News","https://www.cbsnews.com/news/senate-farm-bill-vote-trump/"],["Agri-Pulse","https://www.agri-pulse.com/articles/25684-senate-passes-farm-bill-88-9-sends-it-to-trump-for-signature"],["UPI","https://www.upi.com/Top_News/US/2026/12/18/bs-us-senate-passes-farm-bill/6541797534788"]] },
-  { d: "2026-12-18", cat: "courts", dev: true, h: "Brian Thompson's family asks for a life sentence as Luigi Mangione's sentencing begins",
-    p: "Mangione's federal sentencing for killing UnitedHealthcare CEO Brian Thompson began Friday in Manhattan with more than an hour and a half of emotional statements from Thompson's family, who asked for life in prison. Prosecutors also want life; his lawyers asked Judge Margaret Garnett for no more than 25 years. Mangione pleaded guilty in August to two federal stalking charges. He still faces a state murder trial set for Feb. 9.",
-    s: [["NPR","https://www.npr.org/2026/12/18/nx-s1-6078622/mangione-sentencing-shooting-death-health-care-ceo"],["ABC News","https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090"],["CBS New York","https://www.cbsnews.com/newyork/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/"]] },
   // Dec 18
   { d: "2026-12-18", cat: "world", h: "Ukraine strikes the bridge to Crimea again, and traffic stops",
     p: "Crimea's Moscow-appointed leader, Sergei Aksyonov, said early Friday that Ukraine had attacked the Kerch Bridge again and that traffic was suspended. He gave no details on damage, and Ukraine had not commented. Ukrainian attacks last month collapsed part of the bridge's road section. The strike comes less than a week before a planned holiday ceasefire.",
@@ -694,7 +720,7 @@ const EVENTS = [
   { d: "2026-12-17", cat: "cleanser", h: "A dog trapped in a van for five days is back with his owner in Michigan",
     p: "Buddy was stuck inside a van in Southfield for five days while his owner, Michael, was in the hospital. A good Samaritan who saw social media posts about him found him, and the two were reunited on Dec. 16.",
     s: [["WDIV ClickOnDetroit","https://clickondetroit.com/news/local/2026/12/17/watch-moment-dog-is-reunited-with-owner-after-being-trapped-for-days-in-van-in-metro-detroit"]] },
-  { d: "2026-12-17", cat: "iran", dev: true, h: "Iran says four tankers hit mines in the Strait of Hormuz in one day",
+  { d: "2026-12-17", cat: "iran", h: "Iran says four tankers hit mines in the Strait of Hormuz in one day",
     p: "Iran's Revolutionary Guards said Thursday that four tankers exploded after hitting naval mines, the last two east of the strait near Oman's Khasab port. They said the ships were using unauthorized routes under the protection of U.S. jets. The claims have not been independently confirmed, and the U.S. military has disputed similar Iranian claims before.",
     s: [["New Straits Times","https://www.nst.com.my/world/world/2026/12/1601627/irans-guards-say-four-tankers-exploded-after-hitting-mines-hormuz"],["Times of Israel","https://www.timesofisrael.com/liveblog_entry/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"]] },
   { d: "2026-12-17", cat: "whitehouse", h: "Trump fires Tammy Bruce, his deputy ambassador to the UN",
@@ -1950,6 +1976,7 @@ const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress con
 const AHEAD = [
   ["Coming days", "Senate vote on the FISA spy program extension", "The House passed a six-month renewal of Section 702 on Dec. 16, 333-88. The program lapsed in June.", "congress"],
   ["Coming days", "Trump decides on the farm bill, the ROTOR Act and the Chinese car ban", "Congress sent him the air safety bill on Dec. 16, the Chinese car ban on Dec. 17 and the farm bill on Dec. 18. A sponsor expects the car ban to be signed as soon as Monday.", "congress"],
+  ["Dec 22–24", "Christmas week storm", "Snow is forecast for the Plains and Midwest, severe storms for the South and heavy rain for the East Coast. Check with your airline before you travel.", "disaster"],
   ["Dec 24–Jan 8", "Holiday ceasefires in Ukraine", "Russia agreed to pause fighting Dec. 24 to 26 for Western Christmas, Dec. 31 to Jan. 2 for New Year's, and Jan. 6 to 8 for Orthodox Christmas, as long as Ukraine does the same.", "world"],
 ];
 
@@ -2279,7 +2306,7 @@ const BILLS = [
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/8800", floor: "https://thefloorhq.com/bills/hr8800-119" },
   { num: "HR 11270", title: "Farm, Food, and National Security Act of 2026", status: "Passed Congress", topic: "Economy & Jobs", stage: 5,
     act: { d: "2026-12-18", t: "Passed Congress" },
-    what: "The bipartisan five-year farm bill worked out by both chambers' agriculture committees, the first since 2018. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. The House passed it Dec. 11, and the Senate voted 83-6 on Dec. 14 to take it up and 92-7 on Dec. 17 to end debate, procedural steps that set up a final passage vote.",
+    what: "The bipartisan five-year farm bill worked out by both chambers' agriculture committees, the first since 2018. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. The House passed it Dec. 11, and the Senate voted 83-6 on Dec. 14 to take it up and 92-7 on Dec. 17 to end debate. The Senate passed it Dec. 18, and it now goes to Trump.",
     votes: [{ ch: "House", y: 376, n: 43, seats: 435, note: "Passed Dec. 11" }, { ch: "Senate", y: 88, n: 9, seats: 100, note: "Passed Dec. 18" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/11270", floor: "https://thefloorhq.com/bills/hr11270-119" },
   { num: "HR 7567", title: "Farm, Food, and National Security Act of 2026", status: "Passed House", topic: "Economy & Jobs", stage: 4,
