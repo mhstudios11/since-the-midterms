@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 19</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Dec 20</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,11 +675,46 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 20
+  { d: "2026-12-20", cat: "congress", bill: ["S 4784", "HR 11244"], h: "The Senate blocks the yearly defense bill, ending a 65-year streak",
+    p: "The vote early Sunday was 56-42, four short of the 60 needed to move the $1.15 trillion bill forward. Most Democrats refused to support it without limits on money for the offensive war in Iran. Congress had passed a defense policy bill every year for 65 years. Republican leader John Thune said lawmakers can take it up again in the new year, when Democrats will control both chambers.",
+    s: [["Senate roll call","https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm"],["Fox News","https://www.foxnews.com/politics/senate-overnight-scramble-ends-historic-pentagon-setback-last-minute-wins-trump"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"],["Washington Examiner","https://www.washingtonexaminer.com/policy/defense/4840874/ndaa-annual-defense-bill-fails-senate/"]] },
+  { d: "2026-12-20", cat: "congress", bill: ["S 4668"], h: "Congress passes a sweeping overhaul of college sports",
+    p: "The Senate voted 71-27 early Sunday to send the Protect College Sports Act to Trump, who backs it. It sets national rules on athlete pay and transfers, caps international athletes at 20% of a team's roster and limits coach buyouts. It does not settle whether athletes are employees of their schools. Sen. Eric Schmitt said the hope is for Trump to sign it at a playoff game.",
+    s: [["ABC News (AP)","https://abcnews.com/US/wireStory/congress-approves-sweeping-overhaul-college-sports-sending-trump-139070339"],["CBS News","https://www.cbsnews.com/news/college-sports-overhaul-trump-protect-act/"],["ESPN","https://www.espn.com/college-sports/story/_/id/50835734/senate-passes-protect-college-sports-act-ncaa-calls-huge-win"]] },
+  { d: "2026-12-20", cat: "congress", bill: ["S 1353"], h: "The FISA spy program is renewed through June",
+    p: "The Senate voted 73-25 early Sunday to extend Section 702, which lets the government collect foreigners' communications abroad without a warrant, through June 17. Americans' messages can be swept up too, and the bill does not add a warrant requirement for searching them. The program lapsed in June. The bill now goes to Trump.",
+    s: [["Senate roll call","https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00339.htm"],["The Hill","https://thehill.com/homenews/senate/6292052-senate-passes-fisa-702-renewal/"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] },
+  { d: "2026-12-20", cat: "health", bill: ["HR 11321"], h: "Congress passes a health care package on hospital prices and Medicare",
+    p: "The Senate approved it by voice vote early Sunday after Sens. Josh Hawley and Rick Scott dropped their objections, and it now goes to Trump. It writes price transparency rules for hospitals and health plans into law, reverses a cut to Medicare doctor payments, and extends several Medicare and Medicaid programs through 2027. It leaves out a $35 cap on insulin costs.",
+    s: [["Yahoo News (Politico)","https://www.yahoo.com/news/politics/articles/bipartisan-health-bill-passes-11th-124556666.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"],["Bloomberg Government","https://news.bgov.com/bloomberg-government-news/senate-sends-health-package-with-longtime-priorities-to-trump"]] },
+  { d: "2026-12-20", cat: "congress", h: "The Senate confirms 103 Trump nominees at once and rejects two others",
+    p: "The 50-47 vote just after midnight filled jobs including the head of the Consumer Financial Protection Bureau, two SEC seats and five U.S. attorneys. Republican defections sank Christopher Mufarrige for the Federal Trade Commission, 47-51, and Nate Morris for ambassador to Colombia, 44-54. Senators then left for the year. Democrats take control in January.",
+    s: [["My Mother Lode (AP)","https://mymotherlode.com/news/national/general-election/11404455/senate-confirms-more-than-100-trump-nominees-in-one-of-the-republican-majoritys-final-acts.html"],["Just the News","https://justthenews.com/government/congress/gop-led-senate-rejects-two-trump-nominees"],["Senate Daily Press","https://www.dailypress.senate.gov/saturday-december-19-2026/"]] },
+  { d: "2026-12-20", cat: "iran", dev: true, h: "A Houthi drone hits a gas company in the Saudi port city of Jeddah",
+    p: "The Saudi-led coalition said the drone struck the Khazeen gas company Sunday, a day after the Houthis threatened every Saudi port on the Red Sea. The company stores and fills liquefied petroleum gas. The Houthis did not immediately claim the attack. Oil prices rose more than 5% last week as attacks on shipping grew.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"],["Daily Sabah","https://www.dailysabah.com/world/mid-east/houthi-drone-hits-jeddah-gas-firm-while-tanker-blasts-rock-hormuz"]] },
+  { d: "2026-12-20", cat: "world", dev: true, h: "Bangladesh sends out thousands of security forces after eight people are killed in clashes",
+    p: "Supporters of ousted Prime Minister Sheikh Hasina clashed with security forces Saturday in two districts, and more than 50 people were hurt. Hasina has vowed to return from India this month. She was sentenced to death in absentia over the deadly crackdown on the 2024 uprising that removed her.",
+    s: [["Bangkok Post (AFP)","https://www.bangkokpost.com/world/3375705/bangladesh-deploys-security-forces-after-protest-deaths"],["Dawn","https://www.dawn.com/news/2052567/bangladesh-deploys-security-personnel-after-8-killed-in-clashes-between-hasinas-supporters-police"],["ABC News (AP, earlier count)","https://abcnews.com/International/wireStory/5-killed-scores-hurt-after-bangladesh-security-forces-139060309"]] },
+  // Dec 19 (evening)
+  { d: "2026-12-19", cat: "elections", h: "Vance is booed at Turning Point USA's annual conference",
+    p: "Hecklers repeatedly interrupted the vice president's speech Saturday in Phoenix, while his supporters answered with chants of \"USA.\" Vance called them \"a few ankle biters\" and invited one to join him onstage. The group's leader, Erika Kirk, endorsed him for president from the same stage a year ago. Vance has said he will decide next year whether to run in 2028.",
+    s: [["RTE","https://www.rte.ie/news/us/2026/1220/1603535-us-politics-jd-vance/"],["Yahoo News","https://www.yahoo.com/news/politics/articles/vice-president-jd-vance-booed-205845447.html"],["MS NOW","https://www.ms.now/news/jd-vance-americafest-speech"]] },
+  { d: "2026-12-19", cat: "world", h: "Israel's biggest protest yet against its new government turns violent",
+    p: "Thousands of supporters of former Prime Minister Benjamin Netanyahu rallied in Tel Aviv on Saturday night. Some lit fires and blocked a major highway, and dozens of police officers and protesters were hurt. Prime Minister Gadi Eisenkot, who took office this month, said people have the right to protest but violence will not be allowed. Netanyahu has called for nationwide protests to bring down the government.",
+    s: [["Korea Times (AP)","https://www.koreatimes.co.kr/world/20261220/israels-prime-minister-condemns-tel-aviv-protest-that-turned-violent"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/20/thousands-join-israels-biggest-protest-yet-against-new-government"]] },
+  { d: "2026-12-19", cat: "world", h: "The U.S. military kills four in its third boat strike in three days",
+    p: "U.S. Southern Command said it hit a boat Saturday in the Caribbean Sea and accused those aboard of trafficking drugs. A strike in the Caribbean on Thursday killed three people, and three others survived one in the Pacific on Friday. The AP counts at least 257 people killed since the strikes began in September 2025 and says the administration has offered little evidence for its claims.",
+    s: [["Anchorage Daily News (AP)","https://adn.com/nation-world/2026/12/20/us-kills-4-in-strike-on-alleged-drug-boat-in-caribbean-3-survive-earlier-pacific-attack"],["KFGO (Reuters)","https://kfgo.com/2026/12/19/us-strike-on-alleged-drug-boat-in-caribbean-kills-four/"],["CBS News","https://www.cbsnews.com/news/4-killed-u-s-strike-alleged-drug-boat-caribbean-pentagon/"]] },
+  { d: "2026-12-19", cat: "disaster", h: "Japan warns of a higher risk of a major earthquake this week",
+    p: "The weeklong advisory covers Hokkaido and six other prefectures after a strong quake off the northern coast Friday night, which caused no reported damage. Officials said the chance of a magnitude 8 or larger quake within a week rose from about 0.1% to about 1%. They said it is not a prediction or an order to evacuate.",
+    s: [["Taipei Times","https://www.taipeitimes.com/News/world/archives/2026/12/20/2003869798"],["Korea Times","https://www.koreatimes.co.kr/world/20261219/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido"]] },
+  { d: "2026-12-19", cat: "cleanser", h: "A South Carolina nonprofit hands out coats, hot meals and toys before Christmas",
+    p: "Neighbors Together held its yearly Coats and Kindness Celebration in North Charleston, giving families winter coats, turkeys, hot meals and toys for their kids. The group has done it for more than 10 years. \"This is how our world should be, is as one and not separate,\" said Star Quinn, who came to the event.",
+    s: [["ABC News 4 (WCIV)","https://abcnews4.com/news/local/neighbors-together-spreads-holiday-cheer-with-coats-meals-and-toys"]] },
   // Dec 19 (afternoon)
-  { d: "2026-12-19", cat: "congress", dev: true, bill: ["S 1353", "S 4668", "HR 11244"], h: "The Senate holds a rare Saturday session as Democrats slow down the Republican to-do list",
-    p: "Sen. Cory Booker is using floor time to delay a vote on Todd Butler, Trump's pick for a federal appeals court, and senators of both parties say that could keep the Senate working until Christmas. Still waiting are the FISA spy program extension, the college sports bill, the yearly defense bill and a package of 103 nominees. Sen. Rick Scott is also holding up a health care package. Republicans lose control of the Senate in January.",
-    s: [["The Hill","https://thehill.com/homenews/senate/6292743-booker-delays-butler-nomination/"],["The Hill (health package)","https://thehill.com/homenews/senate/6292742-senate-stalls-healthcare-package/"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/18/congress-planned-be-holiday-break-its-to-do-list-isnt-done/"],["WDBJ","https://www.wdbj7.com/2026/12/19/senate-expected-vote-college-sports-overhaul-this-weekend/"]] },
-  { d: "2026-12-19", cat: "iran", dev: true, h: "The Houthis threaten every Saudi port on the Red Sea",
+  { d: "2026-12-19", cat: "iran", h: "The Houthis threaten every Saudi port on the Red Sea",
     p: "Yemen's Iran-aligned Houthis told workers and shipping companies Saturday to leave Saudi Arabia's Red Sea ports, including Jeddah. The threat came after a Saudi-led coalition said it acted against three vessels at the Houthi-held port of Ras Isa, accusing them of smuggling supplies. Fighting between the two sides has grown since the Houthis took areas along Yemen's Red Sea coast in September.",
     s: [["U.S. News (Reuters)","https://www.usnews.com/news/world/articles/2026-12-19/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/19/iran-war-live-tehran-accuses-us-of-arming-dissidents-seizes-weapons"]] },
   { d: "2026-12-19", cat: "world", h: "France sends out 70,000 police as cost-of-living protests defy a ban",
@@ -2005,14 +2040,13 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress convenes, with Democrats in charge of both chambers",
-  p: "The 120th Congress is sworn in on Jan. 3. The House's first act is electing a speaker, and House Democrats, who won the majority in the midterms, have nominated Hakeem Jeffries. Democrats will also control the Senate. They have said they will try to repeal the SNAP food aid cuts in the 2025 tax law that the farm bill only delays.",
+  p: "The 120th Congress is sworn in on Jan. 3. The House's first act is electing a speaker, and House Democrats, who won the majority in the midterms, have nominated Hakeem Jeffries. Democrats will also control the Senate. They have said they will try to repeal the SNAP food aid cuts in the 2025 tax law that the farm bill only delays. The yearly defense bill, blocked in the Senate on Dec. 20, also carries over to them.",
   contact: "Contact Your Reps",
-  s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"]] };
+  s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] };
 
 const AHEAD = [
-  ["Coming days", "Senate votes on the FISA spy program and college sports bills", "The House passed a six-month renewal of Section 702 on Dec. 16 and a college sports overhaul on Dec. 15. Delays could push Senate votes toward Christmas.", "congress"],
   ["Mon, Dec 21", "House votes on five bills to limit chip exports", "The bills would tighten controls on advanced chips and chipmaking equipment after the Nvidia scandal. Each needs two-thirds to pass.", "congress"],
-  ["Coming days", "Trump decides on the farm bill, the ROTOR Act and the Chinese car ban", "Congress sent him the air safety bill on Dec. 16, the Chinese car ban on Dec. 17 and the farm bill on Dec. 18. A sponsor expects the car ban to be signed as soon as Monday.", "congress"],
+  ["Coming days", "Trump decides on a stack of year-end bills", "On his desk: the farm bill, the ROTOR Act air safety bill, the Chinese car ban, the college sports overhaul, the FISA spy program renewal and a health care package.", "congress"],
   ["Dec 22–24", "Christmas week storm", "Snow is forecast for the Plains and Midwest, severe storms for the South and heavy rain for the East Coast. Check with your airline before you travel.", "disaster"],
   ["Dec 24–Jan 8", "Holiday ceasefires in Ukraine", "Russia agreed to pause fighting Dec. 24 to 26 for Western Christmas, Dec. 31 to Jan. 2 for New Year's, and Jan. 6 to 8 for Orthodox Christmas, as long as Ukraine does the same.", "world"],
 ];
@@ -2260,6 +2294,16 @@ document.getElementById("races-notable").innerHTML = RACES_NOTABLE.map(r =>
 // votes: yes/no counts; seats = chamber size, so the gray slice is members not voting.
 const ROAD = ["Introduced", "In Committee", "On the Floor", "Passed a Chamber", "Passed Congress", "To President", "Became Law"];
 const BILLS = [
+  { num: "S 4784", title: "National Defense Authorization Act for Fiscal Year 2027", status: "Failed in Senate", kind: "failed", topic: "National Security", stage: 3,
+    act: { d: "2026-12-20", t: "Fell short in the Senate" },
+    what: "The Senate's defense policy bill, and its last try at passing one this year. A vote to take it up got 56 of the 60 votes it needed. Most Democrats want limits on money for the offensive war in Iran. The House rejected the final version worked out by both chambers, H.R. 11244, on Dec. 16, and a new bill would have to wait for the new Congress.",
+    votes: [{ ch: "Senate", y: 56, n: 42, seats: 100, note: "Fell short of the 60 needed to take it up, Dec. 20" }],
+    gov: "https://www.congress.gov/bill/119th-congress/senate-bill/4784", floor: "https://thefloorhq.com/bills/s4784-119" },
+  { num: "HR 11321", title: "Health Care Extenders and Improvement Act", status: "Passed Congress", topic: "Health", stage: 5,
+    act: { d: "2026-12-20", t: "Passed Congress" },
+    what: "Writes price transparency rules for hospitals and health plans into law, reverses a cut to Medicare doctor payments and extends several Medicare and Medicaid programs through 2027. The Senate passed it by voice vote Dec. 20, using another bill number, H.R. 2290, as the vehicle. It now goes to Trump.",
+    votes: [{ ch: "House", y: 358, n: 6, seats: 435, note: "Passed Dec. 14; the Senate passed it Dec. 20 by voice vote" }],
+    gov: "https://www.congress.gov/bill/119th-congress/house-bill/11321", floor: "https://thefloorhq.com/bills/hr11321-119" },
   { num: "HR 2347", title: "Bipartisan American Affordability and Jobs Act of 2026", status: "Signed into law", kind: "law", topic: "Economy & Jobs", stage: 7,
     act: { d: "2026-12-03", t: "Signed into law" },
     what: "Speeds up federal reviews and permits for energy, transmission and other big projects, makes data center developers pay for the new power they need, and sets a 150-day limit on lawsuits over environmental reviews. Trump signed it Dec. 3, and much of it takes effect right away.",
@@ -2280,19 +2324,19 @@ const BILLS = [
     what: "The air safety bill written after the January 2025 midair collision near Reagan National Airport that killed 67 people. The Senate amended it to carry the ROTOR Act. Most aircraft, including military training flights, must use ADS-B In, which shows pilots nearby planes, by late 2031, and it tightens rules on helicopter routes and FAA-military coordination. The House agreed to the Senate version Dec. 16, sending it to Trump.",
     votes: [{ ch: "House", y: 413, n: 9, seats: 435, note: "Approved the Senate's changes Dec. 16" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/7613", floor: "https://thefloorhq.com/bills/hr7613-119" },
-  { num: "S 4668", title: "Protect College Sports Act", status: "Passed House", topic: "Sports", stage: 4,
-    act: { d: "2026-12-15", t: "Passed the House" },
-    what: "Gives the NCAA an antitrust exemption so it can set and enforce national rules on athlete pay for name, image and likeness, transfers and sports spending. The Senate passed it in September. The House added changes, including limits on coach buyouts and a cap on international players, so it needs another Senate vote.",
-    votes: [{ ch: "House", y: 218, n: 205, seats: 435, note: "Passed with changes Dec. 15" }, { ch: "Senate", y: 77, n: 22, seats: 100, note: "Passed Sept. 28, before the House changes" }],
+  { num: "S 4668", title: "Protect College Sports Act", status: "Passed Congress", topic: "Sports", stage: 5,
+    act: { d: "2026-12-20", t: "Passed Congress" },
+    what: "Gives the NCAA an antitrust exemption so it can set and enforce national rules on athlete pay for name, image and likeness, transfers and sports spending. The Senate passed it in September. The House added changes, including limits on coach buyouts and a cap on international players, and the Senate agreed to them Dec. 20. It now goes to Trump, who backs it.",
+    votes: [{ ch: "Senate", y: 71, n: 27, seats: 100, note: "Approved the House changes Dec. 20" }, { ch: "House", y: 218, n: 205, seats: 435, note: "Passed with changes Dec. 15" }, { ch: "Senate", y: 77, n: 22, seats: 100, note: "Passed Sept. 28, before the House changes" }],
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/4668", floor: "https://thefloorhq.com/bills/s4668-119" },
-  { num: "S 1353", title: "FISA Section 702 extension (carried in S. 1353)", status: "Passed House", topic: "National Security", stage: 4,
-    act: { d: "2026-12-16", t: "Passed the House" },
-    what: "The House rewrote this small Senate bill to renew Section 702 of the Foreign Intelligence Surveillance Act through June 17, 2027. It adds minor changes but no warrant requirement for searching Americans' communications. Because the House changed it, it goes back to the Senate. The program lapsed in June.",
-    votes: [{ ch: "House", y: 333, n: 88, seats: 435, note: "Passed Dec. 16" }],
+  { num: "S 1353", title: "FISA Section 702 extension (carried in S. 1353)", status: "Passed Congress", topic: "National Security", stage: 5,
+    act: { d: "2026-12-20", t: "Passed Congress" },
+    what: "The House rewrote this small Senate bill to renew Section 702 of the Foreign Intelligence Surveillance Act through June 17, 2027. It adds minor changes but no warrant requirement for searching Americans' communications. The Senate agreed to the House version Dec. 20, sending it to Trump. The program lapsed in June.",
+    votes: [{ ch: "Senate", y: 73, n: 25, seats: 100, note: "Approved the House version Dec. 20" }, { ch: "House", y: 333, n: 88, seats: 435, note: "Passed Dec. 16" }],
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/1353", floor: "https://thefloorhq.com/bills/s1353-119" },
   { num: "HR 11244", title: "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027", status: "Failed in House", kind: "failed", topic: "National Security", stage: 3,
     act: { d: "2026-12-16", t: "Failed in the House" },
-    what: "The final $1.15 trillion defense policy bill worked out by both chambers, with troop pay raises and weapons purchases. Two procedural votes to bring it up failed, and on Dec. 16 a fast-track passage vote fell short of two-thirds. Democrats want limits on money for the offensive war in Iran. Congress has passed a defense bill 65 years in a row.",
+    what: "The final $1.15 trillion defense policy bill worked out by both chambers, with troop pay raises and weapons purchases. Two procedural votes to bring it up failed, and on Dec. 16 a fast-track passage vote fell short of two-thirds. Democrats want limits on money for the offensive war in Iran. On Dec. 20 the Senate also fell short on its own bill, S. 4784, ending a 65-year streak of passing one.",
     votes: [{ ch: "House", y: 205, n: 216, seats: 435, note: "Failed Dec. 16; needed two-thirds under a fast-track vote" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/11244", floor: "https://thefloorhq.com/bills/hr11244-119" },
   { num: "HR 11235", title: "Stop Insider Trading Act", status: "Passed House", topic: "Ethics", stage: 4,
