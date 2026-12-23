@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 22</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Wed, Dec 23</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,11 +675,52 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 23
+  { d: "2026-12-23", cat: "disaster", breaking: true, dev: true, h: "New Jersey declares an emergency as a huge storm hits on the busiest travel day",
+    p: "Gov. Mikie Sherrill's order starts at 10 p.m. Wednesday, ahead of heavy rain, strong wind and flooding on Christmas Eve. A tornado in Jasper County, Texas, killed one person Tuesday night and wrecked homes. A blizzard closed highways in Iowa, and more than 4,700 flights were delayed nationwide by early afternoon. New York Gov. Kathy Hochul asked people to travel Wednesday instead of Thursday if they can.",
+    s: [["ABC News","https://abcnews.com/US/holiday-christmas-forecast-snow-northeast-midwest-rain/story?id=139142805"],["NBC News","https://www.nbcnews.com/news/us-news/live-blog/live-updates-massive-winter-storm-christmas-travel-weather-rcna616126"],["KRMG (AP)","https://krmg.com/2026/12/23/blizzard-conditions-snarl-midwest-holiday-travel-while-a-texas-tornado-leaves-1-person-dead/"]] },
+  { d: "2026-12-23", cat: "congress", bill: ["HR 11270"], h: "Trump signs the first five-year farm bill since 2018",
+    p: "Trump signed it Wednesday at Mar-a-Lago. The law strengthens crop insurance and other support for farmers, allows year-round sales of E15 gasoline and delays for two years a rule making states share the cost of SNAP food aid. Trump also signed an order aimed at making states repay food aid that was paid out improperly because of negligence or fraud.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/23/trump-farm-bill.html"],["CBS News","https://www.cbsnews.com/news/trump-signs-farm-bill/"],["The Hill","https://thehill.com/homenews/administration/6300512-trump-farm-bill-executive-order-fraud/"]] },
+  { d: "2026-12-23", cat: "courts", dev: true, h: "A judge pauses the plan to deport thousands of Somali refugees",
+    p: "U.S. District Judge Myong Joun in Boston put the plan on hold Wednesday through Jan. 8. It would let the government deport more than 4,400 Somalis who came as refugees but don't have green cards. Secretary of State Marco Rubio called them a potential security threat on Friday. Refugee groups sued Tuesday, saying the plan denies people due process and equal protection.",
+    s: [["PBS (AP)","https://www.pbs.org/newshour/politics/federal-judge-halts-trump-administrations-plan-to-deport-thousands-of-somali-refugees"],["U.S. News (Reuters)","https://www.usnews.com/news/politics/articles/2026-12-23/us-judge-temporarily-blocks-trump-effort-to-deport-somali-refugees"],["MPR News","https://www.mprnews.org/story/2026/12/23/trump-administration-plan-to-deport-thousands-of-somali-refugees-halted-by-judge"]] },
+  { d: "2026-12-23", cat: "world", dev: true, h: "Russia pounds Ukrainian cities hours before a Christmas ceasefire",
+    p: "Missiles and drones killed at least 14 people across Ukraine, including a 6-year-old boy in Kyiv and a mother and her children in Zaporizhzhia. Hundreds of thousands of people in Kyiv woke up without power, and a drone hit the Red Cross office there. Ukraine also sent hundreds of drones toward Moscow. The first of three holiday ceasefires that Trump says he helped broker was due to start Wednesday at about 4 p.m. ET.",
+    s: [["TIME","https://time.com/article/2026/12/23/deadly-strikes-russia-ukraine-cease-fire"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire"],["Irish Examiner","https://www.irishexaminer.com/world/arid-41954026.html"]] },
+  { d: "2026-12-23", cat: "iran", dev: true, h: "Trump says he has \"no immediate plan\" for new strikes on Iran",
+    p: "He spoke after his first meeting with Israel's new prime minister, Gadi Eisenkot, at Mar-a-Lago on Tuesday. Trump said Iran is \"doing very poorly\" and that new action isn't needed right now. Former Prime Minister Benjamin Netanyahu had urged both men to strike again. On Wednesday, Iran said at least four more oil tankers hit mines and caught fire in the Strait of Hormuz.",
+    s: [["NPR (AP)","https://www.npr.org/2026/12/23/nx-s1-6089887/trump-eisenkot"],["Al Jazeera","https://www.aljazeera.com/news/liveblog/2026/12/23/iran-war-live-irgc-says-four-iranians-killed-in-iraq-attack-vows-response"],["Times of Israel","https://www.timesofisrael.com/liveblog-december-22-2026/"]] },
+  { d: "2026-12-23", cat: "economy", h: "Underlying inflation hits a three-year high",
+    p: "Prices rose 3.8% in November from a year earlier, by the Federal Reserve's preferred measure. Without food and energy, they rose 3.4%, the most in three years. That adds pressure on the Fed to keep raising interest rates in 2027. The economy grew at a strong 4.3% annual rate from July through September.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/23/pce-inflation-november.html"],["Fox Business","https://www.foxbusiness.com/economy/november-2026-pce-inflation-report"]] },
+  { d: "2026-12-23", cat: "world", dev: true, h: "A warehouse under construction collapses in South Texas, killing three",
+    p: "The building came down shortly before 11 a.m. Wednesday north of Laredo. Two other people were taken to hospitals. Laredo's mayor declared an emergency to bring in search and rescue teams. Officials don't yet know the cause.",
+    s: [["NBC News","https://www.nbcnews.com/news/us-news/three-dead-two-injured-texas-warehouse-collapse-rcna616203"],["KGNS","https://www.kgns.tv/2026/12/23/3-dead-2-hurt-after-warehouse-under-construction-collapses-north-laredo/"]] },
+  { d: "2026-12-23", cat: "world", h: "Catherine Pollard will be the first woman to lead the United Nations",
+    p: "The General Assembly appointed the Guyanese diplomat Wednesday as caretaker secretary-general from Jan. 1 to Feb. 28. António Guterres steps down Dec. 31, and the Security Council failed in 11 votes to agree on a permanent replacement. Pollard, who joined the UN in 1989, can't be considered for the permanent job.",
+    s: [["Arab News","https://www.arabnews.com/world/catherine-pollard-sworn-in-as-un-interim-leader-3017574"],["Washington Post","https://www.washingtonpost.com/world/2026/12/23/un-caretaker-secretary-general-pollard-guterres/9a5dccfc-ff05-11f1-80de-af242cb53285_story.html"],["UN News","https://news.un.org/en/story/2026/12/1169065"]] },
+  // Dec 22 (evening)
+  { d: "2026-12-22", cat: "cleanser", h: "Charlie the sea turtle can see again and swims home off Key West",
+    p: "The green sea turtle was found floating in June, unable to dive, with tumors blocking his eyes. After several surgeries at the Turtle Hospital in Marathon, Florida, he got his sight back. Children cheered as he returned to the ocean, and the hospital's manager called it the best Christmas gift her team could ask for.",
+    s: [["WSVN 7News","https://wsvn.com/news/local/florida/green-sea-turtle-released-key-west/"]] },
+  { d: "2026-12-22", cat: "world", h: "Clint Eastwood, star of \"Dirty Harry\" and director of \"Unforgiven,\" dies at 96",
+    p: "His family's spokesperson said Tuesday that he died of natural causes at his ranch in Carmel, California. He became famous in 1960s Westerns such as \"The Good, the Bad and the Ugly.\" He later won Oscars for directing and producing \"Unforgiven\" and \"Million Dollar Baby.\"",
+    s: [["CBS News","https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"],["ABC7","https://abc7.com/story/clint-eastwood-oscar-winning-actor-director-dies-96/20189344/"],["Variety","https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/"]] },
+  { d: "2026-12-22", cat: "world", dev: true, h: "The U.S. steps up planning for possible strikes on Cuba",
+    p: "The New York Times reported Tuesday that officials are weighing military or covert action, possibly including attacks on Cuba's drones. Trump has not made a final decision, officials said. Hundreds of Marines and Special Operations troops are being sent to Guantanamo Bay, and surveillance flights near the island have increased. ABC News reported last week that Pentagon leaders met to update plans for a possible operation.",
+    s: [["Philadelphia Inquirer (New York Times)","https://www.inquirer.com/news/nation-world/us-military-plan-strike-cuba-raid-castro-drones-troops-guantanamo-20261222.html"],["ABC News","https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930"],["Semafor","https://www.semafor.com/article/12/23/2026/us-appears-to-ramp-up-planning-for-military-strikes-on-cuba"]] },
+  { d: "2026-12-22", cat: "elections", dev: true, h: "A Georgia judge throws out a Democrat's state House win",
+    p: "Judge Robert Reeves ruled Tuesday that David Dillie wasn't eligible to run in a Savannah-area district because he voted in Nevada's primary in June. Dillie denies casting that ballot and is appealing to the Georgia Supreme Court. The ruling gives the seat back to Republican Rep. Bill Hitchens and cuts Democrats' new majority to 91-89. A second challenge, to a race decided by 35 votes, could leave the House tied.",
+    s: [["NBC News","https://www.nbcnews.com/politics/2026-election/georgia-judge-overturns-democrats-state-house-victory-narrow-majority-rcna615985"],["WSB-TV","https://www.wsbtv.com/news/local/georgia-democrats-fight-stop-candidates-loss-after-judge-overturns-election-win/MZ3JA7RC5ZG27FV6BHAVG3LE2Q/"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/22/georgia-house-election-overturned-david-dillie/f6dea274-fe26-11f1-80de-af242cb53285_story.html"]] },
+  { d: "2026-12-22", cat: "economy", h: "SpaceX catches both halves of its Starship rocket for the first time",
+    p: "The launch tower's mechanical arms caught the upper stage in South Texas on Tuesday, after more than 22 hours in orbit. They had caught the booster Monday. No orbital rocket had ever been recovered whole. Elon Musk said both parts will fly again.",
+    s: [["ABC News","https://abcnews.com/US/spacex-completes-historic-double-catch/story?id=139128890"],["Houston Public Media","https://www.houstonpublicmedia.org/articles/news/nasa/space/2026/12/23/569766/spacex-catches-both-stages-of-starship-rocket-in-south-texas/"]] },
   // Dec 22
-  { d: "2026-12-22", cat: "iran", dev: true, h: "Iran vows \"painful revenge\" after a U.S. strike in Iraq kills three Iranians",
+  { d: "2026-12-22", cat: "iran", h: "Iran vows \"painful revenge\" after a U.S. strike in Iraq kills three Iranians",
     p: "A drone strike hit a vehicle on a highway in southern Iraq early Monday, killing three Iranians and a senior commander of Kataib Hezbollah, an Iran-backed militia. A U.S. official told NBC News the U.S. carried it out, but Central Command declined to comment. Iraq's prime minister condemned the attack. Iran's security chief, Mohsen Rezaei, promised revenge Tuesday for what he called \"hasty assassinations.\"",
     s: [["CBS News","https://www.cbsnews.com/news/iran-iraq-tehran-security-chief-painful-revenge-hasty-assassinations/"],["NBC News","https://www.nbcnews.com/world/middle-east/us-strikes-vehicle-iraq-killing-multiple-iranians-us-official-says-rcna615886"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi"]] },
-  { d: "2026-12-22", cat: "disaster", dev: true, h: "Severe storms threaten 31 million people as the Christmas travel rush peaks",
+  { d: "2026-12-22", cat: "disaster", h: "Severe storms threaten 31 million people as the Christmas travel rush peaks",
     p: "Forecasters warned Tuesday of severe storms and possible tornadoes across the central Plains and South. Texas, Oklahoma, Arkansas and Louisiana face the threat first, and Alabama's comes Tuesday night into Wednesday. Almost 200,000 customers were still without power early Tuesday after the snowstorm in the Northwest, mostly in Washington state. About 49,000 flights are scheduled, so check with your airline before you go.",
     s: [["NBC News","https://www.nbcnews.com/weather/winter-weather/christmas-travel-snow-ice-power-cuts-weather-storms-rcna615932"],["Weather.com","https://weather.com/2026/12/22/travel/christmas-travel-forecast-storm"],["CBS News","https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/"]] },
   { d: "2026-12-22", cat: "whitehouse", dev: true, h: "Democrats vow to stop the sale of the Red Cross headquarters to Trump's library foundation",
@@ -688,7 +729,7 @@ const EVENTS = [
   { d: "2026-12-22", cat: "economy", h: "Consumer confidence drops sharply just before Christmas",
     p: "The Conference Board's index fell 10.2 points in December to 92.2, a bigger drop than economists expected. The group pointed to stock market losses, signals of higher interest rates, stubborn inflation and worries about jobs. Falling gas prices helped a little.",
     s: [["Conference Board","https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html"],["FX Empire","https://www.fxempire.com/forecasts/article/us-consumer-confidence-falls-to-92-2-as-job-market-concerns-grow-1654424"]] },
-  { d: "2026-12-22", cat: "world", dev: true, h: "U.S. forces train near Cuba, including practice at seizing ships",
+  { d: "2026-12-22", cat: "world", h: "U.S. forces train near Cuba, including practice at seizing ships",
     p: "U.S. military sources told CBS News that \"training events\" are under way near Guantanamo Bay. Hundreds of troops, including Marines and Special Operations forces, are in and around Cuba. Southern Command described the movements as routine. Incoming White House press secretary Mike Waltz said any next step is Trump's choice and did not say military action was close.",
     s: [["CBS News","https://www.cbsnews.com/news/united-states-cuba-military-activity-havana/"],["The Week","https://theweek.in/news/world/2026/12/22/is-cuba-invasion-imminent-us-military-launches-drills-near-guantanamo-bay.html"]] },
   { d: "2026-12-22", cat: "world", h: "Kim Jong Un says North Korea will expand its nuclear forces",
@@ -2145,12 +2186,11 @@ const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress con
   s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] };
 
 const AHEAD = [
-  ["Tue, Dec 22", "Trump meets Israel's new prime minister", "Gadi Eisenkot visits Mar-a-Lago at 5 p.m. ET for their first meeting, closed to the press. He says Iran will be the main topic, and Gaza is also on the agenda.", "world"],
-  ["Tue, Dec 22", "SpaceX tries to catch Starship", "The booster was caught Monday. The ship's turn is around 2:45 p.m. ET. If the ship is caught too, it would be the first time the whole rocket is recovered.", "economy"],
-  ["Wed, Dec 23", "New growth and inflation numbers", "The government releases its last estimate of third-quarter economic growth and November's PCE inflation report, the Federal Reserve's preferred measure, at 8:30 a.m. ET.", "economy"],
-  ["Coming days", "Trump decides on a stack of year-end bills", "On his desk: the AI chip export limits, the prediction market betting ban, the farm bill, the ROTOR Act air safety bill, the Chinese car ban, the college sports overhaul, the FISA spy program renewal and a health care package.", "congress"],
-  ["Dec 22–24", "Christmas week storm", "After hitting the Northwest, the weather threat moves east: severe storms in the South, snow in the Plains and Midwest, and rain and wind on the East Coast. Check with your airline before you travel.", "disaster"],
+  ["Coming days", "Trump decides on a stack of year-end bills", "On his desk: the AI chip export limits, the prediction market betting ban, the ROTOR Act air safety bill, the Chinese car ban, the college sports overhaul, the FISA spy program renewal and a health care package. Asked Tuesday if he will sign the chip bill, he said \"we'll see.\"", "congress"],
+  ["Thu, Dec 24", "Christmas Eve storm in the Northeast", "Heavy rain, strong wind and flooding are forecast from New Jersey to Maine. New Jersey is under a state of emergency. Governors say to travel before or after Thursday if you can.", "disaster"],
   ["Dec 24–Jan 8", "Holiday ceasefires in Ukraine", "Russia agreed to pause fighting Dec. 24 to 26 for Western Christmas, Dec. 31 to Jan. 2 for New Year's, and Jan. 6 to 8 for Orthodox Christmas, as long as Ukraine does the same.", "world"],
+  ["Fri, Jan 1", "The UN gets its first woman leader", "Catherine Pollard becomes caretaker secretary-general through Feb. 28 while countries keep trying to agree on a permanent one.", "world"],
+  ["Fri, Jan 8", "Pause on deporting Somali refugees ends", "A Boston judge's hold on the plan runs through this day unless the court changes it.", "courts"],
 ];
 
 const dayN = d => Math.round((Date.parse(d) - Date.parse(ELECTION)) / 864e5);
@@ -2502,9 +2542,9 @@ const BILLS = [
     what: "The House's own version of this year's defense policy bill. The final version worked out with the Senate, H.R. 11244, failed in the House Dec. 16.",
     votes: [{ ch: "House", y: 216, n: 212, seats: 435, note: "Passed July 22" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/8800", floor: "https://thefloorhq.com/bills/hr8800-119" },
-  { num: "HR 11270", title: "Farm, Food, and National Security Act of 2026", status: "Passed Congress", topic: "Economy & Jobs", stage: 5,
-    act: { d: "2026-12-18", t: "Passed Congress" },
-    what: "The bipartisan five-year farm bill worked out by both chambers' agriculture committees, the first since 2018. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. The House passed it Dec. 11, and the Senate voted 83-6 on Dec. 14 to take it up and 92-7 on Dec. 17 to end debate. The Senate passed it Dec. 18, and it now goes to Trump.",
+  { num: "HR 11270", title: "Farm, Food, and National Security Act of 2026", status: "Signed into law", kind: "law", topic: "Economy & Jobs", stage: 7,
+    act: { d: "2026-12-23", t: "Signed into law" },
+    what: "The bipartisan five-year farm bill worked out by both chambers' agriculture committees, the first since 2018. It renews farm and nutrition programs, delays planned cuts to SNAP food aid funding for two years and allows year-round E15 gasoline sales. The House passed it Dec. 11, and the Senate voted 83-6 on Dec. 14 to take it up and 92-7 on Dec. 17 to end debate. The Senate passed it Dec. 18, and Trump signed it Dec. 23.",
     votes: [{ ch: "House", y: 376, n: 43, seats: 435, note: "Passed Dec. 11" }, { ch: "Senate", y: 88, n: 9, seats: 100, note: "Passed Dec. 18" }],
     gov: "https://www.congress.gov/bill/119th-congress/house-bill/11270", floor: "https://thefloorhq.com/bills/hr11270-119" },
   { num: "HR 7567", title: "Farm, Food, and National Security Act of 2026", status: "Passed House", topic: "Economy & Jobs", stage: 4,
