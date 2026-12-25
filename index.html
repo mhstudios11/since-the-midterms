@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Thu, Dec 24</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Fri, Dec 25</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,14 +675,55 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 25
+  { d: "2026-12-25", cat: "disaster", dev: true, h: "Nearly 240,000 customers wake up on Christmas without power after the storm",
+    p: "Most were in the Northeast early Friday, including more than 123,000 in Maine. Central Park got 3.03 inches of rain on Thursday, New York City's wettest Christmas Eve on record. Airlines canceled more than 780 U.S. flights Thursday and delayed nearly 8,000. Rivers from New Jersey to Maine were still under flood warnings Friday.",
+    s: [["CBS News (AP)","https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/"],["BBC","https://www.bbc.co.uk/news/articles/ck055pjm7gyno"],["Fox Weather","https://www.foxweather.com/weather-news/deadly-christmas-week-storm-targets-35-states-snow-severe-storms-tornado-flooding"]] },
+  { d: "2026-12-25", cat: "world", dev: true, h: "Finland says it shot down a Russian cruise missile",
+    p: "President Alexander Stubb said Friday that the object downed Wednesday was \"highly likely\" a Russian Kh-101 cruise missile that probably carried explosives. He said there is no reason so far to believe Russia targeted Finland on purpose, and that the country faces no direct military threat. Finland is a NATO member and shares a long border with Russia.",
+    s: [["CNN","https://www.cnn.com/2026/12/25/world/russian-missile-carrying-explosives-shot-down-intl"],["CBS News","https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/"],["ABC News (AP)","https://abcnews.com/International/wireStory/finnish-president-downed-object-russian-cruise-missile-139178340"]] },
+  { d: "2026-12-25", cat: "world", dev: true, h: "The Christmas truce in Ukraine holds, but Russia resists extending it",
+    p: "Neither side reported major strikes, though each accused the other of violations. Ukraine and its European allies asked for the pause to run without a break through Jan. 8. The Kremlin said it had not discussed an extension. The truce was due to end at about 4 p.m. ET Friday, with two more short ones planned for New Year's and Orthodox Christmas.",
+    s: [["BBC","https://www.bbc.co.uk/news/articles/c6eww2r589vzo"],["NBC News","https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385"]] },
+  { d: "2026-12-25", cat: "world", h: "Pope Leo's Christmas message warns about AI and war",
+    p: "Speaking from St. Peter's Basilica, the first American pope said this age of fast technological change \"demands an awakening of our consciences.\" He spoke of children suffering in Ukraine and Gaza and people going hungry in Sudan, and criticized violations of international law in conflicts around the world.",
+    s: [["CNN","https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl"],["NPR","https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message"],["CBS News","https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai/"]] },
+  { d: "2026-12-25", cat: "cleanser", h: "A baby pygmy hippo arrives at a Virginia zoo just before Christmas",
+    p: "The 13-pound calf was born Monday at the Metro Richmond Zoo. He is the first son for Iris and Corwin, and the little brother of Poppy, the pygmy hippo who became an internet star after her birth in 2024. He doesn't have a name yet. Fewer than 2,500 adult pygmy hippos are left in the wild, so every birth helps.",
+    s: [["NBC News","https://www.nbcnews.com/news/us-news/baby-pygmy-hippo-born-metro-richmond-zoo-poppy-sibling-rcna616372"],["CBS News","https://www.cbsnews.com/video/adorable-pygmy-hippo-born-just-days-before-christmas-at-virginia-zoo/"]] },
+  // Dec 24 (evening)
+  { d: "2026-12-24", cat: "whitehouse", bill: ["S 6088"], dev: true, h: "Trump says he will sign the AI chip export limits",
+    p: "\"I'll sign it,\" he told reporters at Mar-a-Lago on Thursday, after days of hinting at a veto. He added that many of the details are \"up to the president.\" He did not say when he would sign. China's Commerce Ministry said the law would cause \"massive disruption and chaos\" in supply chains and promised countermeasures.",
+    s: [["CNN","https://www.cnn.com/2026/12/24/politics/trump-chip-bill"],["CBS News","https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"],["BBC","https://www.bbc.co.uk/news/articles/c9x22ny8pjpno"]] },
+  { d: "2026-12-24", cat: "world", dev: true, h: "Trump calls Cuba a \"failed nation\" and won't rule out regime change",
+    p: "Asked Thursday whether regime change is his goal, Trump said, \"We'll see what happens with Cuba.\" He also said Secretary of State Marco Rubio has been speaking to Cuba \"a lot.\" Cuba's ambassador to the United Nations told CBS News his country is prepared to face a U.S. military operation but wants talks on equal footing.",
+    s: [["CBS News","https://www.cbsnews.com/news/cuba-ready-to-face-any-military-threat-from-us-ambasador-says/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation"]] },
+  { d: "2026-12-24", cat: "courts", dev: true, h: "A judge orders ICE to show where it is holding thousands of detainees",
+    p: "In September, ICE stopped listing people with final deportation orders in its online locator, which families and lawyers use to find them. U.S. District Judge Allison Burroughs in Massachusetts ordered the government Thursday to undo that change while a lawsuit continues.",
+    s: [["CNN","https://www.cnn.com/2026/12/24/us/ice-detainee-locator-ruling"],["PBS","https://www.pbs.org/newshour/nation/judge-orders-ice-to-restore-detainee-locations-after-immigrants-vanished-from-online-tracker"],["ABC News","https://abcnews.com/US/administration-restore-names-ice-detainees-disappeared-database-judge/story?id=139172571"]] },
+  { d: "2026-12-24", cat: "courts", h: "A judge rules the Seattle airport jet bridge arrest violated a man's rights",
+    p: "U.S. District Judge Tiffany Cartwright said immigration agents wrongly detained Ricardo Larrondo Mendoza without a hearing. He and his daughter were arrested Nov. 21 while boarding a flight to a baptism in California, and video of it spread widely. Another ruling ordered his daughter's release earlier this week.",
+    s: [["CNN","https://www.cnn.com/2026/12/24/us/seattle-airport-ice-arrest-ruling"],["CBS News","https://www.cbsnews.com/news/judge-rules-ice-arrest-man-seattle-airport-violated-rights/"]] },
+  { d: "2026-12-24", cat: "whitehouse", dev: true, h: "The military will provide planes for deportations, the AP reports",
+    p: "The Associated Press reported Thursday that the Pentagon approved 800 flight hours through September 2027, according to a memo it obtained. The memo allows nine flights a week. A separate September memo allowed up to 5,000 National Guard troops to do administrative work at ICE facilities.",
+    s: [["PBS (AP)","https://www.pbs.org/newshour/nation/u-s-military-will-support-immigration-enforcement-with-planes-and-national-guard-troops-ap-reports"],["CBS News (AP)","https://www.cbsnews.com/news/pentagon-memos-us-military-planes-national-guard-deportation/"]] },
+  { d: "2026-12-24", cat: "world", dev: true, h: "Floods kill at least 115 people in Congo's capital",
+    p: "Officials said 81 of them died overnight Wednesday into Thursday in Kinshasa, and 12 people were still missing. Homes collapsed or were swept away along the rivers. Health officials warned that cholera could spread.",
+    s: [["BBC","https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o"],["France 24","https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa"],["U.S. News","https://www.usnews.com/news/world/articles/2026-12-24/at-least-115-people-killed-in-congo-during-days-of-flooding-in-the-capital-kinshasa"]] },
+  { d: "2026-12-24", cat: "world", dev: true, h: "A stuck hose stalls an urgent Christmas Eve spacewalk",
+    p: "NASA's Anil Menon and Canada's Joshua Kutryk went outside the International Space Station on Thursday to start replacing a failed cooling pump. One coolant line would not come loose, even with a crowbar. NASA says the crew is safe because a second cooling system is working. Another spacewalk is planned this weekend.",
+    s: [["CBS News","https://www.cbsnews.com/news/spacewalk-christmas-eve-space-station-repair/"],["CNN","https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair"],["BBC","https://www.bbc.co.uk/news/articles/c6999rjzyrnlo"]] },
+  { d: "2026-12-24", cat: "economy", h: "A Dutch court bans the sale of Meta's smart glasses",
+    p: "The Amsterdam court ruled Thursday that the glasses can record people without their knowledge and violate their privacy. It also barred Meta from training AI on recordings of people in the Netherlands. Meta said it will appeal. The European privacy law behind the case applies in dozens of countries.",
+    s: [["CNN","https://www.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl"],["PBS","https://www.pbs.org/newshour/world/dutch-court-orders-immediate-ban-on-sale-of-meta-glasses-in-the-netherlands-over-privacy-concerns"],["BBC","https://www.bbc.co.uk/news/articles/cqdrrd642v36o"]] },
   // Dec 24
-  { d: "2026-12-24", cat: "disaster", breaking: true, dev: true, h: "A Christmas Eve storm floods roads and knocks out power across the Northeast",
+  { d: "2026-12-24", cat: "disaster", breaking: true, h: "A Christmas Eve storm floods roads and knocks out power across the Northeast",
     p: "Heavy rain and winds near 50 mph brought down trees Thursday morning around New York, New Jersey and Connecticut. Tens of thousands of customers lost power, and some commuter trains were delayed or suspended. More than 250 flights were canceled nationwide by morning, after more than 10,000 were delayed Wednesday. Buffalo could get up to 2 feet of snow by Saturday. Never drive through a flooded road.",
     s: [["ABC7 New York","https://abc7ny.com/live-updates/christmas-eve-storm-nyc-flood-watch-heavy-rain-strong-winds/20187751/"],["NBC News","https://www.nbcnews.com/news/us-news/live-blog/live-updates-massive-winter-storm-christmas-travel-weather-rcna616126"],["Fox 29","https://www.fox29.com/news/christmas-eve-storm-brings-heavy-rain-50-mph-gusts-flooding-philly-nj-de"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/24/holiday-travellers-face-delays-as-storms-sweep-across-us"]] },
   { d: "2026-12-24", cat: "economy", h: "The U.S. and China extend their trade truce by six months",
     p: "The Trump administration announced the deal Wednesday, and China confirmed it Thursday. The truce was due to run out in January and now lasts until July 10. It keeps tariffs lower and eases limits on exports, including China's rare earth elements, which go into products from electric cars to missiles. The news came as a surprise, days after China threatened to retaliate over new AI chip limits passed by Congress.",
     s: [["WSIU (NPR)","https://www.wsiu.org/economy/2026-12-24/u-s-and-china-agree-to-extend-their-trade-truce-for-6-months-until-july"],["NBC News","https://www.nbcnews.com/business/economy/us-china-extend-trade-truce-6-months-surprise-announcement-rcna616200"],["Al Jazeera","https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"]] },
-  { d: "2026-12-24", cat: "world", dev: true, h: "A Christmas truce in Ukraine mostly holds as both sides claim violations",
+  { d: "2026-12-24", cat: "world", h: "A Christmas truce in Ukraine mostly holds as both sides claim violations",
     p: "Neither side reported long-range air attacks after the 48-hour truce began overnight. Ukraine's president, Volodymyr Zelenskyy, said most fronts were relatively calm but that Russian attacks near the front line had killed and wounded people. Russia accused Ukraine of 346 violations. Ukrainian officials said Russian strikes in the hours before the truce killed at least 23 people, more than first reported.",
     s: [["ABC News","https://abcnews.com/International/ukraine-russia-allege-christmas-ceasefire-violations-truce-begins/story?id=139166162"],["ClickOnDetroit (AP)","https://www.clickondetroit.com/news/world/2026/12/24/a-us-brokered-christmas-truce-begins-between-russia-and-ukraine/"]] },
   { d: "2026-12-24", cat: "world", dev: true, h: "A suicide bomber kills at least 27 people at a funeral in Pakistan",
@@ -695,10 +736,10 @@ const EVENTS = [
     p: "The national average fell to about $4.99 on Thursday, according to AAA. It peaked above $6.50 in September, driven up by the wars in Iran and Ukraine, and is still well above last year's price. Diesel powers most freight trucks, so it affects what it costs to ship almost everything.",
     s: [["NPR","https://www.npr.org/2026/12/24/nx-s1-6082839/diesel-price-below-5-dollars"],["Seattle Times (Bloomberg)","https://www.seattletimes.com/business/u-s-diesel-falls-below-5-a-gallon-for-first-time-since-july"]] },
   // Dec 23 (evening)
-  { d: "2026-12-23", cat: "whitehouse", bill: ["S 6088"], dev: true, h: "Trump hints he may veto the AI chip export limits",
+  { d: "2026-12-23", cat: "whitehouse", bill: ["S 6088"], h: "Trump hints he may veto the AI chip export limits",
     p: "He said the bill could set off a \"large-scale trade war, and worse\" with China and hurt chip companies, and he has not ruled out a veto. Congress passed it with no votes against it, and overriding a veto takes two-thirds of each chamber.",
     s: [["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-23/trump-signals-doubts-over-chip-curbs-as-china-weighs-retaliation"],["MS NOW","https://www.ms.now/news/trump-ai-chip-export-law-veto"],["TechSpot","https://www.techspot.com/news/115099-trump-pushes-back-against-chip-export-bill-china.html"]] },
-  { d: "2026-12-23", cat: "world", dev: true, h: "Finland shoots down a suspected drone or missile in its airspace",
+  { d: "2026-12-23", cat: "world", h: "Finland shoots down a suspected drone or missile in its airspace",
     p: "Fighter jets followed the object for more than half an hour after it entered from the east Wednesday, then fired over a thinly populated area in central Finland. Officials have not said whose it was. An air force commander said it was believed to be the first time Finland has opened fire on a hostile target inside its borders since World War II.",
     s: [["NBC News (AP)","https://www.nbcnews.com/world/europe/finnish-fighter-jets-shoot-suspected-drone-missile-countrys-airspace-rcna616188"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation"],["Bloomberg","https://www.bloomberg.com/news/articles/2026-12-23/finland-s-air-force-shoots-down-suspected-drone-in-its-airspace"]] },
   { d: "2026-12-23", cat: "health", h: "Kenya declares its Ebola outbreak over",
@@ -739,7 +780,7 @@ const EVENTS = [
   { d: "2026-12-22", cat: "world", h: "Clint Eastwood, star of \"Dirty Harry\" and director of \"Unforgiven,\" dies at 96",
     p: "His family's spokesperson said Tuesday that he died of natural causes at his ranch in Carmel, California. He became famous in 1960s Westerns such as \"The Good, the Bad and the Ugly.\" He later won Oscars for directing and producing \"Unforgiven\" and \"Million Dollar Baby.\"",
     s: [["CBS News","https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"],["ABC7","https://abc7.com/story/clint-eastwood-oscar-winning-actor-director-dies-96/20189344/"],["Variety","https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/"]] },
-  { d: "2026-12-22", cat: "world", dev: true, h: "The U.S. steps up planning for possible strikes on Cuba",
+  { d: "2026-12-22", cat: "world", h: "The U.S. steps up planning for possible strikes on Cuba",
     p: "The New York Times reported Tuesday that officials are weighing military or covert action, possibly including attacks on Cuba's drones. Trump has not made a final decision, officials said. Hundreds of Marines and Special Operations troops are being sent to Guantanamo Bay, and surveillance flights near the island have increased. ABC News reported last week that Pentagon leaders met to update plans for a possible operation.",
     s: [["Philadelphia Inquirer (New York Times)","https://www.inquirer.com/news/nation-world/us-military-plan-strike-cuba-raid-castro-drones-troops-guantanamo-20261222.html"],["ABC News","https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930"],["Semafor","https://www.semafor.com/article/12/23/2026/us-appears-to-ramp-up-planning-for-military-strikes-on-cuba"]] },
   { d: "2026-12-22", cat: "elections", dev: true, h: "A Georgia judge throws out a Democrat's state House win",
@@ -2218,10 +2259,9 @@ const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress con
   s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] };
 
 const AHEAD = [
-  ["Coming days", "Trump decides on a stack of year-end bills", "On his desk: the AI chip export limits, the prediction market betting ban, the ROTOR Act air safety bill, the Chinese car ban, the college sports overhaul, the FISA spy program renewal and a health care package. He has not ruled out a veto of the chip bill.", "congress"],
-  ["Thu, Dec 24", "Christmas Eve storm in the Northeast", "Heavy rain, strong wind and flooding continue through the day from New Jersey to Maine, with more downpours in the evening around New York. New Jersey is under a state of emergency. Buffalo could get up to 2 feet of snow by Saturday.", "disaster"],
-  ["Dec 24–Jan 8", "Holiday ceasefires in Ukraine", "Russia agreed to pause fighting Dec. 24 to 26 for Western Christmas, Dec. 31 to Jan. 2 for New Year's, and Jan. 6 to 8 for Orthodox Christmas, as long as Ukraine does the same.", "world"],
+  ["Coming days", "Trump decides on a stack of year-end bills", "On his desk: the AI chip export limits, the prediction market betting ban, the ROTOR Act air safety bill, the Chinese car ban, the college sports overhaul, the FISA spy program renewal and a health care package. He said Dec. 24 that he will sign the chip bill.", "congress"],
   ["Mon, Dec 28", "Megaspeed due in a Singapore court", "The company accused of diverting Nvidia chips to China faces charges of handling criminal proceeds.", "economy"],
+  ["Dec 31–Jan 2", "New Year's ceasefire in Ukraine", "The second of three short truces the U.S. helped broker. The last is planned for Orthodox Christmas, Jan. 6 to 8. Ukraine wants one continuous pause, but Russia has resisted.", "world"],
   ["Fri, Jan 1", "The UN gets its first woman leader", "Catherine Pollard becomes caretaker secretary-general through Feb. 28 while countries keep trying to agree on a permanent one.", "world"],
   ["Fri, Jan 8", "Pause on deporting Somali refugees ends", "A Boston judge's hold on the plan runs through this day unless the court changes it.", "courts"],
 ];
@@ -2471,7 +2511,7 @@ const ROAD = ["Introduced", "In Committee", "On the Floor", "Passed a Chamber", 
 const BILLS = [
   { num: "S 6088", title: "Export Controls Modernization Act", status: "Passed Congress", topic: "National Security", stage: 5,
     act: { d: "2026-12-21", t: "Passed Congress" },
-    what: "Limits exports of the most advanced AI chips to China, Russia, Iran and North Korea, requires chips to have security features that can detect diversion, and blocks sales of chipmaking equipment to companies in those countries. It combines the AI Overwatch, MATCH and Chip Security acts, which were first part of the defense bill. The Senate approved it Dec. 20 without objection and the House followed Dec. 21. It now goes to Trump, who has raised doubts about it and has not ruled out a veto.",
+    what: "Limits exports of the most advanced AI chips to China, Russia, Iran and North Korea, requires chips to have security features that can detect diversion, and blocks sales of chipmaking equipment to companies in those countries. It combines the AI Overwatch, MATCH and Chip Security acts, which were first part of the defense bill. The Senate approved it Dec. 20 without objection and the House followed Dec. 21. It now goes to Trump, who raised doubts about it but said Dec. 24 that he will sign it.",
     votes: [{ ch: "House", y: 331, n: 0, seats: 435, note: "Passed Dec. 21; the Senate passed it Dec. 20 unanimously" }],
     gov: "https://www.congress.gov/bill/119th-congress/senate-bill/6088", floor: "https://thefloorhq.com/bills/s6088-119" },
   { num: "S 4035", title: "DEATH BETS Act", status: "Passed Congress", topic: "Economy & Jobs", stage: 5,
