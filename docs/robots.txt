@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sincethemidterms.org/sitemap.xml
