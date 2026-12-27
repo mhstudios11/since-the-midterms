@@ -535,7 +535,7 @@ footer .credit a:hover { text-decoration: underline; }
 </div>
 
 <div id="bills-panel" role="tabpanel" aria-labelledby="tab-bills" hidden>
-  <section class="wrap voice" aria-label="The Bills">
+  <section class="wrap voice" aria-label="Bills &amp; Votes">
     <div class="bill-head">
       <div class="chips bill-views" id="bill-views" role="group" aria-label="Which bills to show">
         <button class="chip" type="button" data-view="current" aria-pressed="true">Current <span class="n" id="n-current"></span></button>
@@ -548,7 +548,7 @@ footer .credit a:hover { text-decoration: underline; }
 </div>
 
 <div id="contact-panel" role="tabpanel" aria-labelledby="tab-contact" hidden>
-  <section class="wrap voice" aria-label="The Reps">
+  <section class="wrap voice" aria-label="Representatives">
     <div class="state-pick">
       <label for="state">Your state</label>
       <select id="state"><option value="">Choose a state</option></select>
@@ -3054,8 +3054,8 @@ const TABS = { "timeline": ["tab-timeline", "timeline-panel"], "bills": ["tab-bi
 const mast = document.getElementById("mast"), mastH = document.getElementById("mast-h"), mastLede = document.getElementById("mast-lede");
 const MAST = {
   "timeline": [mastH.innerHTML, mastLede.textContent],
-  "bills": ["The Bills", "Major bills before Congress, how far each one has gotten, and how each chamber voted."],
-  "reps": ["The Reps", "Your two senators and your House member answer to you. Their offices count calls and messages from people in their state or district, so start with them."],
+  "bills": ["Bills & Votes", "Major bills before Congress, how far each one has gotten, and how each chamber voted."],
+  "reps": ["Representatives", "Your two senators and your House member answer to you. Their offices count calls and messages from people in their state or district, so start with them."],
   "peoples-voice": ["Civic Pulse", "The collective spirit of everyday people speaking up, through petitions and polls."],
   "election-results": ["The Election Results", "Who won on November 3, 2026, and the seats that flipped."],
 };
