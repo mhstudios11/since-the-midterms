@@ -34,7 +34,7 @@
   --pill-ink: #43474f; --pill-gray: #eceff1; --pill-green: #e8f5e9; --pill-red: #ffebee; --pill-topic: #e8eaf6;
   --vote-bg: #f1f2f9; --road-todo: #d9def3; --road-halo: #cfd9f8;
   --ink-3: #757575; --nav-ink: #153794; --nav-bg: rgba(255, 255, 255, 0.8);
-  --navm-sel: #153794; --navm-sel-ink: #ffffff; --nav-line: rgba(20, 28, 43, 0.08);
+  --navm-sel: #153794; --navm-sel-ink: #ffffff; --nav-ico: #5171ca; --nav-ico-sel: #e1e9ff; --nav-line: rgba(20, 28, 43, 0.08);
 
   --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --f-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
@@ -51,7 +51,7 @@
     --c-iran: #f0b35c; --c-epstein: #d8d1c4; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
     --pill-ink: #dfe3ec; --pill-gray: #263042; --pill-green: #1d3a28; --pill-red: #47222a; --pill-topic: #262f52; --vote-bg: #1b2333; --road-todo: #2e3a55; --road-halo: #33427a;
     --ink-3: #8f99ab; --nav-ink: #b9c8ff; --nav-bg: rgba(21, 28, 40, 0.85);
-    --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-line: rgba(255, 255, 255, 0.08);
+    --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-ico: #8fa6f0; --nav-ico-sel: #24365f; --nav-line: rgba(255, 255, 255, 0.08);
     color-scheme: dark;
   }
 }
@@ -62,7 +62,7 @@
   --c-iran: #f0b35c; --c-epstein: #d8d1c4; --c-economy: #5cc6dd; --c-disaster: #a5afc0; --c-world: #f28dbb; --c-health: #a3d86b; --c-outages: #fb923c; --c-cleanser: #e3c15c; --seat-uncalled: #4a5568;
     --pill-ink: #dfe3ec; --pill-gray: #263042; --pill-green: #1d3a28; --pill-red: #47222a; --pill-topic: #262f52; --vote-bg: #1b2333; --road-todo: #2e3a55; --road-halo: #33427a;
     --ink-3: #8f99ab; --nav-ink: #b9c8ff; --nav-bg: rgba(21, 28, 40, 0.85);
-    --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-line: rgba(255, 255, 255, 0.08);
+    --navm-sel: #b9c8ff; --navm-sel-ink: #0e131c; --nav-ico: #8fa6f0; --nav-ico-sel: #24365f; --nav-line: rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
 
@@ -131,8 +131,8 @@ header.mast.sub .lede { max-width: 848px; font-size: 1rem; color: var(--ink-3); 
 .notable strong { font-weight: 700; }
 .notable p { margin: 2px 0 6px; color: var(--ink-2); font-size: 0.95rem; }
 
-/* Navigation (Figma 129:7197 "Navigation / Selected section", items 129:7186).
-   States: default, hover (accent at 9%), selected (accent), selected hover (accent at 88%). */
+/* Navigation (Figma 274:2883 "Navigation Update: 1227").
+   States: default, hover (accent at 9%), selected (--navm-sel), selected hover (88%). */
 .topnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); z-index: 20; display: flex; justify-content: center; margin-top: 40px; padding-inline: 12px; pointer-events: none; }
 .topnav-in {
   pointer-events: auto; display: flex; align-items: center; gap: 16px; max-width: 100%;
@@ -143,21 +143,21 @@ header.mast.sub .lede { max-width: 848px; font-size: 1rem; color: var(--ink-3); 
 .tabs { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  display: flex; align-items: center; height: 40px; padding: 8px 12px; border-radius: 8px; flex: none;
+  display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 8px 12px; border-radius: 8px; flex: none;
   font-family: var(--f-body); font-weight: 500; font-size: 1rem; line-height: 1.5; white-space: nowrap;
   color: var(--nav-ink); text-decoration: none;
 }
 .tab:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
-.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
-.tab[aria-selected="true"]:hover { background: color-mix(in srgb, var(--accent) 88%, transparent); }
-.tab .ico { display: none; }
-/* Phone icons (Figma 136:7534 "Mobile Nav - Update"), drawn in the text color through a mask. */
-.ico { width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / 16px 16px no-repeat; mask: var(--i) center / 16px 16px no-repeat; }
-.ico-news { --i: url("assets/newspaper-clipping.svg"); }
-.ico-bills { --i: url("assets/gavel.svg"); }
-.ico-reps { --i: url("assets/user-focus.svg"); }
-.ico-voice { --i: url("assets/hand-fist.svg"); }
-.ico-results { --i: url("assets/user-circle-check-nav.svg"); }
+.tab[aria-selected="true"] { background: var(--navm-sel); color: var(--navm-sel-ink); }
+.tab[aria-selected="true"]:hover { background: color-mix(in srgb, var(--navm-sel) 88%, transparent); }
+.tab .short { display: none; }
+/* Nav icons, a step lighter than the label, drawn through a mask. */
+.ico { width: 18px; height: 18px; flex: none; background: var(--nav-ico); -webkit-mask: var(--i) center / 18px 18px no-repeat; mask: var(--i) center / 18px 18px no-repeat; }
+.tab[aria-selected="true"] .ico { background: var(--nav-ico-sel); }
+.ico-news { --i: url("assets/newspaper-nav.svg"); }
+.ico-bills { --i: url("assets/gavel-nav.svg"); }
+.ico-reps { --i: url("assets/user-circle-check-nav.svg"); }
+.ico-voice { --i: url("assets/hand-fist-nav.svg"); }
 .card { background: var(--sheet); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
 /* Link to the companion Georgia site */
 .xlink { display: grid; gap: 4px; margin-top: 40px; padding: 20px 24px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
@@ -166,8 +166,13 @@ header.mast.sub .lede { max-width: 848px; font-size: 1rem; color: var(--ink-3); 
 .xlink-kicker { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-2); }
 .xlink strong { font-size: 1.15rem; color: var(--accent); }
 .xlink strong::after { content: " ↗"; }
+/* Links that stay on this site (the archive) point right instead of out. */
+.xlink.in strong::after { content: " →"; }
+.archive-link { margin: 0 0 32px; }
+.back { justify-self: start; font-weight: 600; color: var(--accent); text-decoration: none; }
+.back:hover { text-decoration: underline; }
 .xlink-text { color: var(--ink-2); font-size: 0.95rem; }
-.chamber { padding: 18px 20px 20px; display: grid; gap: 10px; }
+.chamber { padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; }
 .chamber h3 { font-family: var(--f-body); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; color: var(--ink-2); font-weight: 700; }
 .chamber .big { font-family: var(--f-display); font-size: 2rem; line-height: 1; }
 .chamber p { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
@@ -348,7 +353,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tip p { margin: 0; font-size: 1.125rem; line-height: 1.5; color: var(--ink-2); }
 .tip .callout { margin-top: auto; background: var(--vote-bg); border-radius: 8px; padding: 16px; font-size: 0.95rem; color: var(--ink); }
 .tip .callout b { font-weight: 600; }
-@media (max-width: 900px) { .tips { grid-template-columns: 1fr; gap: 20px; } }
+.tips:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .tips, .tips:not(:has(> :nth-child(3))) { grid-template-columns: 1fr; gap: 20px; } }
+/* Phones: compact seat cards, stacked, so the state picker stays on the first screen. */
+@media (max-width: 760px) {
+  #contact-panel .power { grid-template-columns: 1fr; gap: 12px; }
+  #contact-panel .chamber { padding: 16px 20px 20px; }
+  #contact-panel .seatbar { max-width: none; }
+  #contact-panel .chamber p { display: none; }
+}
 .reps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 32px; }
 .reps:empty { display: none; }
 /* Flex column so the button sits at the bottom when cards in a row differ in height. */
@@ -450,13 +463,13 @@ footer .credit a:hover { text-decoration: underline; }
   header.mast { padding-block: 32px 16px; gap: 20px; }
   .filters { padding-top: 32px; }
   footer { margin-top: 48px; }
-  /* Phones: the nav becomes a floating bar at the bottom with icons and short labels (Figma 136:7534). */
+  /* Phones: the nav becomes a floating bar at the bottom with icons and short labels (Figma 274:2829). */
   body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); }
   .topnav { position: fixed; top: auto; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; }
-  .topnav-in { padding: 12px; }
   .tabs { gap: 16px; overflow: visible; }
-  .tab { flex-direction: column; justify-content: center; gap: 4px; height: auto; min-width: 52px; padding: 6px 4px; font-size: 0.75rem; line-height: 1.2; }
-  .tab .ico { display: block; }
+  .tab { flex-direction: column; gap: 0; height: auto; width: 52px; padding: 6px 0; border-radius: 12px; font-size: 0.75rem; }
+  .tab .long { display: none; }
+  .tab .short { display: inline; }
   .tab:hover { background: none; }
   .tab:active { background: color-mix(in srgb, var(--accent) 9%, transparent); }
   .tab[aria-selected="true"], .tab[aria-selected="true"]:hover { background: var(--navm-sel); color: var(--navm-sel-ink); }
@@ -484,20 +497,15 @@ footer .credit a:hover { text-decoration: underline; }
   .label .dn, .label h2 { font-size: 2rem; }
   .notable li { grid-template-columns: 1fr; gap: 0.2rem; }
 }
-@media (max-width: 380px) {
-  .tabs { gap: 4px; }
-  .topnav-in { padding: 10px 8px; }
-}
 </style>
 
 <nav class="topnav" aria-label="Sections">
   <div class="topnav-in">
     <div class="tabs" role="tablist">
-      <a class="tab" role="tab" id="tab-timeline" href="#timeline" aria-controls="timeline-panel" aria-selected="true"><span class="ico ico-news"></span><span>News</span></a>
-      <a class="tab" role="tab" id="tab-bills" href="#bills" aria-controls="bills-panel" aria-selected="false"><span class="ico ico-bills"></span><span>Bills</span></a>
-      <a class="tab" role="tab" id="tab-contact" href="#reps" aria-controls="contact-panel" aria-selected="false"><span class="ico ico-reps"></span><span>Reps</span></a>
-      <a class="tab" role="tab" id="tab-voice" href="#peoples-voice" aria-controls="voice-panel" aria-selected="false"><span class="ico ico-voice"></span><span>Voices</span></a>
-      <a class="tab" role="tab" id="tab-results" href="#election-results" aria-controls="results-panel" aria-selected="false"><span class="ico ico-results"></span><span>Elections</span></a>
+      <a class="tab" role="tab" id="tab-timeline" href="#timeline" aria-controls="timeline-panel" aria-selected="true"><span class="ico ico-news"></span><span class="long">News Desk</span><span class="short">News</span></a>
+      <a class="tab" role="tab" id="tab-bills" href="#bills" aria-controls="bills-panel" aria-selected="false"><span class="ico ico-bills"></span><span class="long">Bills &amp; Votes</span><span class="short">Bills</span></a>
+      <a class="tab" role="tab" id="tab-contact" href="#reps" aria-controls="contact-panel" aria-selected="false"><span class="ico ico-reps"></span><span class="long">Representatives</span><span class="short">Reps</span></a>
+      <a class="tab" role="tab" id="tab-voice" href="#peoples-voice" aria-controls="voice-panel" aria-selected="false"><span class="ico ico-voice"></span><span class="long">Civic Pulse</span><span class="short">Pulse</span></a>
     </div>
   </div>
 </nav>
@@ -588,24 +596,25 @@ footer .credit a:hover { text-decoration: underline; }
 </div>
 
 <div id="voice-panel" role="tabpanel" aria-labelledby="tab-voice" hidden>
-  <section class="wrap voice" aria-label="The People’s Voice">
+  <section class="wrap voice" aria-label="Civic Pulse">
     <div class="stats" id="stats"></div>
     <div class="items" id="people-items"></div>
   </section>
 </div>
 
-<div id="results-panel" role="tabpanel" aria-labelledby="tab-results" hidden>
+<div id="results-panel" role="region" aria-label="Archive: 2026 election results" hidden>
   <section class="wrap voice" aria-label="The Election Results">
+    <a class="back" href="#timeline">← Back to News</a>
 
-    <div class="power" aria-label="Balance of power in the next Congress">
+    <div class="power" aria-label="Seats won in the 2026 midterms">
       <div class="card chamber">
-        <h3>Senate, next Congress</h3>
+        <h3>Senate result</h3>
         <div class="big">56 D · 44 R</div>
         <div class="seatbar" id="senatebar" aria-hidden="true"></div>
         <p>Every race is called. Mary Peltola's win in Alaska on Nov. 17 settled the last one.</p>
       </div>
       <div class="card chamber">
-        <h3>House, next Congress</h3>
+        <h3>House result</h3>
         <div class="big">260 D · 175 R</div>
         <div class="seatbar" aria-hidden="true"><span class="d" style="flex:260"></span><span class="r" style="flex:175"></span></div>
         <p>Every race is called. Louisiana's two runoffs on Dec. 12 settled the last ones.</p>
@@ -646,6 +655,11 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <footer>
+    <a class="card xlink in archive-link" id="archive-link" href="#election-results">
+      <span class="xlink-kicker">Archive</span>
+      <strong>2026 election results</strong>
+      <span class="xlink-text">Who won on November 3, and the seats that flipped.</span>
+    </a>
     <p id="voice-note" hidden>Petitions are self-selected, so they show how many people signed, not what most voters think. Speaker of the House is a House job: Chuck Schumer and Cory Booker are senators, and the fight over them is the Senate Democratic leader race. Petition links go to Change.org; this site isn't affiliated with any of them.</p>
     <p>Each item was checked against at least two news reports, and the links point to them. Facts still in dispute are described as reported, not settled. Seat counts follow NBC News and AP race calls: the Senate as of November 17, when the last race was called, and the House as of December 12, after the last runoffs.</p>
     <p>Not included: reports that haven't been confirmed, such as U.S. men's soccer coach Mauricio Pochettino's reported move to Manchester United.</p>
@@ -3008,16 +3022,16 @@ stateSel.addEventListener("change", () => say(""));
 // Contact buttons elsewhere open The Reps; if no state is chosen yet, offer the location lookup.
 document.addEventListener("click", e => { if (e.target.closest("a[data-locate]") && !stateSel.value) locateState(); });
 
-// Tabs: #timeline (default), #bills, #reps, #peoples-voice, #election-results
-const TABS = { "timeline": ["tab-timeline", "timeline-panel"], "bills": ["tab-bills", "bills-panel"], "reps": ["tab-contact", "contact-panel"], "peoples-voice": ["tab-voice", "voice-panel"], "election-results": ["tab-results", "results-panel"] };
+// Tabs: #timeline (default), #bills, #reps, #peoples-voice. #election-results is an archived page with no tab.
+const TABS = { "timeline": ["tab-timeline", "timeline-panel"], "bills": ["tab-bills", "bills-panel"], "reps": ["tab-contact", "contact-panel"], "peoples-voice": ["tab-voice", "voice-panel"], "election-results": [null, "results-panel"] };
 // The masthead heading and lede for each tab. The News keeps the day counter.
 const mast = document.getElementById("mast"), mastH = document.getElementById("mast-h"), mastLede = document.getElementById("mast-lede");
 const MAST = {
   "timeline": [mastH.innerHTML, mastLede.textContent],
   "bills": ["The Bills", "Major bills before Congress, how far each one has gotten, and how each chamber voted."],
   "reps": ["The Reps", "Your two senators and your House member answer to you. Their offices count calls and messages from people in their state or district, so start with them."],
-  "peoples-voice": ["The People’s Voice", "Petitions and polls on what voters want from the new Congress."],
-  "election-results": ["The Election Results", "Who won on November 3, the seats that flipped, and the balance of power in the next Congress."],
+  "peoples-voice": ["Civic Pulse", "The collective spirit of everyday people speaking up, through petitions and polls."],
+  "election-results": ["The Election Results", "Who won on November 3, 2026, and the seats that flipped."],
 };
 function showTab() {
   const want = location.hash.slice(1);
@@ -3027,11 +3041,14 @@ function showTab() {
   mastLede.textContent = MAST[key][1];
   for (const [k, [t, p]] of Object.entries(TABS)) {
     const on = k === key;
-    document.getElementById(t).setAttribute("aria-selected", String(on));
-    if (on) document.getElementById(t).scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (t) {
+      document.getElementById(t).setAttribute("aria-selected", String(on));
+      if (on) document.getElementById(t).scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
     document.getElementById(p).hidden = !on;
   }
   document.getElementById("voice-note").hidden = key !== "peoples-voice";
+  document.getElementById("archive-link").hidden = key === "election-results";
 }
 window.addEventListener("hashchange", () => { showTab(); window.scrollTo(0, 0); });
 showTab();
