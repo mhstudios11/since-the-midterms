@@ -506,7 +506,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sat, Dec 26</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Sun, Dec 27</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -675,14 +675,49 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 27
+  { d: "2026-12-27", cat: "world", dev: true, h: "The U.S. moves refueling planes to Florida as Trump weighs a strike on Cuba",
+    p: "More than a dozen Air Force refueling tankers landed in Florida on Friday and Saturday, according to flight-tracking data. The Pentagon called the movements routine. No strike has been ordered, and Trump says he will decide over the next couple of weeks. Hakeem Jeffries, the Democrats' pick for speaker, said the U.S. \"must NOT\" attack. Cuba has been holding air-raid drills, and President Miguel Díaz-Canel said there will be \"no surrender.\"",
+    s: [["NBC News","https://www.nbcnews.com/world/cuba/lawmakers-warn-trump-military-action-cuba-warship-planes-florida-rcna616569"],["Yahoo News","https://www.yahoo.com/news/politics/articles/us-military-buildup-near-cuba-195332459.html"],["Fox News","https://www.foxnews.com/world/cuba-braces-possible-us-military-strike-air-raid-drills-school-exercises"]] },
+  { d: "2026-12-27", cat: "disaster", dev: true, h: "The nor'easter closes in, and Sunday is the better day to travel",
+    p: "Flood alerts cover about 62 million people, including Washington, Philadelphia, New York and Boston. Rain reaches the Northeast on Sunday evening. Around New York, the worst is expected Monday morning, with gusts of 50 to 60 mph that could bring down trees and power lines. The ground is still soaked from Christmas Eve, so it won't take much rain to cause flooding. Check your flight before you leave.",
+    s: [["NBC News","https://www.nbcnews.com/weather/storms/post-christmas-travel-and-weather-rcna616486"],["ABC7 New York","https://abc7ny.com/live-updates/nyc-noreaster-live-updates-flood-watch-wind-rain/20197312"],["FOX Weather","https://www.foxweather.com/weather-news/super-el-nino-noreaster-rain-snow-bomb-cyclone-2026"]] },
+  { d: "2026-12-27", cat: "world", dev: true, h: "Hezbollah confirms Israel killed its military chief of staff",
+    p: "The group said Sunday that Bilal Abu Issa died in Saturday's strike south of Beirut, the closest to the city since the June ceasefire. It was also the first on a senior Hezbollah figure since Prime Minister Gadi Eisenkot took office in Israel on Dec. 10. Israel said he was leading efforts to rebuild the group's forces. Lebanon's president called the attack \"a dangerous escalation.\"",
+    s: [["ABC News","https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut"]] },
+  { d: "2026-12-27", cat: "iran", dev: true, h: "The militia threatening the U.S. Embassy in Baghdad tells its fighters to wait",
+    p: "Kataib Hezbollah, which is backed by Iran, told fighters early Sunday to hold off until its leader gives new orders, but to stay ready. The threat has not been withdrawn. Iraq still has its security forces on the highest alert, and on Sunday it named new heads for its navy and air defenses.",
+    s: [["Asharq Al-Awsat (dpa)","https://english.aawsat.com/arab-world/5357379-iraq%E2%80%99s-kataib-hezbollah-tells-fighters-hold-targeting-us-embassy-baghdad"],["Gulf News","https://gulfnews.com/world/mena/middle-east-conflict-iraq-on-alert-over-iran-backed-militia-threats-as-israel-targets-hezbollah-chief-in-lebanon-1.500797100"]] },
+  { d: "2026-12-27", cat: "world", h: "Israeli police arrest 100 people as a protest against the new government turns violent",
+    p: "Former Prime Minister Benjamin Netanyahu had called the Saturday night rally in Tel Aviv, the third in three weeks. Police said 31 officers were hurt and a police vehicle was set on fire. The main highway was blocked for seven hours. Prime Minister Gadi Eisenkot condemned the riots and \"attacks on the Arab population.\" Netanyahu said the fight should not be violent but repeated his unfounded claim that the government works with \"terror supporters.\"",
+    s: [["CBS News","https://www.cbsnews.com/news/tel-aviv-israel-protest-netanyahu-anti-government-eisenkot"],["KSL (AP)","https://www.ksl.com/article/51654798/israeli-protest-against-new-government-turns-violent-as-eisenkot-warns-against-incitement"]] },
+  { d: "2026-12-27", cat: "world", dev: true, h: "Serbia votes for president two weeks after deadly factory blasts",
+    p: "Radomir Saičić, a 65-year-old chemistry professor backed by the student protest movement, is favored to win Sunday. The movement already toppled the government of Aleksandar Vučić, whose party is boycotting the vote. The Dec. 12 explosions killed 20 people, and prosecutors have not announced a cause. The presidency is mostly ceremonial.",
+    s: [["ABC News (AP)","https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629"],["New Straits Times","https://www.nst.com.my/world/world/2026/12/1607327/serbia-votes-president-shadow-deadly-factory-blast"]] },
+  { d: "2026-12-27", cat: "world", dev: true, h: "Astronauts head back outside to fix the space station's cooling system",
+    p: "NASA's Anil Menon and Canada's Joshua Kutryk began their second spacewalk at 7:14 a.m. ET Sunday. They are trying to free the clamp that stopped them on Christmas Eve, take out the failed pump and put in a spare if there is time. A second cooling system is keeping the station stable. NASA will add a third spacewalk if they need it.",
+    s: [["NASA","https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/"],["Space.com","https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"]] },
+  // Dec 26 (added Dec 27)
+  { d: "2026-12-26", cat: "whitehouse", dev: true, h: "The Justice Department wants a new judge in the fight over Trump's Washington projects",
+    p: "In a filing Saturday, it accused the city of \"judge-shopping\" by linking its lawsuit to a case already before U.S. District Judge Ana Reyes, who blocked work on Trump's East Potomac golf course plan. The city wants to stop a Dec. 31 vote on the golf course, the Tidal Basin and a promenade at the Lincoln Memorial. The judge has not yet ruled on that request.",
+    s: [["WTOP","https://wtop.com/us-politics/2026/12/justice-department-accuses-dc-of-judge-shopping-in-fight-over-trumps-capital-projects"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/26/doj-asks-new-judge-legal-dispute-with-dc-over-trumps-projects/"]] },
+  { d: "2026-12-26", cat: "courts", dev: true, h: "Police chief says video exists of the shooting of Katie Timmerman",
+    p: "The chief in Burns, Oregon, said Saturday that there is \"video evidence\" of the Dec. 15 shooting and that the officer is on leave. He did not say what it shows or when it might be released. Timmerman, 26, was driving home to Utah for Christmas when she was killed. Her family has hired a lawyer. The chief also asked people to stop sending death threats to residents.",
+    s: [["OPB","https://www.opb.org/article/2026/12/26/burns-police-officer-on-leave-after-fatal-shooting-police-chief-says-video-of-incident-exists/"],["KPTV","https://www.kptv.com/2026/12/26/burns-chief-video-exists-shooting-katie-timmerman/"]] },
+  { d: "2026-12-26", cat: "disaster", dev: true, h: "A landslide closes part of the Pacific Coast Highway with no reopening date",
+    p: "The slide came down late on Christmas Eve near Malibu, by the line between Los Angeles and Ventura counties. About six miles of the road are closed in both directions. No one was hurt. Rocks were still falling Saturday, so crews can't start clearing it, and more rain is on the way.",
+    s: [["ABC7 Los Angeles","https://abc7.com/post/pacific-coast-highway-remains-closed-la-ventura-county-line-falling-rocks-prevent-landslide-cleanup-malibu/20197851/"],["FOX Weather","https://www.foxweather.com/weather-news/landslide-shuts-down-pacific-coast-highway-storm-california"]] },
+  { d: "2026-12-26", cat: "cleanser", h: "Gray whales are passing Oregon, and volunteers will help you spot one",
+    p: "Whale Watch Week runs Sunday through Thursday at 15 spots along the Oregon coast. The whales are swimming south to Mexico, where they have their calves. Volunteers have helped visitors find them since 1978, and last year they counted about 506. The advice: dress warm, bring binoculars, find a high spot and be patient.",
+    s: [["OPB (KLCC)","https://www.opb.org/article/2026/12/26/winter-whale-watch-week-2026/"]] },
   // Dec 26 (evening)
-  { d: "2026-12-26", cat: "disaster", dev: true, h: "A nor'easter threatens the trip home for millions after Christmas",
-    p: "About 62 million people from the Carolinas to Maine are under flood alerts. The storm is expected to strengthen fast off the East Coast on Sunday night, with the worst through Monday: 1 to 3 inches of rain in many places, strong winds, and 6 to 16 inches of snow in some mountains. More than 4,500 flights were delayed and 828 canceled by 2 p.m. Saturday. About 123,000 customers were still without power that morning, nearly half of them in Washington state.",
+  { d: "2026-12-26", cat: "disaster", h: "A nor'easter threatens the trip home for millions after Christmas",
+    p: "About 62 million people from the Carolinas to Maine are under flood alerts. The storm is expected to strengthen fast off the East Coast on Sunday night, with the worst through Monday: 1 to 3 inches of rain in many places, strong winds, and 6 to 16 inches of snow in some mountains. By Saturday night, more than 8,000 flights were delayed and more than 400 canceled, and about 54,000 customers were still without power.",
     s: [["NBC News","https://www.nbcnews.com/weather/storms/post-christmas-travel-and-weather-rcna616486"],["Washington Post","https://www.washingtonpost.com/weather/2026/12/26/developing-noreaster-could-soon-slam-east/"],["AOL","https://www.aol.com/articles/flood-threat-returns-nor-easter-125000000.html"]] },
-  { d: "2026-12-26", cat: "world", dev: true, h: "Lawmakers in both parties warn Trump against attacking Cuba",
+  { d: "2026-12-26", cat: "world", h: "Lawmakers in both parties warn Trump against attacking Cuba",
     p: "Sen. Bill Cassidy, a Louisiana Republican, said there has been \"zero effort\" to show that Cuba is a serious threat. Rep. Jim Himes, who will chair the House Intelligence Committee, said an attack would be \"blatantly illegal.\" Mike Waltz, the incoming White House press secretary, said Saturday that Cuba's government is \"shaky\" and \"losing its footing.\" The U.S. military says its ships and troops near Guantanamo Bay are there for training.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/26/us-lawmakers-increasingly-warn-trump-against-taking-military-action-in-cuba"],["BBC","https://www.bbc.com/news/articles/cmn44xd9ndxzo"],["NBC News","https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469"]] },
-  { d: "2026-12-26", cat: "world", dev: true, h: "Israel strikes near Beirut for the first time in months",
+  { d: "2026-12-26", cat: "world", h: "Israel strikes near Beirut for the first time in months",
     p: "Israel said Saturday that it targeted a senior member of Hezbollah's military wing southeast of the city. Lebanese state media said an apartment building was hit. It was not immediately clear if anyone was killed. A ceasefire has been in place since June. The same day, Hezbollah supporters again blocked roads to Beirut's airport in a standoff over the government's effort to disarm the group.",
     s: [["NBC News","https://www.nbcnews.com/world/middle-east/idf-targets-hezbollah-official-rcna616520"],["Washington Times (AP)","https://www.washingtontimes.com/news/2026/dec/26/israel-says-targets-hezbollah-official-first-strike-near-lebanese/"],["BBC","https://www.bbc.com/news/articles/c6y44ped40gzo"]] },
   { d: "2026-12-26", cat: "world", dev: true, h: "A second crowd crush in two days kills at least 20 in Nigeria",
@@ -701,7 +736,7 @@ const EVENTS = [
   { d: "2026-12-26", cat: "world", dev: true, h: "Zelenskyy warns of a \"massive\" attack after Russia hits Kyiv",
     p: "Missiles and drones struck the capital less than an hour after the Christmas truce ended Friday, killing at least one person there and injuring more than a dozen. The attack cut power and left large areas without water. Zelenskyy said Saturday that Russia is preparing new strikes and that a massive one could come a few days before New Year's. Russia refused to extend the 48-hour pause. The next one is planned from Dec. 31 to Jan. 2.",
     s: [["BBC","https://www.bbc.com/news/articles/cqlyyvv34eydo"],["NBC News","https://www.nbcnews.com/world/ukraine/russia-strikes-ukraine-christmas-ceasefire-rcna616462"],["NPR","https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"]] },
-  { d: "2026-12-26", cat: "iran", dev: true, h: "Iraq deploys forces across Baghdad after a militia threatens the U.S. Embassy",
+  { d: "2026-12-26", cat: "iran", h: "Iraq deploys forces across Baghdad after a militia threatens the U.S. Embassy",
     p: "Kataib Hezbollah, which is backed by Iran, told residents Saturday to stay at least 250 meters from the embassy starting at 6 p.m. local time. It is angry that the government arrested several of its members. Iraq's security forces said they would confront any threat. As of Saturday afternoon ET, no attack on the embassy had been confirmed. Prime Minister Ali al-Zaidi, who is backed by Washington, has been trying to disarm the group.",
     s: [["NBC News","https://www.nbcnews.com/world/middle-east/iraqi-militia-warns-residents-us-embassy-move-rcna616476"],["The National","https://www.thenationalnews.com/news/mena/2026/12/26/iran-backed-kataib-hezbollah-threatens-to-attack-us-embassy-in-baghdad-as-commanders-arrested/"],["The Hill","https://thehill.com/policy/international/6302624-iraq-security-force-response-baghdad/"]] },
   { d: "2026-12-26", cat: "world", h: "The FAA reroutes some South Florida flights as a Navy ship is seen off Cuba",
@@ -800,13 +835,13 @@ const EVENTS = [
   { d: "2026-12-24", cat: "courts", h: "A judge rules the Seattle airport jet bridge arrest violated a man's rights",
     p: "U.S. District Judge Tiffany Cartwright said immigration agents wrongly detained Ricardo Larrondo Mendoza without a hearing. He and his daughter were arrested Nov. 21 while boarding a flight to a baptism in California, and video of it spread widely. Another ruling ordered his daughter's release earlier this week.",
     s: [["CNN","https://www.cnn.com/2026/12/24/us/seattle-airport-ice-arrest-ruling"],["CBS News","https://www.cbsnews.com/news/judge-rules-ice-arrest-man-seattle-airport-violated-rights/"]] },
-  { d: "2026-12-24", cat: "whitehouse", dev: true, h: "The military will provide planes for deportations, the AP reports",
+  { d: "2026-12-24", cat: "whitehouse", h: "The military will provide planes for deportations, the AP reports",
     p: "The Associated Press reported Thursday that the Pentagon approved 800 flight hours through September 2027, according to a memo it obtained. The memo allows nine flights a week. A separate September memo allowed up to 5,000 National Guard troops to do administrative work at ICE facilities.",
-    s: [["PBS (AP)","https://www.pbs.org/newshour/nation/u-s-military-will-support-immigration-enforcement-with-planes-and-national-guard-troops-ap-reports"],["CBS News (AP)","https://www.cbsnews.com/news/pentagon-memos-us-military-planes-national-guard-deportation/"]] },
+    s: [["PBS (AP)","https://www.pbs.org/newshour/nation/u-s-military-will-support-immigration-enforcement-with-planes-and-national-guard-troops-ap-reports"],["CBS News (AP)","https://www.cbsnews.com/news/pentagon-memos-us-military-planes-national-guard-deportation/"],["Military Times","https://www.militarytimes.com/news/2026/12/24/hegseth-authorizes-more-military-flights-for-ice-deportations/"]] },
   { d: "2026-12-24", cat: "world", dev: true, h: "Floods kill at least 115 people in Congo's capital",
     p: "Officials said 81 of them died overnight Wednesday into Thursday in Kinshasa, and 12 people were still missing. Homes collapsed or were swept away along the rivers. Health officials warned that cholera could spread.",
     s: [["BBC","https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o"],["France 24","https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa"],["U.S. News","https://www.usnews.com/news/world/articles/2026-12-24/at-least-115-people-killed-in-congo-during-days-of-flooding-in-the-capital-kinshasa"]] },
-  { d: "2026-12-24", cat: "world", dev: true, h: "A stuck hose stalls an urgent Christmas Eve spacewalk",
+  { d: "2026-12-24", cat: "world", h: "A stuck hose stalls an urgent Christmas Eve spacewalk",
     p: "NASA's Anil Menon and Canada's Joshua Kutryk went outside the International Space Station on Thursday to start replacing a failed cooling pump. One coolant line would not come loose, even with a crowbar. NASA says the crew is safe because a second cooling system is working. NASA moved the next spacewalk to Sunday.",
     s: [["CBS News","https://www.cbsnews.com/news/spacewalk-christmas-eve-space-station-repair/"],["CNN","https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair"],["BBC","https://www.bbc.co.uk/news/articles/c6999rjzyrnlo"]] },
   { d: "2026-12-24", cat: "economy", h: "A Dutch court bans the sale of Meta's smart glasses",
@@ -818,7 +853,7 @@ const EVENTS = [
   { d: "2026-12-24", cat: "economy", h: "Trump puts a 100% tariff on imported anthracite coal",
     p: "He announced it on Christmas Eve, citing national security. Anthracite is a hard coal used to make steel, and all of the country's anthracite mines are in Pennsylvania. The tariff starts Jan. 11, with lower rates for some trading partners.",
     s: [["Fox Business","https://www.foxbusiness.com/politics/christmas-coal-trump-signs-100-tariff-anthracite-coal-imports-citing-national-security"],["The Hill","https://thehill.com/policy/energy-environment/6301977-trump-signs-anthracite-coal-tariffs/"]] },
-  { d: "2026-12-24", cat: "courts", dev: true, h: "Family seeks answers after police kill a woman driving home for Christmas",
+  { d: "2026-12-24", cat: "courts", h: "Family seeks answers after police kill a woman driving home for Christmas",
     p: "Katie Timmerman, 26, was shot this month by a police officer in a store parking lot in Burns, Oregon, on her way to family in Utah. State police say there was a \"confrontation\" but have not said what led to it or why the officer approached her. The store owner said his cameras did not capture it.",
     s: [["ABC News","https://abcnews.com/US/utah-woman-traveling-home-christmas-fatally-shot-oregon/story?id=139152688"],["NBC Washington","https://www.nbcwashington.com/news/national-international/woman-headed-home-for-christmas-fatally-shot-police-parking-lot/4200019/"]] },
   // Dec 24
@@ -2371,11 +2406,11 @@ const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress con
 
 const AHEAD = [
   ["Coming days", "Trump decides on a stack of year-end bills", "Seven bills await him, from AI chip export limits to a health care package. He says he will sign the chip bill.", "congress"],
-  ["Dec 27–29", "Nor'easter on the East Coast", "Flood alerts run from Washington to Boston, with the worst expected Sunday night into Monday. Check flights early.", "disaster"],
-  ["Sun, Dec 27", "Second try at fixing the space station", "Two astronauts go back out to finish removing a failed cooling pump. A stuck clamp stopped them Christmas Eve.", "world"],
+  ["Dec 27–29", "Nor'easter on the East Coast", "Flood alerts run from Washington to Boston, with the worst expected Monday. Check flights before you leave.", "disaster"],
+  ["Sun, Dec 27", "Second try at fixing the space station", "Two astronauts are back outside to replace a failed cooling pump. NASA may add a third spacewalk.", "world"],
   ["Mon, Dec 28", "Megaspeed due in a Singapore court", "The company accused of diverting Nvidia chips to China faces charges of handling criminal proceeds.", "economy"],
   ["Mon, Dec 28", "Sheikh Hasina tries to return to Bangladesh", "The ousted leader faces a death sentence at home. Her party says she will cross from India by land.", "world"],
-  ["Thu, Dec 31", "Vote on Trump's Washington projects", "A federal board votes on remaking East and West Potomac Parks and other sites. The city has sued to stop the vote.", "whitehouse"],
+  ["Thu, Dec 31", "Vote on Trump's Washington projects", "A federal board votes on remaking parks near the National Mall. The city has sued to stop the vote.", "whitehouse"],
   ["Dec 31–Jan 2", "New Year's ceasefire in Ukraine", "The second of three short truces the U.S. helped broker. The last is planned for Orthodox Christmas, Jan. 6 to 8.", "world"],
   ["Fri, Jan 1", "The UN gets its first woman leader", "Catherine Pollard is caretaker secretary-general through Feb. 28 while countries try to agree on a permanent one.", "world"],
   ["Fri, Jan 8", "Pause on deporting Somali refugees ends", "A Boston judge's hold on the plan runs through this day unless the court changes it.", "courts"],
