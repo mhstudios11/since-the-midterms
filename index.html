@@ -512,7 +512,7 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div class="wrap">
   <header class="mast" id="mast">
-    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Mon, Dec 28</span></div>
+    <div class="eyebrow"><span>U.S. midterms · Nov 3, 2026</span><span>Updated Tue, Dec 29</span></div>
     <h1 id="mast-h">Since the Midterms: <span class="count" id="daycount">Day 14</span></h1>
     <p class="lede" id="mast-lede">Democrats won both chambers of Congress on November 3. Here is what has happened since then, at home and around the world: late race calls, a new fight in Washington, the Iran war, and the news that hasn't stopped. Newest first, with sources.</p>
   </header>
@@ -702,11 +702,50 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 29
+  { d: "2026-12-29", cat: "world", dev: true, h: "The UN Security Council takes up the U.S. strike on Cuba",
+    p: "The council scheduled an emergency meeting for 10 a.m. ET Tuesday. Cuba asked for it, with Russia and China. China and Russia condemned the strike, and Britain said it has seen no evidence that would justify it under international law. Trump says Secretary of State Marco Rubio has more calls with Cuban leaders on Tuesday. Cuba's UN ambassador denies the two governments have been talking.",
+    s: [["CBS News","https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"],["ABC News","https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514"],["CBS Austin","https://cbsaustin.com/news/local/trump-faces-war-powers-fight-after-cuba-strikes-as-un-prepares-emergency-meeting"]] },
+  { d: "2026-12-29", cat: "disaster", dev: true, h: "At least three people die in the nor'easter, and thousands wake up without power",
+    p: "A falling tree killed Richard and Susan Schwenk in rural Virginia while they were apparently clearing the road. In Clarkstown, New York, a tree fell on a moving car and killed the driver. Drivers were stuck for hours in the snow on Virginia highways. More than 100,000 outages remained in Massachusetts on Tuesday morning. Stay away from downed wires and treat them all as live.",
+    s: [["NPR (AP)","https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast"],["FOX Weather","https://www.foxweather.com/weather-news/super-el-nino-noreaster-rain-snow-bomb-cyclone-2026"],["Boston 25 News","https://www.boston25news.com/news/local/thousands-without-power-powerful-storm-brings-down-trees-utility-poles-across-new-england/D2IXBUP6M5FG3FZOWEF4R6GZXU/"]] },
+  { d: "2026-12-29", cat: "disaster", dev: true, h: "A blizzard warning covers Lake Tahoe through New Year's",
+    p: "It runs from 10 a.m. Tuesday to 4 a.m. Saturday, local time. Forecasters expect 6 to 9 feet of snow above 7,000 feet, and more on the highest peaks. They say wherever you are by Tuesday evening is where you will stay for the holiday. Lower parts of California could flood. New Year's Eve looks quiet in most of the East.",
+    s: [["KTVN 2 News","https://www.2news.com/news/california/blizzard-and-winter-storm-warnings-issued-across-region-as-dangerous-conditions-threaten-new-years-travel/article_cd125182-a095-4721-a22a-0a6f10eca317.html"],["NPR (AP)","https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast"],["Weather.com","https://weather.com/2026/12/28/holiday/new-years-eve-storms-west-quiet-east"]] },
+  { d: "2026-12-29", cat: "iran", dev: true, h: "A drone attack kills a sailor in the Strait of Hormuz",
+    p: "India said Tuesday that Tudar Bellarmine Fernando died after his cargo ship was attacked Monday. The other 16 Indian crew members are safe. A Qatari gas tanker was also hit by unidentified objects in the strait on Monday, and no one on it was hurt. India did not say who was behind the attack.",
+    s: [["Kuwait Times (AFP)","https://kuwaittimes.com/article/56374/world/indian-sailor-killed-in-drone-attack-on-ship-in-strait-of-hormuz/"],["Gulf News","https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"]] },
+  { d: "2026-12-29", cat: "world", dev: true, h: "Russia and Ukraine plan to swap 700 prisoners each",
+    p: "A Ukrainian official said the exchange will happen Wednesday, a day before the New Year's truce. Russia's chief negotiator said it will run into Thursday. The fighting has not stopped. Attacks on Zaporizhzhia killed three people Tuesday, and Ukraine warns that Russia is preparing a major missile strike this week.",
+    s: [["KSAT (AP)","https://www.ksat.com/business/2026/12/29/russia-and-ukraine-set-to-swap-700-pows-as-kyiv-braces-for-a-major-missile-strike/"],["Fox News","https://www.foxnews.com/world/russia-ukraine-swap-hundreds-prisoners-despite-unease-before-next-ceasefire"]] },
+  { d: "2026-12-29", cat: "cleanser", h: "The pope's household has a new puppy, and his name is Max",
+    p: "The Vatican confirmed Tuesday that the fluffy white chow chow was a gift to Pope Leo from someone who asked not to be named. The pope let his staff keep and care for him, to help the household feel like a family. Max was born on the anniversary of Leo's ordination, and his name plays on the pope's Latin title, Pontifex Maximus. He has already been seen riding in the pope's motorcade.",
+    s: [["Houston Chronicle (AP)","https://www.chron.com/news/world/article/habemus-canem-vatican-confirms-chow-chow-puppy-22600918.php"],["France 24","https://www.france24.com/en/europe/20261229-pope-leo-xiv-gets-chow-chow-puppy-named-max-breaking-vatican-tradition"]] },
+  // Dec 28 (added Dec 29)
+  { d: "2026-12-28", cat: "congress", dev: true, h: "Democrats say a briefing showed no imminent threat from Cuba",
+    p: "Top officials held a one-hour call with congressional leaders Monday, hours after the strike. Chuck Schumer and other Democrats said they heard no evidence that Cuba was about to attack. Democrats plan war powers votes next week, once they control both chambers, to block more strikes. They also want Marco Rubio and Pete Hegseth to testify in public.",
+    s: [["Yahoo News (The Independent)","https://uk.news.yahoo.com/trump-team-gave-no-evidence-220409501.html"],["CBS News","https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"],["ABC News","https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514"]] },
+  { d: "2026-12-28", cat: "world", dev: true, h: "Researchers tell NBC News the Cuban drones look like little threat to the U.S.",
+    p: "NBC News reported that seven researchers studied the images U.S. officials shared to explain the strike. They said the drones appear to have posed little threat to the United States. Trump calls Cuba's weapons a \"direct threat to our homeland.\"",
+    s: [["NBC News","https://www.nbcnews.com/tech/security/trump-photos-cuba-drone-administration-rcna616742"],["CNBC","https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"]] },
+  { d: "2026-12-28", cat: "courts", dev: true, h: "Trump asks the Supreme Court to let him change how homelessness money is spent",
+    p: "The $4 billion program has long focused on permanent housing. The administration wants to reserve $1.3 billion for temporary housing and services such as treatment. A federal judge in Rhode Island blocked the plan in November, saying it went beyond what the law allows. An advocacy group says the changes could push at least 97,000 people out of their homes.",
+    s: [["Yahoo News (Reuters)","https://www.yahoo.com/news/us/articles/trump-administration-asks-high-court-170347325.html"],["Seattle Times","https://www.seattletimes.com/nation-world/nation-politics/trump-asks-supreme-court-to-allow-changes-to-homelessness-program/"]] },
+  { d: "2026-12-28", cat: "courts", dev: true, h: "A man dies after the Sikh temple shooting in California",
+    p: "Five others were wounded Sunday in French Camp. The person who was arrested has been released, and no one is in custody. The sheriff's office said nothing so far points to a hate crime. It is looking into an earlier altercation at the temple that day that was not reported to police.",
+    s: [["WRAL (AP)","https://www.wral.com/news/ap/71cbc-shooting-at-northern-california-sikh-temple-leaves-6-hospitalized/"],["NBC News","https://www.nbcnews.com/news/us-news/6-hospitalized-shooting-california-sikh-temple-rcna616700"],["ABC News","https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332"]] },
+  { d: "2026-12-28", cat: "courts", dev: true, h: "Katie Timmerman was unarmed when an Oregon officer shot her, state police say",
+    p: "Investigators found no weapon on her or in her belongings. They said she asked Officer Dustin Beers twice if he had a gun, searched through her bag, then moved quickly toward him after two verbal warnings. He fired three times. Prosecutors have the body camera video but have not allowed its release. Beers is on leave.",
+    s: [["ABC News (AP)","https://abcnews.com/US/wireStory/woman-shot-oregon-police-officer-parking-lot-unarmed-139227508"],["ABC News","https://abcnews.com/US/woman-fatally-shot-oregon-officer-weapon-police/story?id=139223757"],["KUTV","https://kutv.com/news/local/video-evidence-exists-in-fatal-shooting-of-utah-woman-in-oregon-officer-placed-on-leave"]] },
+  // Dec 27 (added Dec 29)
+  { d: "2026-12-27", cat: "economy", h: "Trump calls the Federal Reserve the country's \"most dangerous enemy\"",
+    p: "In a Sunday post, he ranked the central bank ahead of China and Russia and demanded lower interest rates. The Fed raised rates on Dec. 9 to between 4% and 4.25% because inflation is still well above its 2% goal. It was 3.7% in November. The Fed's chairman, Kevin Warsh, is Trump's own pick.",
+    s: [["CNBC","https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"],["Euronews","https://www.euronews.com/2026/12/28/trump-calls-federal-reserve-the-biggest-enemy-of-the-us-ahead-of-china-and-russia-as-he-de"]] },
   // Dec 28 (evening)
-  { d: "2026-12-28", cat: "world", breaking: true, dev: true, h: "Cuba cuts diplomatic ties with the U.S. and orders its diplomats out",
+  { d: "2026-12-28", cat: "world", breaking: true, h: "Cuba cuts diplomatic ties with the U.S. and orders its diplomats out",
     p: "Foreign Minister Bruno Rodríguez announced the break Monday, hours after the U.S. bombed a site in Havana. He said Cuba will set a firm deadline for U.S. diplomats to leave and will stop taking deportation flights. Cuba also asked for emergency meetings at the United Nations. The two countries had restored ties in 2015 after more than 50 years without them.",
     s: [["NBC 6 South Florida","https://www.nbcmiami.com/news/local/cuba/cuba-orders-u-s-diplomats-to-leave-as-it-severs-remaining-ties/3904795/"],["Yahoo News (UPI)","https://www.yahoo.com/news/politics/articles/cuba-severs-diplomatic-ties-u-162046480.html"],["CNBC","https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"]] },
-  { d: "2026-12-28", cat: "whitehouse", dev: true, h: "Trump says the U.S. \"may go all the way\" in Cuba",
+  { d: "2026-12-28", cat: "whitehouse", h: "Trump says the U.S. \"may go all the way\" in Cuba",
     p: "At a news conference in Florida on Monday, he said the U.S. will talk with Cuba \"for a short period of time\" and then act. Asked for signs that Cuba was about to attack, he said there was no statement that it would, but that \"something would have happened at some point.\" He called the weapons a \"direct threat to our homeland.\" Cuba's president said the claims are false.",
     s: [["ABC News","https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908"],["CNBC","https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"]] },
   { d: "2026-12-28", cat: "world", dev: true, h: "The FAA bars U.S. flights over Cuba, and airlines cancel trips",
@@ -728,13 +767,13 @@ const EVENTS = [
   { d: "2026-12-28", cat: "world", breaking: true, h: "The U.S. bombs a military site in Havana",
     p: "U.S. fighter jets hit warehouses at a shipyard in the Port of Havana at about 2 a.m. ET Monday. Trump said the site built attack drones that could threaten the U.S. Cuba denies having weapons meant to attack the U.S., and its president said one person was injured. It was the first U.S. military operation against Cuba since the Bay of Pigs invasion in 1961. The U.S. Embassy told Americans in Cuba to shelter in place.",
     s: [["CBS News","https://www.cbsnews.com/news/cuba-us-military-strikes/"],["PBS News (AP)","https://www.pbs.org/newshour/politics/trump-says-u-s-has-launched-strikes-on-cuba-after-months-of-rising-tensions"],["ABC News","https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908"],["NBC News","https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709"]] },
-  { d: "2026-12-28", cat: "congress", dev: true, h: "Schumer says Congress was not consulted before the Cuba strike",
+  { d: "2026-12-28", cat: "congress", h: "Schumer says Congress was not consulted before the Cuba strike",
     p: "The Senate Democratic leader called the attack \"reckless\" and said Trump gave no evidence ahead of time to justify it. Trump said his team did call before the strike and that some people \"weren't\" there at that hour. Republican Sen. Mike Lee asked why Congress was not asked to authorize it. Democrats take control of both chambers on Jan. 3.",
     s: [["NBC News","https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709"],["CBS News","https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"]] },
   { d: "2026-12-28", cat: "world", h: "Cuba says it will \"respond forcefully\" to any more attacks",
     p: "Prime Minister Manuel Marrero Cruz called the strikes \"cowardly, unjustified and unacceptable.\" Cuba's president said the government will do everything it can to avoid a wider fight. Brazil, China and Russia condemned the attack. Colombia's president praised it, and Cuban Americans gathered in Miami's Little Havana to celebrate.",
     s: [["CBS News","https://www.cbsnews.com/news/cuba-us-strike-respond-forcefully-further-strikes/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba"],["ABC News (Australia)","https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404"]] },
-  { d: "2026-12-28", cat: "disaster", dev: true, h: "The nor'easter becomes a bomb cyclone and cuts power to more than 600,000 customers",
+  { d: "2026-12-28", cat: "disaster", h: "The nor'easter becomes a bomb cyclone and cuts power to more than 600,000 customers",
     p: "Virginia was hit hardest, and its state police handled 243 crashes, none of them deadly. Some areas got up to 2 feet of snow. New Jersey is under a state of emergency, and its governor warned that the Passaic and Raritan rivers could overflow. Airlines canceled hundreds of flights. The storm moves north into Tuesday, and rivers can keep rising after the rain stops. Never drive through a flooded road.",
     s: [["KRDO (CNN)","https://krdo.com/news/national-world/cnn-national/2026/12/28/bomb-cyclone-noreaster-dumps-2-feet-of-snow-knocks-out-power-for-600000-customers/"],["Yahoo News","https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-with-70-million-facing-high-winds-flooding-and-heavy-snowfall-163556048.html"],["Weather.com","https://weather.com/2026/12/28/news/weather/liveblogs/east-coast-noreaster-updates"],["Boston Globe","https://www.bostonglobe.com/2026/12/28/metro/noreaster-boston-logan-flights-noreaster/"],["WHYY","https://whyy.org/articles/philadelpha-noreaster-forecast-new-jersey-emergency"]] },
   { d: "2026-12-28", cat: "world", h: "Taiwan pushes back after Trump calls it part of China",
@@ -753,10 +792,10 @@ const EVENTS = [
   { d: "2026-12-27", cat: "iran", h: "Vance and Bessent asked Iran for direct talks, and Iran did not answer",
     p: "Axios reported Sunday that a Dec. 5 letter from the vice president and the Treasury secretary proposed talks \"within days\" and said the U.S. would stop using go-betweens. It offered no early relief from sanctions or the blockade. Iran's Fars news agency confirmed the letter and said Iran ignored it. Trump warned Sunday that Iran \"better be careful.\"",
     s: [["Axios","https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks"],["CBS News","https://www.cbsnews.com/news/iran-war-us-jd-vance-scott-bessent-talks-proposal-within-days/"]] },
-  { d: "2026-12-27", cat: "courts", dev: true, h: "Six people are hurt in a shooting at a Sikh temple in California",
+  { d: "2026-12-27", cat: "courts", h: "Six people are hurt in a shooting at a Sikh temple in California",
     p: "It happened just after 5 p.m. Sunday in French Camp, near Stockton, where many families had gathered. The sheriff's office said one person was detained and that it was still working out whether they were involved. It called the shooting targeted and isolated. The motive is not known.",
     s: [["CBS News","https://www.cbsnews.com/news/san-joaquin-county-sikh-temple-shooting/"],["Yahoo News","https://www.yahoo.com/news/us/articles/least-6-injured-1-arrested-043814814.html"],["New York Times","https://www.nytimes.com/2026/12/27/us/california-sikh-temple-shooting-french-camp.html"]] },
-  { d: "2026-12-27", cat: "world", dev: true, h: "Russian strikes kill people across Ukraine days after the truce",
+  { d: "2026-12-27", cat: "world", h: "Russian strikes kill people across Ukraine days after the truce",
     p: "Officials reported deaths Sunday in Kyiv and in several other regions, including Donetsk and Kharkiv. Homes and power sites were hit. President Volodymyr Zelenskyy said Russia launched more than 1,750 drones over the past week, even with the 48-hour Christmas truce. The next short truce is planned for New Year's.",
     s: [["PBS News (AP)","https://www.pbs.org/newshour/world/russian-attacks-kill-12-in-ukraine-as-european-nations-report-drone-crashes-and-incursions"],["Fox News","https://www.foxnews.com/world/zelenskyy-accuses-russia-deadly-overnight-strikes-energy-residential-targets-looks-response"]] },
   { d: "2026-12-27", cat: "cleanser", h: "In Spain, neighbors ages 5 to 85 climb on each other to build human towers",
@@ -784,7 +823,7 @@ const EVENTS = [
   { d: "2026-12-27", cat: "world", h: "The Dominican Republic seizes diesel headed for Cuba, with U.S. help",
     p: "Officials said Saturday that they took about 70,000 gallons from a ship docked at the port of Haina, saying the cargo didn't match its paperwork. Two U.S. agencies helped inspect it. Cuba has had severe fuel shortages and long blackouts since the U.S. began blocking its oil supply in January.",
     s: [["Al Jazeera","https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment"],["CBC","https://www.cbc.ca/news/world/dominican-republic-diesel-seized-cuba-9.7475338"]] },
-  { d: "2026-12-27", cat: "iran", dev: true, h: "Iran says four more oil tankers hit mines near the Strait of Hormuz",
+  { d: "2026-12-27", cat: "iran", h: "Iran says four more oil tankers hit mines near the Strait of Hormuz",
     p: "Iran's military said Sunday that the ships caught fire and accused them of smuggling or entering a restricted area. It did not name the ships, and the claim has not been confirmed. The U.S. said last week that Iran was lying about earlier reports like this one.",
     s: [["Türkiye Today","https://www.turkiyetoday.com/region/four-oil-tankers-struck-by-naval-mines-near-strait-of-hormuz-iran-says-3235364"],["Xinhua","https://english.news.cn/20261227/732423043acb47c1830f3d4baaea49b1/c.html"]] },
   { d: "2026-12-27", cat: "disaster", dev: true, h: "Six people die off Ecuador after flooded roads push them to travel by boat",
@@ -810,7 +849,7 @@ const EVENTS = [
   { d: "2026-12-26", cat: "whitehouse", dev: true, h: "The Justice Department wants a new judge in the fight over Trump's Washington projects",
     p: "In a filing Saturday, it accused the city of \"judge-shopping\" by linking its lawsuit to a case already before U.S. District Judge Ana Reyes, who blocked work on Trump's East Potomac golf course plan. The city wants to stop a Dec. 31 vote on the golf course, the Tidal Basin and a promenade at the Lincoln Memorial. The judge has not yet ruled on that request.",
     s: [["WTOP","https://wtop.com/us-politics/2026/12/justice-department-accuses-dc-of-judge-shopping-in-fight-over-trumps-capital-projects"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/26/doj-asks-new-judge-legal-dispute-with-dc-over-trumps-projects/"]] },
-  { d: "2026-12-26", cat: "courts", dev: true, h: "Police chief says video exists of the shooting of Katie Timmerman",
+  { d: "2026-12-26", cat: "courts", h: "Police chief says video exists of the shooting of Katie Timmerman",
     p: "The chief in Burns, Oregon, said Saturday that there is \"video evidence\" of the Dec. 15 shooting and that the officer is on leave. He did not say what it shows or when it might be released. Timmerman, 26, was driving home to Utah for Christmas when she was killed. Her family has hired a lawyer. The chief also asked people to stop sending death threats to residents.",
     s: [["OPB","https://www.opb.org/article/2026/12/26/burns-police-officer-on-leave-after-fatal-shooting-police-chief-says-video-of-incident-exists/"],["KPTV","https://www.kptv.com/2026/12/26/burns-chief-video-exists-shooting-katie-timmerman/"]] },
   { d: "2026-12-26", cat: "disaster", dev: true, h: "A landslide closes part of the Pacific Coast Highway with no reopening date",
@@ -2429,6 +2468,10 @@ const ICON = {
 // The People's Voice: polls and petitions on what voters want, newest first. on = the date of the news.
 // Contact buttons go to The Reps tab (#reps), which can pick the reader's state from their location.
 const PEOPLE = [
+  { cat: "people", on: "2026-12-28", h: "Most say Trump should have asked Congress before striking Cuba",
+    p: "YouGov polled 3,891 U.S. adults on Dec. 28, the day of the strike. It found 61% said Trump should have sought approval from Congress first, and 20% said he did not need to. On the strike itself, 52% disapproved, 26% approved and 22% were unsure. Same-day polls capture first reactions, which can change.",
+    a: [["ghost","Contact Your Reps","#reps"]],
+    s: [["Washington Examiner","https://www.washingtonexaminer.com/policy/defense/4846275/most-americans-disapprove-cuba-strikes-poll/"],["Türkiye Today","https://www.turkiyetoday.com/world/us-strikes-on-cuba-face-majority-disapproval-at-home-poll-3235482"]] },
   { cat: "people", on: "2026-12-14", h: "Polls say Americans want the new Congress to lower costs first",
     p: "In an AP-NORC poll released Dec. 14, about two-thirds of U.S. adults named lowering costs as a priority for the government in 2027, up from 57% a year ago, and about two-thirds had little or no confidence the government will make progress. A Washington Post-Ipsos poll released Dec. 11 found 53% want Congress to focus more on the cost of living than on investigating the Trump administration, 4% the reverse and 34% both equally.",
     a: [["ghost","Contact Your Reps","#reps"]],
@@ -2437,10 +2480,6 @@ const PEOPLE = [
     p: "In a University of Maryland survey released Nov. 24, 51% of Democrats favored adding a cutoff of Iran war funding to the stopgap bill due Dec. 11, and 16% opposed it. Among all Americans, 31% favored it, 28% opposed it and 39% were unsure. As of Dec. 3, the shutdown talks hinged on whether to include Iran war limits.",
     a: [["ghost","Contact Your Senators","#reps"]],
     s: [["The National","https://www.thenationalnews.com/news/us/2026/11/24/iran-war-poll-democrats-funding/"],["Responsible Statecraft","https://responsiblestatecraft.org/iran-war-funding-polls/"],["Roll Call","https://www.rollcall.com/2026/12/03/size-and-shape-of-spending-package-a-wild-card-as-talks-ramp-up"]] },
-  { cat: "people", on: "2026-12-01", h: "Petitions asked for new leadership. Senate Democrats kept Schumer.",
-    p: "Senate Democrats re-elected Chuck Schumer as their leader 38-12 in a secret ballot, over Sen. Chris Van Hollen. Petitions to replace Schumer drew more than 100,000 signatures within a day of launching after the election. He becomes majority leader in January.",
-    a: [["ghost","Contact Your Senators","#reps"]],
-    s: [["CNBC","https://www.cnbc.com/2026/12/01/senate-democrats-schumer-van-hollen.html"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/01/schumer-van-hollen-face-off-today-senate-majority-leader/"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/1/democrats-pick-old-guard-schumer-in-senate-majority-leader-race"],["Newsweek (petitions)","https://www.newsweek.com/petitions-to-replace-chuck-schumer-pass-100000-signatures-day-after-launch-12674387"]] },
   { cat: "people", on: "2026-11-30", h: "Only 13% approve of Congress as the lame duck begins",
     p: "Gallup's poll, taken Nov. 4 to 19 after the midterms, found 13% of Americans approve of how Congress is doing its job. Only 18% are satisfied with the direction of the country, down from 23% in October, mostly because Republicans grew less satisfied. The current Congress has until Jan. 3 to finish its work.",
     a: [["ghost","Contact Your Reps","#reps"]],
@@ -2515,7 +2554,7 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: the single most important thing coming up.
 // d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
 const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress convenes, with Democrats in charge of both chambers",
-  p: "The House's first act is electing a speaker, and Democrats have nominated Hakeem Jeffries. Jeffries says the House will act to stop Trump's \"military adventurism\" after Monday's strike on Cuba. Democrats also want to repeal cuts to SNAP food aid. The defense bill, blocked Dec. 20, has to start over.",
+  p: "The House's first act is electing a speaker, and Democrats have nominated Hakeem Jeffries. Democrats plan war powers votes that week to block more strikes on Cuba. Democrats also want to repeal cuts to SNAP food aid. The defense bill, blocked Dec. 20, has to start over.",
   contact: "Contact Your Reps",
   s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["ABC News","https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] };
 
@@ -2523,9 +2562,10 @@ const AHEAD = [
   ["Coming days", "What comes next with Cuba", "Cuba will set a deadline for U.S. diplomats to leave. Trump says the U.S. is \"not finished.\"", "world"],
   ["Coming days", "Trump decides on a stack of year-end bills", "Six bills await his decision, including an air safety law, a health care package and college sports rules.", "congress"],
   ["Coming days", "Trump's order on money sent to Somalia", "He says an executive order will ban the transfers families rely on. He has not said when he will sign it.", "whitehouse"],
-  ["Dec 28–29", "Nor'easter on the East Coast", "Wind, flooding and power outages could last into Tuesday. Check flights before you leave.", "disaster"],
   ["Tue, Dec 29", "Trump hosts Latin American leaders", "Allied leaders, including Argentina's president, meet for dinner at Mar-a-Lago a day after the Cuba strike.", "whitehouse"],
   ["Tue, Dec 29", "Third spacewalk to finish the station repair", "The spare cooling pump is in place. Two astronauts still have to connect its four coolant lines.", "world"],
+  ["Dec 29–Jan 2", "Blizzard in the Sierra Nevada", "Forecasts call for 6 to 9 feet of snow in the mountains around Lake Tahoe. Travel could be impossible.", "disaster"],
+  ["Dec 30–31", "Russia and Ukraine swap prisoners", "Each side is due to get 700 people back, just before the New Year's truce begins.", "world"],
   ["Thu, Dec 31", "Vote on Trump's Washington projects", "A federal board votes on remaking parks near the National Mall. The city has sued to stop the vote.", "whitehouse"],
   ["Dec 31–Jan 2", "New Year's ceasefire in Ukraine", "The second of three short truces the U.S. helped broker. The last is planned for Orthodox Christmas, Jan. 6 to 8.", "world"],
   ["Fri, Jan 1", "Medicaid work rules begin in most states", "Many adults must show 80 hours a month of work or other activity, or an exemption, to keep coverage.", "health"],
