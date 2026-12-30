@@ -412,9 +412,55 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .party-r { color: var(--c-whitehouse); }
 /* The People's Voice */
 .voice { padding-top: 64px; display: grid; gap: 48px; }
+/* Civic Pulse (Figma 283:296): one big story with a poll, a filterable list, then dates people are organizing around. */
+#voice-panel .voice > * { width: 100%; max-width: 1104px; margin-inline: auto; }
+.pulse-sec { display: grid; gap: 24px; margin-top: 16px; }
+.pulse-row .bill-link { margin-right: -12px; }
+.voice .pulse-h { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; line-height: 1.3; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-2); text-align: center; }
+.pulse-note { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); text-align: center; }
+.pulse-kick { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.pulse-kick::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.pulse-now { margin-top: 12px; padding: 28px; border: 1px solid var(--accent); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; }
+.pulse-now:not(:has(.pulse-poll)) { grid-template-columns: minmax(0, 1fr); }
+.pulse-story { display: grid; gap: 12px; align-content: start; }
+.pulse-story h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 2.25rem; line-height: 1.2; text-wrap: balance; }
+.pulse-story p:not(.pulse-kick) { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.pulse-poll { display: grid; gap: 12px; align-content: start; align-self: start; padding: 20px; border-radius: 12px; background: var(--paper); }
+.pulse-poll h4 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.pulse-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.9rem; line-height: 1.45; }
+.pulse-nums b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 2.5rem; line-height: 1.1; color: var(--accent); }
+.pulse-nums div + div b { color: var(--ink-2); }
+.pulse-bar { display: flex; gap: 2px; height: 10px; }
+.pulse-bar i { background: var(--accent); }
+.pulse-bar i + i { background: var(--ink-2); }
+.pulse-bar i + i + i { background: var(--rule); }
+.pulse-poll .btn { justify-self: end; }
+.pulse-list { margin-top: 24px; }
+.pulse-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 24px; padding-block: 24px; border-bottom: 1px solid var(--rule); }
+.pulse-row:first-child { padding-top: 0; }
+.pulse-row > .pulse-kick { grid-column: 1 / -1; margin-bottom: 4px; }
+.pulse-body { display: grid; gap: 6px; }
+.pulse-body h3 { margin: 0; font-family: var(--f-body); font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
+.pulse-body p { margin: 0; }
+.pulse-list.folded .pulse-row:nth-child(n+7) { display: none; }
+.pulse-list:not(:has(.pulse-row:nth-child(7))) + .more { display: none; }
+.pulse-sec > .more { margin-block: 0; }
+.pulse-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pulse-date { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.pulse-date h3 { margin: 0; font-family: var(--f-body); font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
+.pulse-date p:not(.pulse-kick) { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
+.pulse-date .org { margin-top: auto; padding-top: 14px; font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-2); }
+@media (max-width: 900px) { .pulse-now { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pulse-dates { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 760px) {
+  .pulse-now { padding: 20px; }
+  .pulse-story h3 { font-size: 1.75rem; line-height: 1.3; }
+  .pulse-poll .btn { justify-self: stretch; justify-content: center; }
+  .pulse-row { grid-template-columns: minmax(0, 1fr); }
+  .pulse-row .bill-link { justify-self: end; margin: 4px -12px -8px 0; }
+  .pulse-list.folded .pulse-row:nth-child(n+4) { display: none; }
+  .pulse-list:has(.pulse-row:nth-child(4)) + .more { display: flex; }
+}
 .voice h2 { font-family: var(--f-display); font-weight: 400; font-size: 2.5rem; line-height: 1; margin: 0; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 24px; margin-bottom: 24px; }
-.stat { padding: 18px 20px 20px; display: grid; gap: 16px; align-content: start; }
 .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; margin-top: 24px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px;
@@ -425,9 +471,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn-ghost:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .btn-solid { background: var(--accent); color: var(--accent-ink); }
 .btn-solid:hover { filter: brightness(1.1); }
-.stat .big { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
-.stat p { margin: 0; font-size: 0.95rem; }
-.stat .from { font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-2); letter-spacing: 0.04em; }
 .aside-note { margin: 0; font-size: 0.95rem; color: var(--ink-2); max-width: 46rem; }
 
 /* Coming up */
@@ -649,8 +692,17 @@ footer .credit a:hover { text-decoration: underline; }
 
 <div id="voice-panel" role="tabpanel" aria-labelledby="tab-voice" hidden>
   <section class="wrap voice" aria-label="Civic Pulse">
-    <div class="stats" id="stats"></div>
-    <div class="items" id="people-items"></div>
+    <div id="pulse-now"></div>
+    <div class="pulse-sec">
+      <h2 class="pulse-h">Around the country this week</h2>
+      <div class="chips" id="pulse-chips" role="group" aria-label="Filter by type"></div>
+      <div class="pulse-list" id="pulse-list" aria-live="polite"></div>
+      <button class="more" id="pulse-more" type="button" aria-expanded="false" aria-controls="pulse-list"><span class="more-label">See more</span><span class="caret" aria-hidden="true"></span></button>
+    </div>
+    <div class="pulse-sec" id="pulse-ahead">
+      <div><h2 class="pulse-h">Coming up</h2><p class="pulse-note">Listing an event isn't an endorsement.</p></div>
+      <div class="pulse-dates" id="pulse-dates"></div>
+    </div>
   </section>
 </div>
 
@@ -712,7 +764,7 @@ footer .credit a:hover { text-decoration: underline; }
       <strong>2026 election results</strong>
       <span class="xlink-text">Who won on November 3, and the seats that flipped.</span>
     </a>
-    <p id="voice-note" hidden>Petitions are self-selected, so they show how many people signed, not what most voters think. Speaker of the House is a House job: Chuck Schumer and Cory Booker are senators, and the fight over them is the Senate Democratic leader race. Petition links go to Change.org; this site isn't affiliated with any of them.</p>
+    <p id="voice-note" hidden>Petitions show how many people signed, not what most voters think. Crowd sizes come from news reports.</p>
     <p>Each item was checked against at least two news reports, and the links point to them. Facts still in dispute are described as reported, not settled. Seat counts follow NBC News and AP race calls: the Senate as of November 17, when the last race was called, and the House as of December 12, after the last runoffs.</p>
     <p>Not included: reports that haven't been confirmed, such as U.S. men's soccer coach Mauricio Pochettino's reported move to Manchester United.</p>
     <p class="credit">© 2026 Since the Midterms · Designed and built by <a href="https://tildeathdousparty.studio/" target="_blank" rel="noopener">Margaret Haag</a> · <a href="mailto:hello@sincethemidterms.org">hello@sincethemidterms.org</a></p>
@@ -2522,11 +2574,48 @@ const EVENTS = [
     s: [["ABC News","https://abcnews.com/Politics/trump-israel-aid-end-year-citing-political-reasons/story?id=137809564"],["Al Jazeera","https://www.aljazeera.com/news/2026/11/3/trump-announces-that-us-will-stop-paying-israel-after-year-end"],["Times of Israel","https://www.timesofisrael.com/trump-says-us-to-end-4-billion-in-annual-military-aid-to-israel-by-end-of-2026/"]] },
 ];
 
-const STATS = [
-  ["71%", "of Americans want Congress to pass a law ending the Iran war, including 51% of Republicans", "Reuters/Ipsos poll, Nov 2026"],
-  ["66%", "of Americans name lowering costs as a priority for the government in 2027, up from 57% a year ago", "AP-NORC poll, Dec 2026"],
-  ["1M+", "signed a petition asking House Democrats to pick a Speaker other than Hakeem Jeffries", "Change.org, as reported Nov 13–14"],
-  ["13%", "of Americans approve of the way Congress is handling its job", "Gallup poll, Nov 2026"],
+// Civic Pulse: what people are doing and asking for. t = a PULSE_TYPES key; on = the date of the news.
+// link (optional) = the button on the right: { bill: "HR 185" } | { reps: "Contact Your Reps" } | { label: "Sign the Petition", url: "https://..." }.
+const PULSE_TYPES = {
+  street:   { label: "In the streets", one: "In the streets", c: "--c-iran" },
+  hall:     { label: "At city hall",   one: "At city hall",   c: "--c-congress" },
+  petition: { label: "Petitions",      one: "Petition",       c: "--c-courts" },
+  poll:     { label: "Polls",          one: "Poll",           c: "--accent" },
+};
+// The big card: the one thing people are reacting to most right now. poll is optional: [figure, words, share] for each side.
+const PULSE_NOW = { t: "street", on: "2026-12-28", h: "The Cuba strike brings people into the streets, for and against",
+  p: "Protesters rallied in Times Square, near the White House and in other cities. In Miami's Little Havana, hundreds celebrated.",
+  s: [["Euronews","https://www.euronews.com/video/2026/12/29/protesters-in-us-cities-rally-against-trumps-military-strikes-on-cuba"],["NPR","https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike"],["The Gazette","https://gazette.com/2026/12/28/hands-off-cuba-demonstration-draws-dozens-after-overnight-strike/"]],
+  poll: { q: "What the country thinks", sides: [["58%", "oppose the strike", 58], ["27%", "support it", 27]],
+    from: ["Washington Post poll of 1,019 adults, Dec 28", "https://www.washingtonpost.com/politics/interactive/2026/12/29/most-americans-oppose-us-strikes-cuba-washington-post-poll-finds/"] },
+  link: { reps: "Contact Your Reps" } };
+const PULSE = [
+  { t: "street", place: "Miami", on: "2026-12-28", h: "Hundreds celebrate the strike in Little Havana",
+    p: "Crowds gathered before dawn with Cuban and U.S. flags, chanting \u201cCuba libre.\u201d",
+    s: [["NPR","https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike"],["Yahoo News (AP)","https://www.yahoo.com/news/us/articles/hundreds-celebrate-us-strikes-cuba-131555959.html"]] },
+  { t: "street", place: "Colorado Springs", on: "2026-12-28", h: "Dozens rally at city hall against the strike",
+    p: "Veterans and neighbors turned out. Half a dozen local groups planned it quickly.",
+    s: [["The Gazette","https://gazette.com/2026/12/28/hands-off-cuba-demonstration-draws-dozens-after-overnight-strike/"]] },
+  { t: "poll", place: "National", on: "2026-12-28", h: "61% say Trump should have asked Congress first",
+    p: "YouGov asked 3,891 adults on the day of the Cuba strike. First reactions can change.",
+    link: { reps: "Contact Your Reps" },
+    s: [["TIME","https://time.com/article/2026/12/29/americans-us-cuba-strike-attack-polls/"]] },
+  { t: "petition", place: "De Soto, Kansas", on: "2026-12-24", h: "Residents get enough signatures to seek a data center ban",
+    p: "The county certified their petition. The city's attorney says it doesn't qualify, and the city council has to decide.",
+    s: [["KMBC","https://www.kmbc.com/article/de-soto-kansas-data-center-ban-petition-special-meeting/74763588"],["Lawrence Journal-World","https://www2.ljworld.com/news/general-news/2026/dec/24/de-soto-city-leaders-to-consider-next-steps-for-citizen-petition-seeking-data-center-ban/"]] },
+  { t: "hall", place: "Monticello, Minnesota", on: "2026-12-17", h: "Residents pack the room as a data center wins, 4 to 1",
+    p: "People held signs and called for a public vote. A lawsuit over the project is still open.",
+    s: [["FOX 9","https://www.fox9.com/news/monticello-data-center-fight-council-votes-4-1-move-forward-project-dec-18-2026"],["Monticello Times","https://www.hometownsource.com/monticello_times/anger-erupts-as-monticello-approves-hyperscale-data-center/article_23e7a901-6d59-4aed-b078-223bb2983fc1.html"]] },
+  { t: "poll", place: "National", on: "2026-12-14", h: "Two-thirds want lower costs to be a 2027 priority",
+    p: "That's up from 57% a year ago. Most have little confidence it will happen.",
+    link: { reps: "Contact Your Reps" },
+    s: [["PBS News (AP-NORC)","https://www.pbs.org/newshour/nation/end-of-year-poll-shows-what-americans-want-from-government-in-2027"]] },
+];
+// Dates people are organizing around. end = the last day; the card hides after it. Always say who organizes it, and include different sides.
+const PULSE_DATES = [
+  { end: "2027-01-04", when: "Jan 3 to 4", place: "Nationwide", h: "Fix It Congress", p: "Local assemblies on Sunday, then visits to congressional offices on Monday.", org: "FLARE USA and 50501" },
+  { end: "2027-01-17", when: "Jan 16 to 17", place: "Austin and nationwide", h: "Women's March", p: "A weekend of local rallies, with the main march in Austin on Sunday.", org: "Women's March" },
+  { end: "2027-01-22", when: "Jan 22", place: "Washington, D.C.", h: "March for Life", p: "A rally on the National Mall, then a march to the Capitol.", org: "March for Life" },
 ];
 
 const HOUSE = "https://www.house.gov/representatives/find-your-representative";
@@ -2536,35 +2625,6 @@ const ICON = {
   solid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/><path d="M12 20h8"/></svg>',
   go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
 };
-
-// The People's Voice: polls and petitions on what voters want, newest first. on = the date of the news.
-// Contact buttons go to The Reps tab (#reps), which can pick the reader's state from their location.
-const PEOPLE = [
-  { cat: "people", on: "2026-12-29", h: "Two polls find most Americans oppose the Cuba strike",
-    p: "A Washington Post poll of 1,019 adults, taken by text message on Dec. 28, found 58% oppose the strike and 27% support it. YouGov polled 3,891 adults the same day and found 52% disapprove and 26% approve. In that poll, 61% said Trump should have sought approval from Congress first. Same-day polls capture first reactions, which can change.",
-    a: [["ghost","Contact Your Reps","#reps"]],
-    s: [["Washington Post","https://www.washingtonpost.com/politics/interactive/2026/12/29/most-americans-oppose-us-strikes-cuba-washington-post-poll-finds/"],["TIME","https://time.com/article/2026/12/29/americans-us-cuba-strike-attack-polls/"],["Yahoo News (The Hill)","https://www.yahoo.com/news/politics/articles/poll-finds-americans-oppose-cuba-170326861.html"],["Washington Examiner","https://www.washingtonexaminer.com/policy/defense/4846275/most-americans-disapprove-cuba-strikes-poll/"]] },
-  { cat: "people", on: "2026-12-14", h: "Polls say Americans want the new Congress to lower costs first",
-    p: "In an AP-NORC poll released Dec. 14, about two-thirds of U.S. adults named lowering costs as a priority for the government in 2027, up from 57% a year ago, and about two-thirds had little or no confidence the government will make progress. A Washington Post-Ipsos poll released Dec. 11 found 53% want Congress to focus more on the cost of living than on investigating the Trump administration, 4% the reverse and 34% both equally.",
-    a: [["ghost","Contact Your Reps","#reps"]],
-    s: [["PBS News (AP)","https://www.pbs.org/newshour/nation/end-of-year-poll-shows-what-americans-want-from-government-in-2027"],["Washington Post","https://www.washingtonpost.com/politics/2026/12/11/americans-want-compromise-2027-especially-trump-poll-finds/"],["Sinclair (KTUL)","https://ktul.com/news/nation-world/fact-check-team-americans-want-new-congress-to-prioritize-affordability-polling-finds-trump-administration"]] },
-  { cat: "people", on: "2026-12-03", h: "Half of Democrats want Iran war money cut off in the funding bill",
-    p: "In a University of Maryland survey released Nov. 24, 51% of Democrats favored adding a cutoff of Iran war funding to the stopgap bill due Dec. 11, and 16% opposed it. Among all Americans, 31% favored it, 28% opposed it and 39% were unsure. As of Dec. 3, the shutdown talks hinged on whether to include Iran war limits.",
-    a: [["ghost","Contact Your Senators","#reps"]],
-    s: [["The National","https://www.thenationalnews.com/news/us/2026/11/24/iran-war-poll-democrats-funding/"],["Responsible Statecraft","https://responsiblestatecraft.org/iran-war-funding-polls/"],["Roll Call","https://www.rollcall.com/2026/12/03/size-and-shape-of-spending-package-a-wild-card-as-talks-ramp-up"]] },
-  { cat: "people", on: "2026-11-30", h: "Only 13% approve of Congress as the lame duck begins",
-    p: "Gallup's poll, taken Nov. 4 to 19 after the midterms, found 13% of Americans approve of how Congress is doing its job. Only 18% are satisfied with the direction of the country, down from 23% in October, mostly because Republicans grew less satisfied. The current Congress has until Jan. 3 to finish its work.",
-    a: [["ghost","Contact Your Reps","#reps"]],
-    s: [["Gallup","https://news.gallup.com/poll/717371/satisfaction-drops-republicans-mood-sours.aspx"],["The National Desk","https://thenationaldesk.com/news/americas-news-now/americans-give-low-marks-to-countrys-direction-congress-amid-inflation-worries"]] },
-  { cat: "people", on: "2026-11-18", h: "A million people asked for a different Speaker. House Democrats picked Jeffries.",
-    p: "A Change.org petition asking House Democrats to choose someone other than Hakeem Jeffries passed 1 million signatures within about a week of the election. Its creator discloses that she is paid in connection with it. On Nov. 18, House Democrats nominated Jeffries 251-11. The full House votes when the new Congress meets in January.",
-    a: [["ghost","Contact Your Rep","#reps"],["solid","Sign the Petition","https://www.change.org/p/house-democrats-choose-a-new-speaker"]],
-    s: [["Common Dreams","https://www.commondreams.org/news/petition-opposing-hakeem-jeffries-for-speaker"],["Newsweek","https://www.newsweek.com/petition-to-replace-jeffries-hits-500k-as-ruffalo-wades-in-12668658"],["Atlanta Black Star","https://atlantablackstar.com/?p=801534"]] },
-  { cat: "people", on: "2026-11-10", h: "Most Americans want Congress to end the Iran war",
-    p: "In a Reuters/Ipsos poll, 71% of Americans said Congress should pass a law ending the war with Iran, including 93% of Democrats and 51% of Republicans. Democrats take control of both chambers Jan. 3, but Trump could veto such a bill.",
-    a: [["ghost","Contact Your Reps","#reps"]],
-    s: [["Reuters via Business Day","https://www.businessday.co.za/world/americas/2026-11-10-most-americans-want-congress-to-end-trumps-iran-war/"],["KTVU (Fox)","https://www.ktvu.com/news/americans-want-congress-end-iran-war-poll"],["IBTimes","https://www.ibtimes.com/reuters-ipsos-poll-americans-end-iran-war-3809608"]] },
-];
 
 // Phosphor icons (MIT), exported from the Figma file
 const svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -2759,10 +2819,40 @@ tl.addEventListener("click", e => {
   if (!open) btn.closest(".day").scrollIntoView({ block: "start" });
 });
 
-// The people
-document.getElementById("stats").innerHTML = STATS.map(([big, p, from]) =>
-  `<div class="card stat"><span class="big">${big}</span><p>${esc(p)}</p><span class="from">${esc(from)}</span></div>`).join("");
-document.getElementById("people-items").innerHTML = PEOPLE.map(itemHTML).join("");
+// Civic Pulse
+const pulseSrc = (list, on) => `<div class="src">${on ? `<span>${short(on)}</span>` : ""}${list.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")}</div>`;
+const pulseLink = (l, cls) => !l ? "" : l.bill ? `<a class="${cls}" href="#bills" data-bill="${esc(l.bill)}">View the Bill${ICON.go}</a>`
+  : l.reps ? `<a class="${cls}" href="#reps" data-locate>${esc(l.reps)}${ICON.go}</a>`
+  : `<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}${ICON.ghost}</a>`;
+const pulseKick = (c, text) => `<p class="pulse-kick" style="--c: var(${c})"><span>${esc(text)}</span></p>`;
+(() => {
+  const n = PULSE_NOW, T = PULSE_TYPES, poll = n && n.poll, list = document.getElementById("pulse-list");
+  if (n) document.getElementById("pulse-now").innerHTML = `<h2 class="pulse-h">Right now</h2>
+    <article class="card pulse-now"><div class="pulse-story">${pulseKick(T[n.t].c, `${T[n.t].one} · ${fmt(n.on)}`)}
+      <h3>${esc(n.h)}</h3><p>${esc(n.p)}</p>${pulseSrc(n.s)}${poll ? "" : pulseLink(n.link, "btn btn-solid")}</div>
+      ${poll ? `<div class="pulse-poll"><h4>${esc(poll.q)}</h4>
+        <div class="pulse-nums">${poll.sides.map(([v, w]) => `<div><b>${esc(v)}</b>${esc(w)}</div>`).join("")}</div>
+        <div class="pulse-bar" aria-hidden="true">${[...poll.sides.map(x => x[2]), 100 - poll.sides.reduce((t, x) => t + x[2], 0)].map(v => `<i style="flex:${v}"></i>`).join("")}</div>
+        ${pulseSrc([poll.from])}${pulseLink(n.link, "btn btn-solid")}</div>` : ""}</article>`;
+  const bar = document.getElementById("pulse-chips"), more = document.getElementById("pulse-more");
+  const count = k => PULSE.filter(e => e.t === k).length;
+  bar.innerHTML = `<button class="chip" type="button" data-k="all" aria-pressed="true">All <span class="n">${PULSE.length}</span></button>` +
+    Object.keys(T).filter(count).map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="false" style="--c: var(${T[k].c})"><span class="dot"></span>${T[k].label} <span class="n">${count(k)}</span></button>`).join("");
+  const fold = on => { list.classList.toggle("folded", on); more.setAttribute("aria-expanded", String(!on)); more.querySelector(".more-label").textContent = on ? "See more" : "See less"; };
+  const draw = k => {
+    list.innerHTML = PULSE.filter(e => k === "all" || e.t === k).map(e => `<article class="pulse-row">${pulseKick(T[e.t].c, `${T[e.t].one} · ${e.place}`)}
+      <div class="pulse-body"><h3>${esc(e.h)}</h3><p>${esc(e.p)}</p>${pulseSrc(e.s, e.on)}</div>${pulseLink(e.link, "bill-link")}</article>`).join("");
+    bar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.k === k)));
+    fold(true);
+  };
+  bar.addEventListener("click", ev => { const c = ev.target.closest(".chip"); if (c) draw(c.dataset.k); });
+  more.addEventListener("click", () => fold(!list.classList.contains("folded")));
+  draw("all");
+  const dates = PULSE_DATES.filter(d => d.end >= TODAY);
+  document.getElementById("pulse-ahead").hidden = !dates.length;
+  document.getElementById("pulse-dates").innerHTML = dates.map(d => `<article class="card pulse-date">${pulseKick("--ink-2", `${d.when} · ${d.place}`)}
+    <h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><span class="org">Organized by ${esc(d.org)}</span></article>`).join("");
+})();
 
 // Mark the first visible entry in each list so it gets no divider
 function markFirst(container) {
@@ -3252,7 +3342,7 @@ const MAST = {
   "timeline": [mastH.innerHTML, mastLede.textContent],
   "bills": ["Bills & Votes", "Major bills before Congress, how far each one has gotten, and how each chamber voted."],
   "reps": ["Representatives", "Your two senators and your House member answer to you. Their offices count calls and messages from people in their state or district, so start with them."],
-  "peoples-voice": ["Civic Pulse", "The collective spirit of everyday people speaking up, through petitions and polls."],
+  "peoples-voice": ["Civic Pulse", "The collective spirit of everyday people speaking up."],
   "election-results": ["The Election Results", "Who won on November 3, 2026, and the seats that flipped."],
 };
 function showTab() {

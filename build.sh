@@ -124,7 +124,7 @@ STR = r'"((?:[^"\\]|\\.)*)"'
 js = lambda s: json.loads('"' + s + '"')
 esc = lambda s: html.escape(s, quote=True)
 labels = {k: js(v) for k, v in re.findall(r'^\s*(\w+):\s*\{ label: ' + STR, data[data.index("const CATS = {"):], re.M)}
-body = data[data.index("const EVENTS = ["):data.index("const STATS = [")]
+body = data[data.index("const EVENTS = ["):data.index("const PULSE_TYPES = {")]
 starts = [m.start() for m in re.finditer(r'\{ d: "\d{4}-\d{2}-\d{2}"', body)] + [len(body)]
 events = []
 for a, b in zip(starts, starts[1:]):
