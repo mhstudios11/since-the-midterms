@@ -2586,15 +2586,15 @@ const RACES_NOTABLE = [
 ];
 
 // [date, event, note, topic]. The topic uses the same keys as the chips, so filters show only matching dates.
-// The feature tile above the Coming Up cards: the single most important thing coming up.
-// d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
-const FEATURED = { d: "2027-01-03", when: "Sun, Jan 3", h: "The new Congress convenes, with Democrats in charge of both chambers",
-  p: "The House's first act is electing a speaker, and Democrats have nominated Hakeem Jeffries. Democrats plan war powers votes that week to block more strikes on Cuba. Democrats also want to repeal cuts to SNAP food aid. The defense bill, blocked Dec. 20, has to start over.",
+// The feature tile above the Coming Up cards: always the single most important story, whether it is happening now or coming up.
+// Happening now: now: true, and d = the last day it was checked (the tile hides 2 days after that, so it can't go stale).
+// Coming up: no now, and d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
+const FEATURED = { now: true, d: "2026-12-29", when: "Since Mon, Dec 28", h: "The U.S. strikes Cuba, and Cuba cuts diplomatic ties",
+  p: "The U.S. bombed a site in Havana on Monday, its first military operation against Cuba since 1961. Trump says the U.S. is \"not finished.\" Cuba has cut ties and ordered U.S. diplomats out. Democrats plan war powers votes next week, once they control both chambers, to block more strikes.",
   contact: "Contact Your Reps",
-  s: [["OPB (NPR)","https://www.opb.org/article/2026/11/18/democrat-hakeem-jeffries-is-nominated-to-become-house-speaker-a-historic-first/"],["Fox 13","https://www.fox13news.com/news/democrats-hakeem-jeffries-house-speaker"],["ABC News","https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908"],["CNBC","https://www.cnbc.com/2026/12/18/senate-passes-farm-bill-sends-to-trumps-desk.html"],["AOL (USA Today)","https://www.aol.com/articles/last-minute-sprint-holidays-senate-094944000.html"]] };
+  s: [["CBS News","https://www.cbsnews.com/news/cuba-us-military-strikes/"],["PBS News (AP)","https://www.pbs.org/newshour/politics/trump-says-u-s-has-launched-strikes-on-cuba-after-months-of-rising-tensions"],["NBC 6 South Florida","https://www.nbcmiami.com/news/local/cuba/cuba-orders-u-s-diplomats-to-leave-as-it-severs-remaining-ties/3904795/"],["ABC News","https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514"]] };
 
 const AHEAD = [
-  ["Coming days", "What comes next with Cuba", "Cuba will set a deadline for U.S. diplomats to leave. Trump says the U.S. is \"not finished.\"", "world"],
   ["Coming days", "Trump decides on a stack of year-end bills", "Five bills await his decision, including an air safety law, a health care package and a surveillance program.", "congress"],
   ["Coming days", "Trump's order on money sent to Somalia", "He says an executive order will ban the transfers families rely on. He has not said when he will sign it.", "whitehouse"],
   ["Tue, Dec 29", "Trump hosts Latin American leaders", "Allied leaders, including Argentina's president, meet for dinner at Mar-a-Lago a day after the Cuba strike.", "whitehouse"],
@@ -2605,6 +2605,7 @@ const AHEAD = [
   ["Fri, Jan 1", "Medicaid work rules begin in most states", "Many adults must show 80 hours a month of work or other activity, or an exemption, to keep coverage.", "health"],
   ["Fri, Jan 1", "AI chip export limits become law", "Trump says he won't sign the bill or veto it, so it takes effect without his signature.", "congress"],
   ["Fri, Jan 1", "The UN gets its first woman leader", "Catherine Pollard is caretaker secretary-general through Feb. 28 while countries try to agree on a permanent one.", "world"],
+  ["Sun, Jan 3", "The new Congress convenes", "Democrats take charge of both chambers. The House's first act is electing a speaker.", "congress"],
   ["Mon, Jan 4", "Trump signs the college sports overhaul", "New rules on athlete pay and transfers become law at a White House ceremony.", "congress"],
   ["Fri, Jan 8", "Pause on deporting Somali refugees ends", "A Boston judge's hold on the plan runs through this day unless the court changes it.", "courts"],
   ["Mon, Jan 11", "Tariff on imported anthracite coal begins", "A 100% tariff, with lower rates for some trading partners, on a hard coal used to make steel.", "economy"],
@@ -2777,9 +2778,9 @@ capDays();
 function renderFeature() {
   const box = document.getElementById("feature");
   const f = typeof FEATURED === "object" && FEATURED;
-  if (!f || f.d < TODAY) { box.hidden = true; return; }
+  if (!f || (f.now ? ago(f.d) > 2 : f.d < TODAY)) { box.hidden = true; return; }
   const n = -ago(f.d);
-  const count = n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
+  const count = f.now ? "Happening now" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
   const bill = f.bill && BILLS.find(b => b.num === f.bill);
   box.innerHTML = `
     <div class="feature-top"><span class="feature-count">${count}</span><span class="feature-kicker">${esc(f.when)}</span></div>
