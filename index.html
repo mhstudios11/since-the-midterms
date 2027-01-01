@@ -753,10 +753,32 @@ const CATS = {
 const ELECTION = "2026-11-03";
 
 const EVENTS = [
+  // Dec 31 (evening)
+  { d: "2026-12-31", cat: "disaster", breaking: true, dev: true, h: "A tornado hits Altadena as Southern California braces for its heaviest rain",
+    p: "The National Weather Service confirmed a weak tornado Thursday, with winds of about 75 mph. It rolled a trailer with a man inside, and early reports disagree on whether he was hurt. More than 400 properties in the Los Angeles area are under evacuation orders, mostly near burn areas. The flood risk is 4 out of 4, and the worst is expected overnight into Friday. Stay out of moving water, and if you are told to go, go early.",
+    s: [["ABC7 Los Angeles","https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/"],["NBC Los Angeles","https://www.nbclosangeles.com/weather-news/altadena-tornado-storm-damage/3988038/"],["Yahoo News","https://www.yahoo.com/news/weather-news/live/california-storms-live-updates-rose-parade-postponed-as-heavy-rain-and-snow-pound-the-west-coast-093743811.html"]] },
+  { d: "2026-12-31", cat: "whitehouse", dev: true, h: "Planning panel approves Trump's Washington golf course after hours of opposition",
+    p: "The vote Thursday was 7 to 4. Roughly 150 people spoke about the East Potomac Park plan, and none supported it. A judge's order still blocks the project while a lawsuit continues, and the administration has appealed. The panel plans to meet again Saturday on other projects, including painting a historic office building white, a day before its makeup changes with the new Congress.",
+    s: [["ABC News (AP)","https://abcnews.com/Politics/wireStory/planning-commission-approves-trumps-dc-golf-project-despite-139291120"],["Yahoo News (USA TODAY)","https://www.yahoo.com/news/politics/articles/trumps-overhaul-dc-golf-course-231827718.html"]] },
+  { d: "2026-12-31", cat: "world", dev: true, h: "An avalanche buries a village in Indian-controlled Kashmir",
+    p: "Rescuers had found 28 bodies by Thursday and about 60 people were missing. A government minister said at least 65 people are believed dead. The avalanche likely hit days earlier, but word got out only after villagers climbed to a place with a phone signal. A boy was pulled out alive Thursday. The risk of more avalanches is slowing the search.",
+    s: [["RTÉ (AFP, Reuters)","https://www.rte.ie/news/world/2026/1231/1604415-avalanche-village-buried-kashmir/"],["The Washington Times","https://www.washingtontimes.com/news/2026/dec/31/least-65-killed-avalanche-himalayan-village-kashmir/"],["ynetnews","https://www.ynetnews.com/article/rjvkwlnzxx"]] },
+  { d: "2026-12-31", cat: "economy", h: "Stocks end their weakest year since 2022 as oil jumps",
+    p: "The S&P 500 fell 0.9% Thursday, its fourth loss in a row. It still gained 6.1% in 2026. U.S. oil rose about 6% in one day on reports that Trump is weighing new strikes on Iran. Higher oil prices can mean higher prices at the pump.",
+    s: [["Yahoo Finance","https://finance.yahoo.com/markets/stocks/articles/stocks-slide-end-bumpy-2026-215406862.html"],["The Washington Times","https://www.washingtontimes.com/news/2026/dec/31/markets-dip-oil-prices-soar-treasury-yields-rise-close-turbulent-year/"],["Stock Analysis","https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022/"]] },
+  { d: "2026-12-31", cat: "courts", h: "Chief Justice Roberts calls for \"mutual respect\" between the branches of government",
+    p: "In his yearly report, released Thursday, John Roberts warned against \"intemperate criticism\" of judges and said courts face serious security threats, both physical and online. He did not directly mention Trump or the midterms.",
+    s: [["SCOTUSblog","https://www.scotusblog.com/2026/12/chief-justices-year-end-report-warns-against-intemperate-criticism-of-the-judiciary/"],["WTBX (Reuters)","https://wtbx.com/2026/12/31/chief-justice-roberts-urges-mutual-respect-among-branches-of-us-government/"],["The Hill","https://thehill.com/regulation/court-battles/6310444-john-roberts-supreme-court-2026-report"]] },
+  { d: "2026-12-31", cat: "cleanser", h: "Astronomers spot what may be the most distant ringed galaxy ever seen",
+    p: "It is nicknamed Leviathan, and the James Webb Space Telescope sees it as it was when the universe was about 1.5 billion years old. Most of its new stars are forming in two giant rings, perhaps because a smaller galaxy crashed through it. Other scientists still need to review the findings.",
+    s: [["Popular Science","https://www.popsci.com/science/leviathan-galaxy-jwst/"]] },
+  { d: "2026-12-30", cat: "world", dev: true, h: "The U.S. warns travelers across the Caribbean after the Cuba strike",
+    p: "The State Department issued the rare regional alert late Wednesday. It calls the situation in Cuba complex and unpredictable and says flights across the region could be affected. Check with your airline, and avoid large crowds and demonstrations. Flights from Cuba began landing in Miami again Thursday.",
+    s: [["WSVN","https://wsvn.com/news/us-world/us-state-dept-caribbean-alert/"],["ABC News","https://abcnews.com/US/us-state-department-issues-rare-regional-warning-caribbean/story?id=139281803"],["NBC Chicago","https://www.nbcchicago.com/news/local/u-s-issues-travel-alert-for-caribbean-after-cuba-attack/4034695/"]] },
+  { d: "2026-12-30", cat: "courts", dev: true, h: "The Justice Department sues California over six laws that limit ICE",
+    p: "The suit filed Wednesday asks a federal judge in Los Angeles to block them. One, the No Kings Act, lets people sue federal officers they say violated their rights. Another limits immigration arrests near courthouses. Most take effect Friday. The Justice Department says states can't tell federal officers how to do their jobs. California says it will defend the laws.",
+    s: [["Washington Examiner","https://www.washingtonexaminer.com/news/justice/4848830/trump-doj-sues-california-no-kings-act-ice-restrictions/"],["Bloomberg Law","https://news.bloomberglaw.com/litigation/doj-sues-california-over-group-of-laws-restricting-ice-agents"]] },
   // Dec 31
-  { d: "2026-12-31", cat: "disaster", breaking: true, dev: true, h: "Hundreds of Los Angeles homes are told to evacuate as a dangerous storm arrives",
-    p: "The city ordered people out of more than 200 properties, mostly near areas burned by recent wildfires, and raised its emergency response level Thursday. The flood risk for Los Angeles is 4 out of 4, the highest there is. The heaviest rain is expected late Thursday through Friday. Stay out of moving water, and if you are told to go, go early.",
-    s: [["MyNewsLA","https://mynewsla.com/orange-county/2026/12/31/la-steps-up-storm-response-as-forecasters-warn-of-life-threatening-flooding/"],["CNN","https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino"],["LAist","https://laist.com/news/climate-environment/socal-storm-nye-el-nino-rain"]] },
   { d: "2026-12-31", cat: "iran", dev: true, h: "Trump says he hasn't decided whether to restart major strikes on Iran",
     p: "\"No decisions yet,\" he told Axios on Thursday. The New York Times reported that he is seriously weighing it, that his advisers are divided, and that Israel's military is on high alert. Some advisers worry that Iran would strike back and push energy prices up. Oil prices jumped Thursday. Iranian officials say any retaliation would be broader than before.",
     s: [["The Seattle Times (New York Times)","https://www.seattletimes.com/nation-world/trump-weighing-new-round-of-major-strikes-against-iran/"],["Axios","https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision"],["Iran International","https://www.iranintl.com/en/202612311624"]] },
@@ -766,9 +788,6 @@ const EVENTS = [
   { d: "2026-12-31", cat: "congress", bill: ["HR 7613"], h: "Trump signs the air safety law written after the Reagan National crash",
     p: "The White House confirmed Thursday that he signed the ROTOR Act this week. By the end of 2031, most aircraft must carry technology that shows pilots the planes around them. The law responds to the January 2025 collision of a passenger jet and an Army helicopter that killed 67 people.",
     s: [["KWCH (AP)","https://www.kwch.com/2026/12/31/president-signs-aviation-safety-bill-rotor-act-into-law/"],["WJLA","https://wjla.com/news/local/trump-signs-rotor-act-into-law-nearly-2-years-after-deadly-dc-midair-collision-potomac-river-plane-crash-ntsb-aviation-safety"],["AVweb","https://avweb.com/aviation-news/rotor-act-signed-into-law/"]] },
-  { d: "2026-12-31", cat: "whitehouse", dev: true, h: "A planning panel meets on New Year's Eve to push through Trump's Washington projects",
-    p: "On the agenda are a new golf course at East Potomac Park, a promenade by the Lincoln Memorial, a sculpture garden, and painting a historic office building white. The panel's chairman said he wants votes before two of its seats switch to Democrats on Sunday. Hundreds of people signed up to speak, and the meeting could run into the weekend.",
-    s: [["CNN","https://www.cnn.com/2026/12/31/politics/trump-washington-projects-capital-planning-commission"],["NPR","https://www.npr.org/2026/12/30/nx-s1-6088981/ncpc-new-years-meeting-lawsuit-trump-construction"]] },
   { d: "2026-12-31", cat: "world", dev: true, h: "Saudi Arabia says it shot down a missile fired toward Riyadh",
     p: "Yemen's Houthis, who are backed by Iran, had told people to leave a 54-story tower in the Saudi capital, calling it a target. A journalist heard an explosion early Thursday but saw no major damage. It is not clear whether the missile was aimed at the tower. A four-year truce between the two sides collapsed in July.",
     s: [["Anadolu Agency","https://aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-houthi-ballistic-missile-targeting-riyadh-region/4176356"],["Gulf News (AFP)","https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"]] },
@@ -789,7 +808,7 @@ const EVENTS = [
     p: "The order he signed Wednesday stops the transfers many Somali American families use to support relatives. It has exceptions for some aid and business. Trump says the money helps fund the militant group al-Shabaab. Somalia's government says the ban will hurt families who depend on it. Some transfer companies have already stopped service.",
     s: [["NBC News","https://www.nbcnews.com/politics/white-house/trump-signs-order-banning-money-transfers-somalia-us-rcna617189"],["Al Jazeera","https://www.aljazeera.com/news/2026/12/31/trump-signs-order-banning-money-transfers-to-somalia-from-or-through-us"],["The Hill","https://thehill.com/policy/international/6309840-trump-signs-somalia-remittance-ban/"]] },
   { d: "2026-12-30", cat: "disaster", h: "The Rose Parade is postponed by weather for the first time",
-    p: "Organizers said Wednesday that a New Year's Day parade would not be safe. Pasadena's mayor says it will run Saturday from 8 to 10 a.m., but organizers had not confirmed the new date as of Thursday morning. The Rose Bowl game is still set for Friday.",
+    p: "Organizers said Wednesday that a New Year's Day parade would not be safe. Organizers and the city have since confirmed it will start at 8 a.m. Saturday. The Rose Bowl game is still set for Friday.",
     s: [["NBC Los Angeles","https://www.nbclosangeles.com/news/local/rose-parade-no-longer-taking-place-friday/3987683/"],["PBS News (AP)","https://www.pbs.org/newshour/nation/powerful-california-storm-forces-unprecedented-delay-of-new-years-day-rose-parade"]] },
   { d: "2026-12-30", cat: "economy", h: "Trump puts a 15% tariff on refined copper",
     p: "It starts Friday and doubles to 30% in January 2028. Copper is used in wiring, plumbing, cars and electronics. The White House says the U.S. relies too much on imports and needs to refine more of its own. Copper prices jumped after the news.",
@@ -2651,9 +2670,9 @@ const PULSE_NOW = { t: "street", on: "2026-12-28", h: "The Cuba strike brings pe
     from: ["Washington Post poll of 1,019 adults, Dec 28", "https://www.washingtonpost.com/politics/interactive/2026/12/29/most-americans-oppose-us-strikes-cuba-washington-post-poll-finds/"] },
   link: { reps: "Contact Your Reps" } };
 const PULSE = [
-  { t: "hall", place: "Washington, D.C.", on: "2026-12-31", h: "Hundreds sign up to speak on Trump's plans for city parks and landmarks",
-    p: "More than 150 signed up on the golf course plan alone. At a meeting earlier in December, cyclists, runners and golfers spoke against it.",
-    s: [["NPR","https://www.npr.org/2026/12/30/nx-s1-6088981/ncpc-new-years-meeting-lawsuit-trump-construction"],["Yahoo News (DC News Now)","https://www.yahoo.com/news/us/articles/thousands-feedback-east-potomac-park-220535437.html"],["CNN","https://www.cnn.com/2026/12/31/politics/trump-washington-projects-capital-planning-commission"]] },
+  { t: "hall", place: "Washington, D.C.", on: "2026-12-31", h: "About 150 people speak on Trump's golf course plan, and none support it",
+    p: "The hearing ran about five hours. The planning panel approved the plan anyway, 7 to 4.",
+    s: [["ABC News (AP)","https://abcnews.com/Politics/wireStory/planning-commission-approves-trumps-dc-golf-project-despite-139291120"],["Yahoo News (USA TODAY)","https://www.yahoo.com/news/politics/articles/trumps-overhaul-dc-golf-course-231827718.html"]] },
   { t: "petition", place: "De Soto, Kansas", on: "2026-12-29", h: "After a heated meeting, city council rejects a data center ban petition",
     p: "The county counted enough signatures, but the council says the petition doesn't meet state law. It won't go to voters for now.",
     s: [["KMBC","https://www.kmbc.com/article/de-soto-city-council-rejects-data-center-ban-petition/74814420"],["Lawrence Journal-World","https://www2.ljworld.com/news/general-news/2026/dec/29/de-soto-city-council-declare-citizen-led-petition-to-ban-data-centers-invalid/"],["KCTV5","https://www.kctv5.com/2026/12/30/de-soto-council-rejects-data-center-petition-despite-county-signature-count/"]] },
@@ -2746,20 +2765,19 @@ const RACES_NOTABLE = [
 // The feature tile above the Coming Up cards: always the single most important story, whether it is happening now or coming up.
 // Happening now: now: true, and d = the last day it was checked (the tile hides 2 days after that, so it can't go stale).
 // Coming up: no now, and d = when it happens (the tile hides after that day); bill = a BILLS num for "View the Bill".
-const FEATURED = { now: true, d: "2026-12-31", when: "Thu, Dec 31", h: "Trump weighs major new strikes on Iran",
-  p: "\"No decisions yet,\" Trump said Thursday about restarting large-scale strikes. His advisers are divided, and Israel's military is on high alert. Iranian officials threaten a broader response than before, and oil prices jumped on the news. Democrats, who take over Congress on Sunday, want to limit his power to restart the war.",
-  contact: "Contact Your Reps",
-  s: [["The Seattle Times (New York Times)","https://www.seattletimes.com/nation-world/trump-weighing-new-round-of-major-strikes-against-iran/"],["Axios","https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision"],["Iran International","https://www.iranintl.com/en/202612311624"]] };
+const FEATURED = { now: true, d: "2026-12-31", when: "Thu, Dec 31", h: "Southern California's storm turns life-threatening",
+  p: "The heaviest rain is due overnight into Friday, with the flood risk at its highest level from Santa Barbara to San Diego. A tornado hit Altadena on Thursday. More than 400 properties in the Los Angeles area are under evacuation orders, mostly near burn areas. If you are told to leave, go early.",
+  s: [["ABC7 Los Angeles","https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/"],["NBC Los Angeles","https://www.nbclosangeles.com/weather-news/altadena-tornado-storm-damage/3988038/"],["Yahoo News","https://www.yahoo.com/news/weather-news/live/california-storms-live-updates-rose-parade-postponed-as-heavy-rain-and-snow-pound-the-west-coast-093743811.html"]] };
 
 const AHEAD = [
-  ["Dec 31–Jan 2", "Dangerous flooding in Los Angeles", "The worst is expected late Thursday through Friday. Evacuation orders and warnings cover burn areas.", "disaster"],
-  ["Dec 31–Jan 2", "Votes on Trump's Washington projects", "The panel's special meeting began Thursday. It could run until Sunday, when two seats switch to Democrats.", "whitehouse"],
+  ["Coming days", "Trump decides on new Iran strikes", "He says no decision has been made. His advisers are divided, and Iran threatens a broader response.", "iran"],
   ["Dec 31–Jan 2", "New Year's ceasefire in Ukraine", "The second of three short truces the U.S. helped broker. The last is planned for Orthodox Christmas, Jan. 6 to 8.", "world"],
   ["Fri, Jan 1", "Medicaid work rules begin in most states", "Many adults must show 80 hours a month of work or other activity, or an exemption, to keep coverage.", "health"],
   ["Fri, Jan 1", "AI chip export limits become law", "Trump says he won't sign the bill or veto it, so it takes effect without his signature.", "congress"],
   ["Fri, Jan 1", "Chinese car ban and copper tariff start", "Cars linked to China can't be sold in the U.S. Imported refined copper gets a 15% tariff.", "economy"],
   ["Fri, Jan 1", "The UN gets its first woman leader", "Catherine Pollard is caretaker secretary-general through Feb. 28 while countries try to agree on a permanent one.", "world"],
-  ["Sat, Jan 2", "Rose Parade, a day late", "Pasadena's mayor says it will start at 8 a.m. Pacific. Organizers had not confirmed it as of Thursday morning.", "disaster"],
+  ["Sat, Jan 2", "Rose Parade, a day late", "It starts at 8 a.m. Pacific in Pasadena. This is its first weather delay ever.", "disaster"],
+  ["Sat, Jan 2", "More votes on Trump's Washington projects", "A promenade by the Lincoln Memorial and painting a historic office building white are on the agenda.", "whitehouse"],
   ["Sun, Jan 3", "The new Congress convenes", "Democrats take charge of both chambers. The House's first act is electing a speaker.", "congress"],
   ["Week of Jan 4", "Votes to block more strikes on Cuba", "Democrats plan war powers votes once they control Congress. The U.S. bombed a site in Havana on Dec. 28.", "congress"],
   ["Mon, Jan 4", "Trump signs the college sports overhaul", "New rules on athlete pay and transfers become law at a White House ceremony.", "congress"],
